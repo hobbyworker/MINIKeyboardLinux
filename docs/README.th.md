@@ -9,6 +9,8 @@
   <a href="../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
 </p>
 
+<p align="center"><a href="https://hobbyworker.me/th/projects/minikeyboard/">บล็อก</a> · <a href="mailto:support@hobbyworker.me">ติดต่อ</a></p>
+
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <b>ไทย</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 แอป Linux ที่เขียนการตั้งค่าปุ่มลงในแป้นพิมพ์มาโคร USB ขนาดเล็ก — แบบที่วางขายตั้งแต่รุ่นที่มีปุ่มหมุนเพียงปุ่มเดียวไปจนถึงรุ่นที่มีปุ่ม 21 ปุ่ม และมีปุ่มหมุนได้สูงสุดสี่ปุ่ม สำหรับปุ่มแต่ละปุ่มและการทำงานแต่ละแบบของปุ่มหมุน (หมุนซ้าย, กด, หมุนขวา) แอปจะกำหนดการกดปุ่ม ปุ่มสื่อ หรือการทำงานของเมาส์ในเลเยอร์ 1–3 และตั้งค่าแสงไฟของแป้นพิมพ์ได้ด้วย แอปนี้เป็นรุ่น Linux ของแอป macOS ที่สร้างตามกฎเดียวกัน และใช้คำสั่งเดียวกัน
