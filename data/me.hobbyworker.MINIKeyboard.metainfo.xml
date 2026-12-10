@@ -34,6 +34,7 @@
   <url type="bugtracker">https://github.com/hobbyworker/MINIKeyboardLinux/issues</url>
   <url type="help">https://github.com/hobbyworker/MINIKeyboardLinux#letting-the-app-open-the-keyboard</url>
   <url type="vcs-browser">https://github.com/hobbyworker/MINIKeyboardLinux</url>
+  <url type="donation">https://github.com/sponsors/hobbyworker</url>
 
   <branding>
     <color type="primary" scheme_preference="light">#d9eee3</color>

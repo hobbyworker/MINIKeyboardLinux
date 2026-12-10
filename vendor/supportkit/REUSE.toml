@@ -1,0 +1,28 @@
+# Who holds what (https://reuse.software): the code and words are MIT; the logos in images/ are their owners', under their
+# owners' terms (LICENSES/LicenseRef-*). A later annotation wins over an earlier one.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 hobbyworker"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "images/github-white.png"
+SPDX-FileCopyrightText = "GitHub, Inc."
+SPDX-License-Identifier = "LicenseRef-GitHub-Logos"
+
+[[annotations]]
+path = ["images/kofi-blue.png", "images/kofi-beige.png"]
+SPDX-FileCopyrightText = "Ko-fi"
+SPDX-License-Identifier = "LicenseRef-Ko-fi-Badge"
+
+[[annotations]]
+path = ["images/x-black.png", "images/x-white.png"]
+SPDX-FileCopyrightText = "X Corp."
+SPDX-License-Identifier = "LicenseRef-X-Logo"
+
+[[annotations]]
+path = ["images/threads-black.png", "images/threads-white.png"]
+SPDX-FileCopyrightText = "Meta Platforms, Inc."
+SPDX-License-Identifier = "LicenseRef-Threads-Logo"

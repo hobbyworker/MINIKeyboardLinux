@@ -1,0 +1,25 @@
+/* The sections' own look. Every class is supportkit-…, so nothing of the app's is touched. Colours are libadwaita's
+   variables (1.6 and later), so each section follows the app's light or dark. */
+
+/* GitHub Sponsors: GitHub's dark button with its mark, a heart and its word "Sponsor" — the Ko-fi badge's size beside it. */
+button.supportkit-github {
+  background-color: #1f2429;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 0;
+  min-width: 98px;
+  min-height: 52px;
+  box-shadow: none;
+}
+button.supportkit-github:hover { background-color: #2b3137; }
+button.supportkit-github:active { background-color: #16191c; }
+.supportkit-github .supportkit-heart { color: #db334a; font-size: 13px; }
+.supportkit-github .supportkit-sponsor { font-size: 17px; font-weight: 600; }
+
+/* Ko-fi's own badge is the whole button. */
+button.supportkit-kofi {
+  padding: 0;
+  border-radius: 8px;
+  min-width: 98px;
+  min-height: 52px;
+}

@@ -1,0 +1,7 @@
+Ko-fi badges — images/kofi-blue.png, images/kofi-beige.png
+
+Ko-fi's "Support me on Ko-fi" badge, blue on a light theme and beige on a dark one, as the button that links to a
+Ko-fi page. It is not covered by this project's MIT License.
+
+Owner: Ko-fi (https://ko-fi.com). The badges are Ko-fi's own, made for linking to a Ko-fi page; Ko-fi's terms for its
+brand apply to them.

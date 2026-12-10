@@ -823,6 +823,61 @@ fn a_save_says_what_reading_back_found() {
     assert_eq!(fixture.device.writes.borrow().len(), 3);
 }
 
+/// The saves a keyboard on USB took are counted — not those it read back otherwise or not at all, a failed one, or a
+/// simulated keyboard's.
+#[test]
+fn saves_a_keyboard_took_are_counted() {
+    let mut fixture = Fixture::new();
+    fixture.device.identity.set(Some(KeyboardIdentity::new(6, 1, 10)));
+    fixture.plug(k8840());
+    fixture.editor.select(ControlRef::key(1));
+    fixture.editor.assign_media(MediaChoice::Mute);
+    *fixture.device.actions.borrow_mut() = [(ControlId::Key(1), KeyAction::Media(MediaKey::MUTE))].into();
+    fixture.save();
+    assert_eq!(fixture.editor.keyboard_saves(), 1);
+
+    // Read back otherwise, then not at all.
+    fixture.editor.assign_media(MediaChoice::VolumeUp);
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::SavedDiffers));
+    fixture.device.fail_reads.set(Some(KeyboardDeviceError::NoReply));
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::SavedUnchecked));
+    assert_eq!(fixture.editor.keyboard_saves(), 1);
+
+    // An 8890 doesn't read back; a failed write isn't a save.
+    let mut fixture = Fixture::new();
+    fixture.plug(k8890());
+    fixture.editor.set_lighting_mode(1);
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::Saved { simulated: false }));
+    assert_eq!(fixture.editor.keyboard_saves(), 1);
+    fixture.device.fail_write.set(Some(KeyboardDeviceError::WriteFailed { code: -7 }));
+    fixture.editor.set_lighting_mode(2);
+    fixture.save();
+    assert_eq!(fixture.editor.keyboard_saves(), 1);
+
+    // A simulated keyboard's save reaches no keyboard.
+    fixture.device.fail_write.set(None);
+    let simulated = fixture.editor.simulator_choices()[0].id.clone();
+    fixture.editor.select_simulator(Some(&simulated));
+    fixture.editor.confirm_switch();
+    fixture.replug(Some(k8890()));
+    fixture.editor.set_lighting_mode(1);
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::Saved { simulated: true }));
+    assert_eq!(fixture.editor.keyboard_saves(), 1);
+
+    // A debug build's try counts them as a keyboard's — the same saves, nothing more.
+    fixture.editor.set_counts_simulator_saves(true);
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::NothingToSave));
+    fixture.editor.set_lighting_mode(2);
+    fixture.save();
+    assert_eq!(fixture.editor.notice(), Some(Notice::Saved { simulated: true }));
+    assert_eq!(fixture.editor.keyboard_saves(), 2);
+}
+
 /// A keyboard that answers with a type the app doesn't know is handled by the rule as before — from 12 up standard,
 /// below 10 legacy — said to be untested once it is connected and read, in place of what the read said, for longer
 /// than an error, and marked so in its information.

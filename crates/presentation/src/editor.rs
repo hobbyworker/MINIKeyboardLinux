@@ -72,6 +72,10 @@ pub(crate) struct State {
     pub(crate) connection_serial: u64,
     /// A switch the user asked for that would lose the changes not saved, until they agree or not.
     pub(crate) pending_switch: Option<PendingSwitch>,
+    /// The saves a keyboard on USB took — read back the same, or not read back — for what a build says after a few.
+    pub(crate) keyboard_saves: u64,
+    /// The simulator's saves count too — a debug build's try (`set_counts_simulator_saves`).
+    pub(crate) counts_simulator_saves: bool,
 }
 
 impl State {
@@ -169,6 +173,8 @@ impl EditorModel {
                 attached: AttachedKeyboards::default(),
                 connection_serial: 0,
                 pending_switch: None,
+                keyboard_saves: 0,
+                counts_simulator_saves: false,
             }),
             deps,
             listeners: RefCell::default(),
@@ -236,6 +242,19 @@ impl EditorModel {
     /// Counts up with each notice shown, so the one to take away can be told from a newer one.
     pub fn notice_serial(&self) -> u64 {
         self.state().notice_serial
+    }
+
+    /// How many saves a keyboard on USB took since the app started — read back the same, or not read back. A simulated
+    /// keyboard's, one read back otherwise or not at all, and a failed one aren't counted. What a build does after a few
+    /// (its sponsor page opening) counts from here.
+    pub fn keyboard_saves(&self) -> u64 {
+        self.state().keyboard_saves
+    }
+
+    /// Counts the simulator's saves as a keyboard's too — for trying what a build says after a few saves without a
+    /// keyboard. The composition root turns it on in a debug build given `MINIKEYBOARD_COUNT_SIMULATOR_SAVES=1` only.
+    pub fn set_counts_simulator_saves(&self, on: bool) {
+        self.state.borrow_mut().counts_simulator_saves = on;
     }
 
     pub fn is_choosing_layout(&self) -> bool {
@@ -512,11 +531,15 @@ impl EditorModel {
                 Ok(SaveOutcome::Saved(saved, check)) => {
                     state.configuration = saved;
                     let simulated = matches!(state.source, KeyboardSource::Simulated(_));
+                    let took = matches!(check, SaveCheck::NotChecked | SaveCheck::Matched);
                     state.show(match check {
                         SaveCheck::NotChecked | SaveCheck::Matched => Notice::Saved { simulated },
                         SaveCheck::Differs { .. } => Notice::SavedDiffers,
                         SaveCheck::CouldNotCheck => Notice::SavedUnchecked,
                     });
+                    if took && (!simulated || state.counts_simulator_saves) {
+                        state.keyboard_saves += 1;
+                    }
                 }
                 Ok(SaveOutcome::NothingToSave) => state.show(Notice::NothingToSave),
                 Err(KeyboardDeviceError::WriteFailed { code }) => state.show(Notice::WriteFailed(code)),

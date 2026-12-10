@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ru\n"
 
-#: crates/ui/src/canvas.rs:202 crates/ui/src/names.rs:320 crates/ui/src/window.rs:426
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
 msgid "Simulator"
 msgstr "Симулятор"
 
@@ -30,11 +30,11 @@ msgstr "Настоящая форма клавиатуры тоже неизве
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "Выберите подходящую форму клавиатуры, затем поверните её так же, как клавиатура лежит перед вами."
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:78 crates/ui/src/window.rs:301
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
 msgid "Rotate"
 msgstr "Повернуть"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:541
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
 msgid "Cancel"
 msgstr "Отменить"
 
@@ -62,7 +62,7 @@ msgstr "Ручки"
 msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
 msgstr "Linux позволяет приложению открыть USB-клавиатуру, только если правило udev предоставляет это устройство пользователю, вошедшему в систему. Выполните эти команды в терминале один раз (они создадут файл %@), затем подключите клавиатуру заново."
 
-#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:42
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
 msgid "Copy"
 msgstr "Скопировать"
 
@@ -94,7 +94,7 @@ msgstr "Главное меню"
 msgid "Save"
 msgstr "Сохранить"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
 msgid "Save to Keyboard"
 msgstr "Сохранить на клавиатуру"
 
@@ -102,7 +102,7 @@ msgstr "Сохранить на клавиатуру"
 msgid "Read"
 msgstr "Считать"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
 msgid "Read from Keyboard"
 msgstr "Считать с клавиатуры"
 
@@ -186,27 +186,27 @@ msgstr "Ещё не проверено"
 msgid "Power"
 msgstr "Питание"
 
-#: crates/ui/src/header.rs:328
+#: crates/ui/src/header.rs:333
 msgid "Interfaces"
 msgstr "Интерфейсы"
 
-#: crates/ui/src/header.rs:330 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
 msgid "Configuration Channel"
 msgstr "Канал настройки"
 
-#: crates/ui/src/header.rs:331
+#: crates/ui/src/header.rs:336
 msgid "Commands"
 msgstr "Набор команд"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:696
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
 msgid "Select a key or knob."
 msgstr "Выберите клавишу или ручку."
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:43
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "Очистить"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:299
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
 msgid "Clear Layer"
 msgstr "Очистить слой"
 
@@ -230,47 +230,47 @@ msgstr "Неизвестно — эта клавиатура не сообщае
 msgid "Nothing"
 msgstr "Не назначено"
 
-#: crates/ui/src/inspector.rs:160
+#: crates/ui/src/inspector.rs:163
 msgid "Waits %lld ms"
 msgstr "Ожидание %lld мс"
 
-#: crates/ui/src/inspector.rs:162
+#: crates/ui/src/inspector.rs:165
 msgid "%lld of %lld presses"
 msgstr "%1$lld из %2$lld нажатий"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:168
 msgid "Remove Last Press"
 msgstr "Удалить последнее нажатие"
 
-#: crates/ui/src/log_window.rs:41 crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
 msgstr "Развернуть все"
 
-#: crates/ui/src/log_window.rs:61
+#: crates/ui/src/log_window.rs:62
 msgid "No packets yet."
 msgstr "Пакетов пока нет."
 
-#: crates/ui/src/log_window.rs:78 crates/ui/src/window.rs:302
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
 msgid "Device Log"
 msgstr "Журнал устройства"
 
-#: crates/ui/src/log_window.rs:153
+#: crates/ui/src/log_window.rs:154
 msgid "Packets: %lld"
 msgstr "Пакеты: %lld"
 
-#: crates/ui/src/log_window.rs:177 crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
 msgid "Expand"
 msgstr "Развернуть"
 
-#: crates/ui/src/log_window.rs:199 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
 msgid "%lld bytes"
 msgstr "%lld Б"
 
-#: crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:266
 msgid "Collapse All"
 msgstr "Свернуть все"
 
-#: crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:275
 msgid "Collapse"
 msgstr "Свернуть"
 
@@ -490,11 +490,11 @@ msgstr "Лиловый"
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:77
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "Мышь"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:68
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "Мультимедиа"
 
@@ -554,11 +554,11 @@ msgstr "Навигация"
 msgid "Numpad"
 msgstr "Цифровая клавиатура"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:574
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:687 crates/ui/src/pages.rs:699
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
 msgid "Delay"
 msgstr "Задержка"
 
@@ -766,23 +766,23 @@ msgstr "884x · Старая прошивка"
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · Не отвечает на запрос типа"
 
-#: crates/ui/src/pages.rs:69
+#: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
 msgstr "Медиаклавиша заменяет прежнее действие клавиши."
 
-#: crates/ui/src/pages.rs:78
+#: crates/ui/src/pages.rs:80
 msgid "A mouse action replaces what the key did."
 msgstr "Действие мыши заменяет прежнее действие клавиши."
 
-#: crates/ui/src/pages.rs:187
+#: crates/ui/src/pages.rs:189
 msgid "Key Layout"
 msgstr "Расположение клавиш"
 
-#: crates/ui/src/pages.rs:188
+#: crates/ui/src/pages.rs:190
 msgid "Modifiers Only"
 msgstr "Только модификаторы"
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "Клавиша будет удерживать эти модификаторы, как клавиша-модификатор."
 
@@ -802,182 +802,194 @@ msgstr "Модификаторы применяются к следующей к
 msgid "This keyboard doesn’t take this key."
 msgstr "Эту клавишу нельзя назначить на этой клавиатуре."
 
-#: crates/ui/src/pages.rs:356
+#: crates/ui/src/pages.rs:360
 msgid "More Keys"
 msgstr "Другие клавиши"
 
-#: crates/ui/src/pages.rs:372
+#: crates/ui/src/pages.rs:377
 msgid "Modifiers"
 msgstr "Модификаторы"
 
-#: crates/ui/src/pages.rs:389
+#: crates/ui/src/pages.rs:396
 msgid "Shift Symbols"
 msgstr "Символы с Shift"
 
-#: crates/ui/src/pages.rs:506 crates/ui/src/pages.rs:542
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
 msgid "Color"
 msgstr "Цвет"
 
-#: crates/ui/src/pages.rs:510 crates/ui/src/pages.rs:574
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "Подсветка задаётся для каждого слоя, выбирать клавишу не нужно."
 
-#: crates/ui/src/pages.rs:541
+#: crates/ui/src/pages.rs:548
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "Выберите на клавиатуре одну из клавиш 1–%lld, затем задайте ей цвет."
 
-#: crates/ui/src/pages.rs:587
+#: crates/ui/src/pages.rs:594
 msgid "Effect"
 msgstr "Эффект"
 
-#: crates/ui/src/pages.rs:670
+#: crates/ui/src/pages.rs:677
 msgid "The selected key has no presses."
 msgstr "У выбранной клавиши нет нажатий."
 
-#: crates/ui/src/pages.rs:674
+#: crates/ui/src/pages.rs:681
 msgid "Press %lld"
 msgstr "Нажатие %lld"
 
-#: crates/ui/src/pages.rs:686
+#: crates/ui/src/pages.rs:697
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "Перед отправкой каждого нажатия можно добавить ожидание. Сначала назначьте клавише нажатия на вкладке «Клавиши»."
 
-#: crates/ui/src/pages.rs:700
+#: crates/ui/src/pages.rs:711
 msgid "One wait for the whole key. Its presses stay."
 msgstr "Одно ожидание на всю клавишу. Её нажатия остаются прежними."
 
-#: crates/ui/src/preferences.rs:28
+#: crates/ui/src/preferences.rs:30
 msgid "Language & Appearance"
 msgstr "Язык и оформление"
 
-#: crates/ui/src/preferences.rs:29
+#: crates/ui/src/preferences.rs:31
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "Основной язык — английский. Можно использовать язык системы или выбрать язык самостоятельно."
 
-#: crates/ui/src/preferences.rs:35 crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
 msgid "Follow System"
 msgstr "Как в системе"
 
-#: crates/ui/src/preferences.rs:37
+#: crates/ui/src/preferences.rs:39
 msgid "Language"
 msgstr "Язык"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Light"
 msgstr "Светлое"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Dark"
 msgstr "Тёмное"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:51
 msgid "Appearance"
 msgstr "Оформление"
 
-#: crates/ui/src/preferences.rs:60
+#: crates/ui/src/preferences.rs:62
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:62 crates/ui/src/window.rs:306
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
 msgid "Preferences"
 msgstr "Параметры"
 
-#: crates/ui/src/preferences.rs:64
+#: crates/ui/src/preferences.rs:66
 msgid "General"
 msgstr "Основные"
 
-#: crates/ui/src/preferences.rs:67
+#: crates/ui/src/preferences.rs:69
 msgid "Prevent key repeat after changing the lighting"
 msgstr "Предотвращать повтор клавиш после изменения подсветки"
 
-#: crates/ui/src/preferences.rs:75
+#: crates/ui/src/preferences.rs:77
 msgid "Firmware Workarounds"
 msgstr "Обход ошибок прошивки"
 
-#: crates/ui/src/preferences.rs:76
+#: crates/ui/src/preferences.rs:78
 msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
 msgstr "После сохранения подсветки клавиатура 1189:8890 при нажатии клавиши бесконечно повторяет её первый символ (с программой производителя происходит то же самое). Если этот параметр включён, приложение после подсветки отправляет ещё одну команду сохранения, чтобы это предотвратить; назначения клавиш не меняются. Если он выключен, приложение отправляет только то же, что и программа производителя."
 
-#: crates/ui/src/preferences.rs:83
+#: crates/ui/src/preferences.rs:85
 msgid "Check for updates automatically"
 msgstr "Автоматически проверять наличие обновлений"
 
-#: crates/ui/src/preferences.rs:124
+#: crates/ui/src/preferences.rs:130
 msgid "Language Changed"
 msgstr "Язык изменён"
 
-#: crates/ui/src/preferences.rs:125
+#: crates/ui/src/preferences.rs:131
 msgid "%@ needs to relaunch to apply the change."
 msgstr "Чтобы применить изменение, нужно перезапустить %@."
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Later"
 msgstr "Позже"
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Relaunch Now"
 msgstr "Перезапустить сейчас"
 
-#: crates/ui/src/window.rs:70
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ — бесплатное приложение. Если оно вам пригодилось, ваша поддержка много значит."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "Поддержать"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — приложение для настройки клавиш, ручек и подсветки маленьких USB-макроклавиатур"
+
+#: crates/ui/src/window.rs:76
 msgid "Keys appear here once the keyboard is connected."
 msgstr "Клавиши появятся здесь после подключения клавиатуры."
 
-#: crates/ui/src/window.rs:84 crates/ui/src/window.rs:301
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
 msgid "Shape…"
 msgstr "Форма…"
 
-#: crates/ui/src/window.rs:137
+#: crates/ui/src/window.rs:143
 msgid "Download"
 msgstr "Загрузить"
 
-#: crates/ui/src/window.rs:299
+#: crates/ui/src/window.rs:330
 msgid "Clear Key"
 msgstr "Очистить клавишу"
 
-#: crates/ui/src/window.rs:308
+#: crates/ui/src/window.rs:339
 msgid "Check for Updates…"
 msgstr "Проверить наличие обновлений…"
 
-#: crates/ui/src/window.rs:310
+#: crates/ui/src/window.rs:341
 msgid "About %@"
 msgstr "О приложении «%@»"
 
-#: crates/ui/src/window.rs:361
+#: crates/ui/src/window.rs:392
 msgid "%@ is up to date."
 msgstr "Установлена последняя версия %@."
 
-#: crates/ui/src/window.rs:362
+#: crates/ui/src/window.rs:393
 msgid "Couldn’t check for updates."
 msgstr "Не удалось проверить наличие обновлений."
 
-#: crates/ui/src/window.rs:369
+#: crates/ui/src/window.rs:400
 msgid "%1$@ %2$@ is available."
 msgstr "Доступна новая версия: %1$@ %2$@."
 
-#: crates/ui/src/window.rs:395
+#: crates/ui/src/window.rs:426
 msgid "Keyboard on USB"
 msgstr "USB-клавиатура"
 
-#: crates/ui/src/window.rs:538
+#: crates/ui/src/window.rs:588
 msgid "Switch Keyboards?"
 msgstr "Переключить клавиатуру?"
 
-#: crates/ui/src/window.rs:539
+#: crates/ui/src/window.rs:589
 msgid "Changes you haven’t saved will be lost."
 msgstr "Несохранённые изменения будут потеряны."
 
-#: crates/ui/src/window.rs:541
+#: crates/ui/src/window.rs:591
 msgid "Switch"
 msgstr "Переключить"
 
-#: crates/ui/src/window.rs:577
+#: crates/ui/src/window.rs:627
 msgid "Simulator in use"
 msgstr "Используется симулятор"
 
-#: crates/ui/src/window.rs:580
+#: crates/ui/src/window.rs:630
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "Это не настоящая клавиатура. То, что вы здесь сохраните, не записывается ни на одну клавиатуру."
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:638
 msgid "Back to the Keyboard on USB"
 msgstr "Вернуться к USB-клавиатуре"

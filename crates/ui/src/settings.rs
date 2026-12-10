@@ -78,7 +78,7 @@ impl Settings {
 
 /// The languages the app speaks, each in its own script — someone looking for theirs recognises it there.
 /// ⚠️ Must match the translations installed, or the list offers a language that falls back to English.
-pub const LANGUAGES: [(&str, &str); 18] = [
+pub const LANGUAGES: [(&str, &str); 22] = [
     ("en", "English"),
     ("ko", "한국어"),
     ("ja", "日本語"),
@@ -91,11 +91,15 @@ pub const LANGUAGES: [(&str, &str); 18] = [
     ("fr", "Français"),
     ("de", "Deutsch"),
     ("it", "Italiano"),
+    ("nl", "Nederlands"),
     ("pl", "Polski"),
     ("ru", "Русский"),
+    ("sv", "Svenska"),
+    ("tr", "Türkçe"),
     ("id", "Bahasa Indonesia"),
     ("vi", "Tiếng Việt"),
     ("th", "ไทย"),
+    ("hi", "हिन्दी"),
     ("ar", "العربية"),
 ];
 

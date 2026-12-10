@@ -11,7 +11,7 @@ use std::rc::Rc;
 use domain::ports::{KeyboardConnectionRepository, KeyboardDeviceRepository, LayoutProfileRepository};
 use domain::usecases::*;
 use presentation::{DeviceLogModel, EditorDependencies, EditorModel};
-use ui::{AppInfo, Launch};
+use ui::{AppInfo, Launch, SponsorLinks};
 
 /// A build-time value, or the default.
 macro_rules! brand {
@@ -32,6 +32,11 @@ const ISSUE_URL: &str = brand!("MINIKEYBOARD_ISSUE_URL", "https://github.com/hob
 const UPDATE_FEED: &str = brand!("MINIKEYBOARD_UPDATE_FEED", "");
 /// Where the translations are installed; `MINIKEYBOARD_LOCALE_DIR` at run time wins, for trying a build.
 const LOCALE_DIR: &str = brand!("MINIKEYBOARD_LOCALE_DIR", "/usr/share/locale");
+/// Preferences ▸ Sponsor's links — in a build with the `sponsor` feature only (the app's own builds).
+const GITHUB_SPONSORS: &str = brand!("MINIKEYBOARD_GITHUB_SPONSORS", "https://github.com/sponsors/hobbyworker");
+const KOFI: &str = brand!("MINIKEYBOARD_KOFI", "https://ko-fi.com/hobbyworker");
+/// The site Share sends, in the interface's language.
+const SHARE_SITE: &str = brand!("MINIKEYBOARD_SHARE_SITE", "https://mini-kb.hobbyworker.me");
 
 fn optional(value: &str) -> Option<String> {
     (!value.is_empty()).then(|| value.to_owned())
@@ -48,11 +53,17 @@ fn main() -> gtk::glib::ExitCode {
             website: optional(WEBSITE),
             issue_url: optional(ISSUE_URL),
             update_feed: optional(UPDATE_FEED),
+            sponsor: cfg!(feature = "sponsor").then(|| SponsorLinks {
+                github_sponsors: GITHUB_SPONSORS.to_owned(),
+                kofi: KOFI.to_owned(),
+                site: SHARE_SITE.trim_end_matches('/').to_owned(),
+            }),
         },
         text_domain: "minikeyboard".to_owned(),
         locale_dir: std::env::var_os("MINIKEYBOARD_LOCALE_DIR")
             .map_or_else(|| PathBuf::from(LOCALE_DIR), PathBuf::from),
         settings_path: config.join("settings.json"),
+        support_path: config.join("support.json"),
     };
     // First: the language, before any thread starts.
     let settings = ui::prepare(&launch);
@@ -82,6 +93,11 @@ fn main() -> gtk::glib::ExitCode {
             SelectKeyboardUseCase::new(connection),
         )),
     });
+    // A debug build given MINIKEYBOARD_COUNT_SIMULATOR_SAVES=1 counts the simulator's saves too — for trying what a build
+    // does after a save without a keyboard.
+    if cfg!(debug_assertions) && std::env::var("MINIKEYBOARD_COUNT_SIMULATOR_SAVES").as_deref() == Ok("1") {
+        editor.set_counts_simulator_saves(true);
+    }
     let device_log = DeviceLogModel::new(DeviceLogUseCase::new(Rc::new(log)));
     ui::run(launch, settings, editor, device_log)
 }

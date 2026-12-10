@@ -1,0 +1,18 @@
+GitHub logos — images/github-white.png
+
+The GitHub mark (the Invertocat), in white, on the button that links to a GitHub Sponsors page. It is not covered by
+this project's MIT License.
+
+Owner: GitHub, Inc. — "GITHUB®, the GITHUB® logo design, the INVERTOCAT logo design, OCTOCAT®, and the OCTOCAT® logo
+design are trademarks of GitHub, Inc., registered in the United States and other countries."
+
+Terms: GitHub's logo guidelines, https://brand.github.com/foundations/logo (https://github.com/logos leads there).
+Among them (quoted, some shortened):
+
+- "Link to GitHub — Use a permitted GitHub logo to link to GitHub."
+- "Social button — Use the Invertocat logo as a social button to link to your GitHub profile or project."
+- "Imply affiliation — Do not use the GitHub name or any GitHub logo in a way that suggests you are GitHub…"
+- "Use as your logo — Do not use any GitHub logo as the icon or logo for your business/organization, offering, project…"
+- "Modify the logo — Do not modify the permitted GitHub logos, including changing the color, dimensions, or combining
+  with other words…"
+- "The Invertocat and our wordmark should only appear in white, black, or in few cases grey or green."

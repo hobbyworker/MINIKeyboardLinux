@@ -1,0 +1,995 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: minikeyboard\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+msgid "Simulator"
+msgstr "सिम्युलेटर"
+
+#: crates/ui/src/dialogs.rs:63
+msgid "The keyboard reports its keys and knobs: %@"
+msgstr "कीबोर्ड ने अपनी कीज़ और नॉब ये बताए हैं: %@"
+
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+msgid "Keys: %lld · Knobs: %lld"
+msgstr "कीज़: %lld · नॉब: %lld"
+
+#: crates/ui/src/dialogs.rs:65
+msgid "The keyboard doesn’t say how many keys and knobs it has."
+msgstr "कीबोर्ड यह नहीं बताता कि उसमें कितनी कीज़ और कितने नॉब हैं।"
+
+#: crates/ui/src/dialogs.rs:68
+msgid "Its real shape isn’t known either. Set how many keys and knobs it has and how many keys are in a row, then rotate it to match how it sits in front of you."
+msgstr "इसकी असली आकृति भी पता नहीं है। इसमें कितनी कीज़ और कितने नॉब हैं और एक पंक्ति में कितनी कीज़ हैं, यह सेट करें, फिर इसे घुमाकर उसी दिशा में करें जिसमें कीबोर्ड आपके सामने रखा है।"
+
+#: crates/ui/src/dialogs.rs:72
+msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
+msgstr "कीबोर्ड से मेल खाती आकृति चुनें, फिर उसे घुमाकर उसी दिशा में करें जिसमें कीबोर्ड आपके सामने रखा है।"
+
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+msgid "Rotate"
+msgstr "घुमाएँ"
+
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: crates/ui/src/dialogs.rs:174
+msgid "Done"
+msgstr "पूर्ण"
+
+#: crates/ui/src/dialogs.rs:189
+msgid "Choose the Keyboard’s Shape"
+msgstr "कीबोर्ड की आकृति चुनें"
+
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+msgid "Keys"
+msgstr "कीज़"
+
+#: crates/ui/src/dialogs.rs:244
+msgid "Keys per row"
+msgstr "हर पंक्ति में कीज़"
+
+#: crates/ui/src/dialogs.rs:247
+msgid "Knobs"
+msgstr "नॉब"
+
+#: crates/ui/src/dialogs.rs:348
+msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
+msgstr "Linux पर कोई ऐप USB कीबोर्ड तभी खोल सकता है जब कोई udev नियम साइन इन किए हुए उपयोगकर्ता को उसका डिवाइस दे। टर्मिनल में ये कमांड एक बार चलाएँ — इनसे %@ फ़ाइल बनती है — फिर कीबोर्ड को दोबारा प्लग इन करें।"
+
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
+msgid "Copy"
+msgstr "कॉपी"
+
+#: crates/ui/src/dialogs.rs:379
+msgid "Allow Access to the Keyboard"
+msgstr "कीबोर्ड तक पहुँच की अनुमति दें"
+
+#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+msgid "Choose a Keyboard"
+msgstr "कीबोर्ड चुनें"
+
+#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+msgid "Keyboard Information"
+msgstr "कीबोर्ड की जानकारी"
+
+#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+msgid "Retry"
+msgstr "फिर कोशिश करें"
+
+#: crates/ui/src/header.rs:62
+msgid "How to Allow…"
+msgstr "अनुमति कैसे दें…"
+
+#: crates/ui/src/header.rs:79
+msgid "Main Menu"
+msgstr "मुख्य मेनू"
+
+#: crates/ui/src/header.rs:83
+msgid "Save"
+msgstr "सहेजें"
+
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+msgid "Save to Keyboard"
+msgstr "कीबोर्ड में सहेजें"
+
+#: crates/ui/src/header.rs:86
+msgid "Read"
+msgstr "पढ़ें"
+
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+msgid "Read from Keyboard"
+msgstr "कीबोर्ड से पढ़ें"
+
+#: crates/ui/src/header.rs:163
+msgid "Not Connected"
+msgstr "कनेक्टेड नहीं है"
+
+#: crates/ui/src/header.rs:163
+msgid "Connect the keyboard via USB."
+msgstr "कीबोर्ड को USB से कनेक्ट करें।"
+
+#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+msgid "Access to the keyboard is needed"
+msgstr "कीबोर्ड तक पहुँच की अनुमति चाहिए"
+
+#: crates/ui/src/header.rs:166
+msgid "Add the udev rule for this keyboard, then plug it in again."
+msgstr "इस कीबोर्ड के लिए udev नियम जोड़ें, फिर उसे दोबारा प्लग इन करें।"
+
+#: crates/ui/src/header.rs:168
+msgid "The keyboard couldn’t be opened"
+msgstr "कीबोर्ड खोला नहीं जा सका"
+
+#: crates/ui/src/header.rs:171
+msgid "Asking the keyboard what it is…"
+msgstr "कीबोर्ड से उसका प्रकार पूछा जा रहा है…"
+
+#: crates/ui/src/header.rs:172
+msgid "Reading…"
+msgstr "पढ़ा जा रहा है…"
+
+#: crates/ui/src/header.rs:173
+msgid "Saving…"
+msgstr "सहेजा जा रहा है…"
+
+#: crates/ui/src/header.rs:174
+msgid "Simulated Keyboard"
+msgstr "सिम्युलेटर कीबोर्ड"
+
+#: crates/ui/src/header.rs:175
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+msgid "%@ · %@"
+msgstr "%@ · %@"
+
+#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+msgid "Layer %lld"
+msgstr "लेयर %lld"
+
+#: crates/ui/src/header.rs:278
+msgid "Not provided by the keyboard"
+msgstr "कीबोर्ड यह नहीं बताता"
+
+#: crates/ui/src/header.rs:287
+msgid "Name"
+msgstr "नाम"
+
+#: crates/ui/src/header.rs:288
+msgid "Manufacturer"
+msgstr "निर्माता"
+
+#: crates/ui/src/header.rs:289
+msgid "Serial Number"
+msgstr "सीरियल नंबर"
+
+#: crates/ui/src/header.rs:291
+msgid "Chip"
+msgstr "चिप"
+
+#: crates/ui/src/header.rs:293
+msgid "Firmware"
+msgstr "फ़र्मवेयर"
+
+#: crates/ui/src/header.rs:304
+msgid "Not tested yet"
+msgstr "अभी जाँचा नहीं गया"
+
+#: crates/ui/src/header.rs:319
+msgid "Power"
+msgstr "पावर"
+
+#: crates/ui/src/header.rs:333
+msgid "Interfaces"
+msgstr "इंटरफ़ेस"
+
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+msgid "Configuration Channel"
+msgstr "कॉन्फ़िगरेशन चैनल"
+
+#: crates/ui/src/header.rs:336
+msgid "Commands"
+msgstr "कमांड सेट"
+
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
+msgid "Select a key or knob."
+msgstr "कोई की या नॉब चुनें।"
+
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+msgid "Clear Layer"
+msgstr "लेयर साफ़ करें"
+
+#: crates/ui/src/inspector.rs:84
+msgid "Next key with %@"
+msgstr "अगली की के साथ %@"
+
+#: crates/ui/src/inspector.rs:97
+msgid "Unsaved changes"
+msgstr "बिना सहेजे बदलाव"
+
+#: crates/ui/src/inspector.rs:102
+msgid "No unsaved changes"
+msgstr "बिना सहेजा कोई बदलाव नहीं"
+
+#: crates/ui/src/inspector.rs:124
+msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
+msgstr "पता नहीं — यह कीबोर्ड नहीं बताता कि उसकी कीज़ क्या करती हैं। यहाँ आप जो भी सेट करेंगे, वह सहेजने पर कीबोर्ड पर लिखा जाएगा।"
+
+#: crates/ui/src/inspector.rs:132
+msgid "Nothing"
+msgstr "कुछ नहीं"
+
+#: crates/ui/src/inspector.rs:163
+msgid "Waits %lld ms"
+msgstr "%lld ms विलंब"
+
+#: crates/ui/src/inspector.rs:165
+msgid "%lld of %lld presses"
+msgstr "%2$lld में से %1$lld इनपुट"
+
+#: crates/ui/src/inspector.rs:168
+msgid "Remove Last Press"
+msgstr "आख़िरी इनपुट हटाएँ"
+
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
+msgid "Expand All"
+msgstr "सभी विस्तारित करें"
+
+#: crates/ui/src/log_window.rs:62
+msgid "No packets yet."
+msgstr "अभी कोई पैकेट नहीं।"
+
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+msgid "Device Log"
+msgstr "डिवाइस लॉग"
+
+#: crates/ui/src/log_window.rs:154
+msgid "Packets: %lld"
+msgstr "पैकेट: %lld"
+
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
+msgid "Expand"
+msgstr "विस्तारित करें"
+
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+msgid "%lld bytes"
+msgstr "%lld बाइट"
+
+#: crates/ui/src/log_window.rs:266
+msgid "Collapse All"
+msgstr "सभी समेटें"
+
+#: crates/ui/src/log_window.rs:275
+msgid "Collapse"
+msgstr "समेटें"
+
+#: crates/ui/src/names.rs:12
+msgid "Key %lld"
+msgstr "की %lld"
+
+#: crates/ui/src/names.rs:13
+msgid "Knob %lld · Rotate left"
+msgstr "नॉब %lld · बाएँ घुमाएँ"
+
+#: crates/ui/src/names.rs:14
+msgid "Knob %lld · Press"
+msgstr "नॉब %lld · दबाएँ"
+
+#: crates/ui/src/names.rs:15
+msgid "Knob %lld · Rotate right"
+msgstr "नॉब %lld · दाएँ घुमाएँ"
+
+#: crates/ui/src/names.rs:16
+msgid "Knob %lld · Press and rotate left"
+msgstr "नॉब %lld · दबाकर बाएँ घुमाएँ"
+
+#: crates/ui/src/names.rs:18
+msgid "Knob %lld · Press and rotate right"
+msgstr "नॉब %lld · दबाकर दाएँ घुमाएँ"
+
+#: crates/ui/src/names.rs:25
+msgid "Play/Pause"
+msgstr "चलाएँ/पॉज़ करें"
+
+#: crates/ui/src/names.rs:26
+msgid "Stop"
+msgstr "रोकें"
+
+#: crates/ui/src/names.rs:27
+msgid "Prev Song"
+msgstr "पिछला गाना"
+
+#: crates/ui/src/names.rs:28
+msgid "Next Song"
+msgstr "अगला गाना"
+
+#: crates/ui/src/names.rs:29
+msgid "Mute"
+msgstr "म्यूट"
+
+#: crates/ui/src/names.rs:30
+msgid "Volume+"
+msgstr "वॉल्यूम +"
+
+#: crates/ui/src/names.rs:31
+msgid "Volume-"
+msgstr "वॉल्यूम -"
+
+#: crates/ui/src/names.rs:32
+msgid "Brightness+"
+msgstr "ब्राइटनेस +"
+
+#: crates/ui/src/names.rs:33
+msgid "Brightness-"
+msgstr "ब्राइटनेस -"
+
+#: crates/ui/src/names.rs:34
+msgid "Bass+"
+msgstr "बेस +"
+
+#: crates/ui/src/names.rs:35
+msgid "Bass-"
+msgstr "बेस -"
+
+#: crates/ui/src/names.rs:36
+msgid "Treble+"
+msgstr "ट्रेबल +"
+
+#: crates/ui/src/names.rs:37
+msgid "Treble-"
+msgstr "ट्रेबल -"
+
+#: crates/ui/src/names.rs:38
+msgid "Media Player"
+msgstr "मीडिया प्लेयर"
+
+#: crates/ui/src/names.rs:39
+msgid "Email"
+msgstr "ईमेल"
+
+#: crates/ui/src/names.rs:40
+msgid "Calculator"
+msgstr "कैल्क्यूलेटर"
+
+#: crates/ui/src/names.rs:41
+msgid "My Computer"
+msgstr "मेरा कंप्यूटर"
+
+#: crates/ui/src/names.rs:42
+msgid "Web Home"
+msgstr "वेब: होम"
+
+#: crates/ui/src/names.rs:43
+msgid "Web Back"
+msgstr "वेब: वापस"
+
+#: crates/ui/src/names.rs:44
+msgid "Web Forward"
+msgstr "वेब: आगे"
+
+#: crates/ui/src/names.rs:45
+msgid "Web Refresh"
+msgstr "वेब: रीफ़्रेश"
+
+#: crates/ui/src/names.rs:82
+msgid "Mouse Left"
+msgstr "माउस का बायाँ बटन"
+
+#: crates/ui/src/names.rs:83
+msgid "Mouse Centre"
+msgstr "माउस का बीच वाला बटन"
+
+#: crates/ui/src/names.rs:84
+msgid "Mouse Right"
+msgstr "माउस का दायाँ बटन"
+
+#: crates/ui/src/names.rs:85
+msgid "Mouse wheel Up"
+msgstr "माउस व्हील ऊपर"
+
+#: crates/ui/src/names.rs:86
+msgid "Mouse wheel Down"
+msgstr "माउस व्हील नीचे"
+
+#: crates/ui/src/names.rs:87
+msgid "Ctrl + Mouse wheel Up"
+msgstr "Ctrl + माउस व्हील ऊपर"
+
+#: crates/ui/src/names.rs:88
+msgid "Ctrl + Mouse wheel Down"
+msgstr "Ctrl + माउस व्हील नीचे"
+
+#: crates/ui/src/names.rs:89
+msgid "Shift + Mouse wheel Up"
+msgstr "Shift + माउस व्हील ऊपर"
+
+#: crates/ui/src/names.rs:90
+msgid "Shift + Mouse wheel Down"
+msgstr "Shift + माउस व्हील नीचे"
+
+#: crates/ui/src/names.rs:91
+msgid "Alt + Mouse wheel Up"
+msgstr "Alt + माउस व्हील ऊपर"
+
+#: crates/ui/src/names.rs:92
+msgid "Alt + Mouse wheel Down"
+msgstr "Alt + माउस व्हील नीचे"
+
+#: crates/ui/src/names.rs:111
+msgid "Control"
+msgstr "Control"
+
+#: crates/ui/src/names.rs:112
+msgid "Alt"
+msgstr "Alt"
+
+#: crates/ui/src/names.rs:113
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/names.rs:114
+msgid "Super"
+msgstr "Super"
+
+#: crates/ui/src/names.rs:115
+msgid "Right Control"
+msgstr "दायाँ Control"
+
+#: crates/ui/src/names.rs:116
+msgid "Right Alt"
+msgstr "दायाँ Alt"
+
+#: crates/ui/src/names.rs:117
+msgid "Right Shift"
+msgstr "दायाँ Shift"
+
+#: crates/ui/src/names.rs:118
+msgid "Right Super"
+msgstr "दायाँ Super"
+
+#: crates/ui/src/names.rs:124
+msgid "Red"
+msgstr "लाल"
+
+#: crates/ui/src/names.rs:125
+msgid "Orange"
+msgstr "नारंगी"
+
+#: crates/ui/src/names.rs:126
+msgid "Yellow"
+msgstr "पीला"
+
+#: crates/ui/src/names.rs:127
+msgid "Green"
+msgstr "हरा"
+
+#: crates/ui/src/names.rs:128
+msgid "Cyan"
+msgstr "स्यान"
+
+#: crates/ui/src/names.rs:129
+msgid "Blue"
+msgstr "नीला"
+
+#: crates/ui/src/names.rs:130
+msgid "Purple"
+msgstr "जामुनी"
+
+#: crates/ui/src/names.rs:149
+msgid "Keyboard"
+msgstr "कीबोर्ड"
+
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+msgid "Mouse"
+msgstr "माउस"
+
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+msgid "Multimedia"
+msgstr "मल्टीमीडिया"
+
+#: crates/ui/src/names.rs:153
+msgid "Other"
+msgstr "अन्य"
+
+#: crates/ui/src/names.rs:161
+msgid "Off"
+msgstr "बंद"
+
+#: crates/ui/src/names.rs:162
+msgid "Blink Last Key"
+msgstr "टिमटिमाती आख़िरी की"
+
+#: crates/ui/src/names.rs:163
+msgid "Running Light"
+msgstr "चलती रोशनी"
+
+#: crates/ui/src/names.rs:164
+msgid "Mode %lld"
+msgstr "मोड %lld"
+
+#: crates/ui/src/names.rs:170
+msgid "The last key pressed keeps blinking, in a new color with each press."
+msgstr "आख़िरी बार दबाई गई की टिमटिमाती रहती है, और हर बार दबाने पर उसका रंग बदल जाता है।"
+
+#: crates/ui/src/names.rs:171
+msgid "A light runs across the keys in order, in a new color each round."
+msgstr "एक रोशनी कीज़ पर क्रम से चलती है, और हर चक्कर में उसका रंग बदल जाता है।"
+
+#: crates/ui/src/names.rs:186
+msgid "Letters"
+msgstr "अक्षर"
+
+#: crates/ui/src/names.rs:187
+msgid "Numbers"
+msgstr "अंक"
+
+#: crates/ui/src/names.rs:188
+msgid "Editing"
+msgstr "संपादन"
+
+#: crates/ui/src/names.rs:189
+msgid "Symbols"
+msgstr "चिह्न"
+
+#: crates/ui/src/names.rs:190
+msgid "Function Keys"
+msgstr "फ़ंक्शन कीज़"
+
+#: crates/ui/src/names.rs:191
+msgid "Navigation"
+msgstr "नैविगेशन"
+
+#: crates/ui/src/names.rs:192
+msgid "Numpad"
+msgstr "न्यूमेरिक कीपैड"
+
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+msgid "LED"
+msgstr "LED"
+
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+msgid "Delay"
+msgstr "विलंब"
+
+#: crates/ui/src/names.rs:208
+msgid "Saved to the simulator — nothing was written to a keyboard."
+msgstr "सिम्युलेटर में सहेजा गया — किसी कीबोर्ड पर कुछ नहीं लिखा गया।"
+
+#: crates/ui/src/names.rs:209
+msgid "Saved to the keyboard."
+msgstr "कीबोर्ड में सहेजा गया।"
+
+#: crates/ui/src/names.rs:210
+msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
+msgstr "सहेजा गया, लेकिन दोबारा पढ़ने पर कुछ कीज़ या नॉब अलग मिले। वे बदलाव बिना सहेजे ही रहेंगे।"
+
+#: crates/ui/src/names.rs:211
+msgid "Saved, but the keyboard couldn’t be read back to check."
+msgstr "सहेजा गया, लेकिन जाँचने के लिए कीबोर्ड को दोबारा पढ़ा नहीं जा सका।"
+
+#: crates/ui/src/names.rs:212
+msgid "Read from the keyboard."
+msgstr "कीबोर्ड से पढ़ा गया।"
+
+#: crates/ui/src/names.rs:213
+msgid "Nothing to save — no key has changed."
+msgstr "सहेजने के लिए कुछ नहीं — कोई की नहीं बदली।"
+
+#: crates/ui/src/names.rs:214
+msgid "The keyboard couldn’t be asked what it is."
+msgstr "कीबोर्ड से उसका प्रकार नहीं पूछा जा सका।"
+
+#: crates/ui/src/names.rs:215
+msgid "Reading from the keyboard failed."
+msgstr "कीबोर्ड से पढ़ा नहीं जा सका।"
+
+#: crates/ui/src/names.rs:216
+msgid "Some keys or knobs couldn’t be read. They’re shown as before."
+msgstr "कुछ कीज़ या नॉब पढ़े नहीं जा सके। वे पहले की तरह दिखाए गए हैं।"
+
+#: crates/ui/src/names.rs:217
+msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
+msgstr "इस कीबोर्ड का फ़र्मवेयर (प्रकार %lld) अभी जाँचा नहीं गया है। अगर कीज़ गलत पढ़ी या सहेजी जाती हैं, तो कृपया डिवाइस लॉग के साथ इसकी रिपोर्ट करें।"
+
+#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+msgid "Writing to the keyboard failed (%@)."
+msgstr "कीबोर्ड पर लिखा नहीं जा सका (%@)।"
+
+#: crates/ui/src/names.rs:222
+msgid "The keyboard is no longer connected."
+msgstr "कीबोर्ड अब कनेक्टेड नहीं है।"
+
+#: crates/ui/src/names.rs:223
+msgid "A key holds up to %lld presses."
+msgstr "एक की में अधिकतम %lld इनपुट जोड़े जा सकते हैं।"
+
+#: crates/ui/src/names.rs:226
+msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
+msgstr "सिर्फ़ मॉडिफ़ायर कीज़ जोड़ने पर वह की खुद मॉडिफ़ायर की बन जाती है, इसलिए उन्हें दूसरे इनपुट के साथ नहीं जोड़ा जा सकता।"
+
+#: crates/ui/src/names.rs:228
+msgid "Only keys 1–%lld have a color. Select one of them."
+msgstr "रंग सिर्फ़ कीज़ 1–%lld में होता है। इनमें से कोई एक चुनें।"
+
+#: crates/ui/src/names.rs:229
+msgid "This keyboard can’t do that."
+msgstr "यह कीबोर्ड ऐसा नहीं कर सकता।"
+
+#: crates/ui/src/names.rs:239
+msgid "Media Key %@"
+msgstr "मीडिया की %@"
+
+#: crates/ui/src/names.rs:248
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/names.rs:249
+msgid "Escape"
+msgstr "Escape"
+
+#: crates/ui/src/names.rs:250
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/names.rs:251
+msgid "Tab"
+msgstr "Tab"
+
+#: crates/ui/src/names.rs:252
+msgid "Space"
+msgstr "स्पेस"
+
+#: crates/ui/src/names.rs:253
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: crates/ui/src/names.rs:254
+msgid "Menu Key"
+msgstr "मेनू की"
+
+#: crates/ui/src/names.rs:255
+msgid "Print Screen"
+msgstr "Print Screen"
+
+#: crates/ui/src/names.rs:256
+msgid "Scroll Lock"
+msgstr "Scroll Lock"
+
+#: crates/ui/src/names.rs:257
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/names.rs:258
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/names.rs:259
+msgid "Page Up"
+msgstr "Page Up"
+
+#: crates/ui/src/names.rs:260
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/names.rs:261
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/names.rs:262
+msgid "Page Down"
+msgstr "Page Down"
+
+#: crates/ui/src/names.rs:263
+msgid "Right Arrow"
+msgstr "राइट ऐरो"
+
+#: crates/ui/src/names.rs:264
+msgid "Left Arrow"
+msgstr "लेफ़्ट ऐरो"
+
+#: crates/ui/src/names.rs:265
+msgid "Down Arrow"
+msgstr "डाउन ऐरो"
+
+#: crates/ui/src/names.rs:266
+msgid "Up Arrow"
+msgstr "अप ऐरो"
+
+#: crates/ui/src/names.rs:267
+msgid "Num Lock"
+msgstr "Num Lock"
+
+#: crates/ui/src/names.rs:268
+msgid "Keypad Enter"
+msgstr "कीपैड Enter"
+
+#: crates/ui/src/names.rs:278
+msgid "Keypad %@"
+msgstr "कीपैड %@"
+
+#: crates/ui/src/names.rs:280
+msgid "Non-US Key %@ %@"
+msgstr "गैर-US की %1$@ %2$@"
+
+#: crates/ui/src/names.rs:287
+msgid "Looking for the keyboard"
+msgstr "कीबोर्ड खोजा जा रहा है"
+
+#: crates/ui/src/names.rs:288
+msgid "Connected to %@, interface %lld"
+msgstr "%1$@ से कनेक्टेड, इंटरफ़ेस %2$lld"
+
+#: crates/ui/src/names.rs:290
+msgid "The keyboard couldn’t be opened (%@)."
+msgstr "कीबोर्ड खोला नहीं जा सका (%@)।"
+
+#: crates/ui/src/names.rs:292
+msgid "Simulated keyboard: %@"
+msgstr "सिम्युलेटर कीबोर्ड: %@"
+
+#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
+msgid "Report ID %lld"
+msgstr "रिपोर्ट ID %lld"
+
+#: crates/ui/src/names.rs:309
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "कीज़: %1$lld · नॉब: %2$lld · प्रकार %3$lld"
+
+#: crates/ui/src/names.rs:322
+msgid "Interface %lld · %@ · %@ · %@"
+msgstr "इंटरफ़ेस %1$lld · %2$@ · %3$@ · %4$@"
+
+#: crates/ui/src/names.rs:335
+msgid "8890 Packets · %@"
+msgstr "8890 पैकेट · %@"
+
+#: crates/ui/src/names.rs:336
+msgid "884x · Standard Firmware"
+msgstr "884x · मानक फ़र्मवेयर"
+
+#: crates/ui/src/names.rs:337
+msgid "884x · Legacy Firmware"
+msgstr "884x · पुराना फ़र्मवेयर"
+
+#: crates/ui/src/names.rs:338
+msgid "884x · Doesn’t Answer Identification"
+msgstr "884x · प्रकार पूछने पर जवाब नहीं देता"
+
+#: crates/ui/src/pages.rs:71
+msgid "A media key replaces what the key did."
+msgstr "मीडिया की जोड़ने से की का पिछला काम हट जाता है।"
+
+#: crates/ui/src/pages.rs:80
+msgid "A mouse action replaces what the key did."
+msgstr "माउस क्रिया जोड़ने से की का पिछला काम हट जाता है।"
+
+#: crates/ui/src/pages.rs:189
+msgid "Key Layout"
+msgstr "कीज़ का लेआउट"
+
+#: crates/ui/src/pages.rs:190
+msgid "Modifiers Only"
+msgstr "सिर्फ़ मॉडिफ़ायर कीज़"
+
+#: crates/ui/src/pages.rs:191
+msgid "Makes the key hold these modifiers, as a modifier key does."
+msgstr "की दबाए रखने पर ये मॉडिफ़ायर कीज़ भी दबी रहती हैं, जैसे किसी मॉडिफ़ायर की में होता है।"
+
+#: crates/ui/src/pages.rs:264
+msgid "Modifiers apply to the next key."
+msgstr "मॉडिफ़ायर कीज़ अगली की पर लागू होती हैं।"
+
+#: crates/ui/src/pages.rs:266
+msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
+msgstr "मॉडिफ़ायर कीज़ अगली की पर लागू होती हैं। एक की में अधिकतम %lld इनपुट जोड़े जा सकते हैं, और हर मॉडिफ़ायर की एक इनपुट गिनी जाती है।"
+
+#: crates/ui/src/pages.rs:271
+msgid "Modifiers apply to the next key. A key holds up to %lld presses."
+msgstr "मॉडिफ़ायर कीज़ अगली की पर लागू होती हैं। एक की में अधिकतम %lld इनपुट जोड़े जा सकते हैं।"
+
+#: crates/ui/src/pages.rs:335
+msgid "This keyboard doesn’t take this key."
+msgstr "इस कीबोर्ड में यह की नहीं जोड़ी जा सकती।"
+
+#: crates/ui/src/pages.rs:360
+msgid "More Keys"
+msgstr "अन्य कीज़"
+
+#: crates/ui/src/pages.rs:377
+msgid "Modifiers"
+msgstr "मॉडिफ़ायर कीज़"
+
+#: crates/ui/src/pages.rs:396
+msgid "Shift Symbols"
+msgstr "Shift चिह्न"
+
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+msgid "Color"
+msgstr "रंग"
+
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+msgid "Lighting is set per layer; no key selection is needed."
+msgstr "लाइटिंग हर लेयर के लिए अलग सेट होती है, इसलिए कोई की चुनने की ज़रूरत नहीं है।"
+
+#: crates/ui/src/pages.rs:548
+msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
+msgstr "कीबोर्ड पर कीज़ 1–%lld में से कोई एक चुनें, फिर उसका रंग चुनें।"
+
+#: crates/ui/src/pages.rs:594
+msgid "Effect"
+msgstr "प्रभाव"
+
+#: crates/ui/src/pages.rs:677
+msgid "The selected key has no presses."
+msgstr "चुनी गई की में कोई इनपुट नहीं है।"
+
+#: crates/ui/src/pages.rs:681
+msgid "Press %lld"
+msgstr "इनपुट %lld"
+
+#: crates/ui/src/pages.rs:697
+msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
+msgstr "हर इनपुट भेजे जाने से पहले रुक सकता है। पहले “कीज़” पेज पर की में इनपुट जोड़ें।"
+
+#: crates/ui/src/pages.rs:711
+msgid "One wait for the whole key. Its presses stay."
+msgstr "पूरी की के लिए एक ही विलंब। उसके इनपुट वैसे ही रहते हैं।"
+
+#: crates/ui/src/preferences.rs:30
+msgid "Language & Appearance"
+msgstr "भाषा और प्रकटन"
+
+#: crates/ui/src/preferences.rs:31
+msgid "The base language is English. You can follow the system language or choose one yourself."
+msgstr "ऐप की मूल भाषा अंग्रेज़ी है। आप सिस्टम की भाषा के अनुसार चल सकते हैं या खुद कोई भाषा चुन सकते हैं।"
+
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+msgid "Follow System"
+msgstr "सिस्टम के अनुसार"
+
+#: crates/ui/src/preferences.rs:39
+msgid "Language"
+msgstr "भाषा"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Light"
+msgstr "लाइट"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Dark"
+msgstr "डार्क"
+
+#: crates/ui/src/preferences.rs:51
+msgid "Appearance"
+msgstr "प्रकटन"
+
+#: crates/ui/src/preferences.rs:62
+msgid "UI"
+msgstr "UI"
+
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+msgid "Preferences"
+msgstr "वरीयताएँ"
+
+#: crates/ui/src/preferences.rs:66
+msgid "General"
+msgstr "सामान्य"
+
+#: crates/ui/src/preferences.rs:69
+msgid "Prevent key repeat after changing the lighting"
+msgstr "लाइटिंग बदलने के बाद कीज़ का दोहराव रोकें"
+
+#: crates/ui/src/preferences.rs:77
+msgid "Firmware Workarounds"
+msgstr "फ़र्मवेयर बग से बचाव"
+
+#: crates/ui/src/preferences.rs:78
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "लाइटिंग सहेजने के बाद, 1189:8890 कीबोर्ड पर कोई की दबाने से उसका पहला अक्षर बिना रुके बार-बार टाइप होता रहता है (इसके निर्माता का सॉफ़्टवेयर भी ऐसा ही करता है)। यह विकल्प चालू होने पर, ऐप लाइटिंग के बाद सहेजने का एक और कमांड भेजकर इसे रोकता है; कीज़ की सेटिंग वैसी ही रहती है। बंद होने पर, ऐप सिर्फ़ वही भेजता है जो निर्माता का सॉफ़्टवेयर भेजता है।"
+
+#: crates/ui/src/preferences.rs:85
+msgid "Check for updates automatically"
+msgstr "अपने आप अपडेट जाँचें"
+
+#: crates/ui/src/preferences.rs:130
+msgid "Language Changed"
+msgstr "भाषा बदल गई"
+
+#: crates/ui/src/preferences.rs:131
+msgid "%@ needs to relaunch to apply the change."
+msgstr "बदलाव लागू करने के लिए %@ को रीलॉन्च करना होगा।"
+
+#: crates/ui/src/preferences.rs:133
+msgid "Later"
+msgstr "बाद में"
+
+#: crates/ui/src/preferences.rs:133
+msgid "Relaunch Now"
+msgstr "अभी रीलॉन्च करें"
+
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ मुफ़्त है। अगर यह आपके काम आया है, तो आपका सहयोग बहुत मायने रखता है।"
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "सहयोग करें"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — छोटे USB मैक्रो कीबोर्ड की कीज़, नॉब और लाइटिंग सेट करने वाला ऐप"
+
+#: crates/ui/src/window.rs:76
+msgid "Keys appear here once the keyboard is connected."
+msgstr "कीबोर्ड कनेक्ट होने पर यहाँ कीज़ दिखेंगी।"
+
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+msgid "Shape…"
+msgstr "आकृति…"
+
+#: crates/ui/src/window.rs:143
+msgid "Download"
+msgstr "डाउनलोड करें"
+
+#: crates/ui/src/window.rs:330
+msgid "Clear Key"
+msgstr "की साफ़ करें"
+
+#: crates/ui/src/window.rs:339
+msgid "Check for Updates…"
+msgstr "अपडेट जाँचें…"
+
+#: crates/ui/src/window.rs:341
+msgid "About %@"
+msgstr "%@ परिचय"
+
+#: crates/ui/src/window.rs:392
+msgid "%@ is up to date."
+msgstr "%@ अप-टू-डेट है।"
+
+#: crates/ui/src/window.rs:393
+msgid "Couldn’t check for updates."
+msgstr "अपडेट जाँचे नहीं जा सके।"
+
+#: crates/ui/src/window.rs:400
+msgid "%1$@ %2$@ is available."
+msgstr "%1$@ %2$@ उपलब्ध है।"
+
+#: crates/ui/src/window.rs:426
+msgid "Keyboard on USB"
+msgstr "USB से जुड़ा कीबोर्ड"
+
+#: crates/ui/src/window.rs:588
+msgid "Switch Keyboards?"
+msgstr "कीबोर्ड स्विच करें?"
+
+#: crates/ui/src/window.rs:589
+msgid "Changes you haven’t saved will be lost."
+msgstr "आपके बिना सहेजे बदलाव खो जाएँगे।"
+
+#: crates/ui/src/window.rs:591
+msgid "Switch"
+msgstr "स्विच करें"
+
+#: crates/ui/src/window.rs:627
+msgid "Simulator in use"
+msgstr "सिम्युलेटर इस्तेमाल में है"
+
+#: crates/ui/src/window.rs:630
+msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
+msgstr "यह असली कीबोर्ड नहीं है। यहाँ आप जो भी सहेजेंगे, वह किसी कीबोर्ड पर नहीं लिखा जाएगा।"
+
+#: crates/ui/src/window.rs:638
+msgid "Back to the Keyboard on USB"
+msgstr "USB से जुड़े कीबोर्ड पर वापस जाएँ"

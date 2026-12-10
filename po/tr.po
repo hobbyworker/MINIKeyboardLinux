@@ -1,0 +1,995 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: minikeyboard\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+msgid "Simulator"
+msgstr "Simülatör"
+
+#: crates/ui/src/dialogs.rs:63
+msgid "The keyboard reports its keys and knobs: %@"
+msgstr "Klavyenin bildirdiği tuşlar ve döner düğmeler: %@"
+
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+msgid "Keys: %lld · Knobs: %lld"
+msgstr "%lld tuş · %lld döner düğme"
+
+#: crates/ui/src/dialogs.rs:65
+msgid "The keyboard doesn’t say how many keys and knobs it has."
+msgstr "Klavye, kaç tuşu ve döner düğmesi olduğunu bildirmiyor."
+
+#: crates/ui/src/dialogs.rs:68
+msgid "Its real shape isn’t known either. Set how many keys and knobs it has and how many keys are in a row, then rotate it to match how it sits in front of you."
+msgstr "Gerçek şekli de bilinmiyor. Kaç tuşu ve döner düğmesi olduğunu ve bir satırda kaç tuş bulunduğunu ayarlayın, ardından klavyenin önünüzde duruşuna göre döndürün."
+
+#: crates/ui/src/dialogs.rs:72
+msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
+msgstr "Klavyeye uyan şekli seçin, ardından klavyenin önünüzde duruşuna göre döndürün."
+
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+msgid "Rotate"
+msgstr "Döndür"
+
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+msgid "Cancel"
+msgstr "Vazgeç"
+
+#: crates/ui/src/dialogs.rs:174
+msgid "Done"
+msgstr "Bitti"
+
+#: crates/ui/src/dialogs.rs:189
+msgid "Choose the Keyboard’s Shape"
+msgstr "Klavyenin Şeklini Seçin"
+
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+msgid "Keys"
+msgstr "Tuşlar"
+
+#: crates/ui/src/dialogs.rs:244
+msgid "Keys per row"
+msgstr "Satır başına tuş"
+
+#: crates/ui/src/dialogs.rs:247
+msgid "Knobs"
+msgstr "Döner Düğmeler"
+
+#: crates/ui/src/dialogs.rs:348
+msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
+msgstr "Linux, bir uygulamanın USB klavyeyi açmasına yalnızca bir udev kuralı aygıtı oturum açmış kullanıcıya verdiğinde izin verir. Bu komutları bir terminalde bir kez çalıştırın — %@ dosyasını yazarlar — ardından klavyeyi yeniden takın."
+
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
+msgid "Copy"
+msgstr "Kopyala"
+
+#: crates/ui/src/dialogs.rs:379
+msgid "Allow Access to the Keyboard"
+msgstr "Klavyeye Erişime İzin Ver"
+
+#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+msgid "Choose a Keyboard"
+msgstr "Bir Klavye Seçin"
+
+#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+msgid "Keyboard Information"
+msgstr "Klavye Bilgileri"
+
+#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+msgid "Retry"
+msgstr "Yeniden Dene"
+
+#: crates/ui/src/header.rs:62
+msgid "How to Allow…"
+msgstr "Nasıl İzin Verilir…"
+
+#: crates/ui/src/header.rs:79
+msgid "Main Menu"
+msgstr "Ana Menü"
+
+#: crates/ui/src/header.rs:83
+msgid "Save"
+msgstr "Kaydet"
+
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+msgid "Save to Keyboard"
+msgstr "Klavyeye Kaydet"
+
+#: crates/ui/src/header.rs:86
+msgid "Read"
+msgstr "Oku"
+
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+msgid "Read from Keyboard"
+msgstr "Klavyeden Oku"
+
+#: crates/ui/src/header.rs:163
+msgid "Not Connected"
+msgstr "Bağlı Değil"
+
+#: crates/ui/src/header.rs:163
+msgid "Connect the keyboard via USB."
+msgstr "Klavyeyi USB ile bağlayın."
+
+#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+msgid "Access to the keyboard is needed"
+msgstr "Klavyeye erişim izni gerekiyor"
+
+#: crates/ui/src/header.rs:166
+msgid "Add the udev rule for this keyboard, then plug it in again."
+msgstr "Bu klavye için udev kuralını ekleyin, ardından klavyeyi yeniden takın."
+
+#: crates/ui/src/header.rs:168
+msgid "The keyboard couldn’t be opened"
+msgstr "Klavye açılamadı"
+
+#: crates/ui/src/header.rs:171
+msgid "Asking the keyboard what it is…"
+msgstr "Klavyenin türü soruluyor…"
+
+#: crates/ui/src/header.rs:172
+msgid "Reading…"
+msgstr "Okunuyor…"
+
+#: crates/ui/src/header.rs:173
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: crates/ui/src/header.rs:174
+msgid "Simulated Keyboard"
+msgstr "Simülatör Klavyesi"
+
+#: crates/ui/src/header.rs:175
+msgid "Connected"
+msgstr "Bağlı"
+
+#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+msgid "%@ · %@"
+msgstr "%@ · %@"
+
+#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+msgid "Layer %lld"
+msgstr "Katman %lld"
+
+#: crates/ui/src/header.rs:278
+msgid "Not provided by the keyboard"
+msgstr "Klavye bildirmiyor"
+
+#: crates/ui/src/header.rs:287
+msgid "Name"
+msgstr "Ad"
+
+#: crates/ui/src/header.rs:288
+msgid "Manufacturer"
+msgstr "Üretici"
+
+#: crates/ui/src/header.rs:289
+msgid "Serial Number"
+msgstr "Seri Numarası"
+
+#: crates/ui/src/header.rs:291
+msgid "Chip"
+msgstr "Çip"
+
+#: crates/ui/src/header.rs:293
+msgid "Firmware"
+msgstr "Firmware"
+
+#: crates/ui/src/header.rs:304
+msgid "Not tested yet"
+msgstr "Henüz test edilmedi"
+
+#: crates/ui/src/header.rs:319
+msgid "Power"
+msgstr "Güç"
+
+#: crates/ui/src/header.rs:333
+msgid "Interfaces"
+msgstr "Arabirimler"
+
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+msgid "Configuration Channel"
+msgstr "Yapılandırma Kanalı"
+
+#: crates/ui/src/header.rs:336
+msgid "Commands"
+msgstr "Komut Seti"
+
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
+msgid "Select a key or knob."
+msgstr "Bir tuş veya döner düğme seçin."
+
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+msgid "Clear"
+msgstr "Temizle"
+
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+msgid "Clear Layer"
+msgstr "Katmanı Temizle"
+
+#: crates/ui/src/inspector.rs:84
+msgid "Next key with %@"
+msgstr "Sonraki tuş %@ ile"
+
+#: crates/ui/src/inspector.rs:97
+msgid "Unsaved changes"
+msgstr "Kaydedilmemiş değişiklikler"
+
+#: crates/ui/src/inspector.rs:102
+msgid "No unsaved changes"
+msgstr "Kaydedilmemiş değişiklik yok"
+
+#: crates/ui/src/inspector.rs:124
+msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
+msgstr "Bilinmiyor — bu klavye, tuşlarının ne yaptığını bildirmez. Burada ayarladığınız her şey, kaydettiğinizde klavyeye yazılır."
+
+#: crates/ui/src/inspector.rs:132
+msgid "Nothing"
+msgstr "Yok"
+
+#: crates/ui/src/inspector.rs:163
+msgid "Waits %lld ms"
+msgstr "%lld ms bekler"
+
+#: crates/ui/src/inspector.rs:165
+msgid "%lld of %lld presses"
+msgstr "%1$lld / %2$lld tuş vuruşu"
+
+#: crates/ui/src/inspector.rs:168
+msgid "Remove Last Press"
+msgstr "Son Tuş Vuruşunu Kaldır"
+
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
+msgid "Expand All"
+msgstr "Tümünün İçeriğini Göster"
+
+#: crates/ui/src/log_window.rs:62
+msgid "No packets yet."
+msgstr "Henüz paket yok."
+
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+msgid "Device Log"
+msgstr "Aygıt Günlüğü"
+
+#: crates/ui/src/log_window.rs:154
+msgid "Packets: %lld"
+msgstr "%lld paket"
+
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
+msgid "Expand"
+msgstr "İçeriği Göster"
+
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+msgid "%lld bytes"
+msgstr "%lld bayt"
+
+#: crates/ui/src/log_window.rs:266
+msgid "Collapse All"
+msgstr "Tümünün İçeriğini Gizle"
+
+#: crates/ui/src/log_window.rs:275
+msgid "Collapse"
+msgstr "İçeriği Gizle"
+
+#: crates/ui/src/names.rs:12
+msgid "Key %lld"
+msgstr "Tuş %lld"
+
+#: crates/ui/src/names.rs:13
+msgid "Knob %lld · Rotate left"
+msgstr "Döner Düğme %lld · Sola döndürme"
+
+#: crates/ui/src/names.rs:14
+msgid "Knob %lld · Press"
+msgstr "Döner Düğme %lld · Basma"
+
+#: crates/ui/src/names.rs:15
+msgid "Knob %lld · Rotate right"
+msgstr "Döner Düğme %lld · Sağa döndürme"
+
+#: crates/ui/src/names.rs:16
+msgid "Knob %lld · Press and rotate left"
+msgstr "Döner Düğme %lld · Basılı tutarak sola döndürme"
+
+#: crates/ui/src/names.rs:18
+msgid "Knob %lld · Press and rotate right"
+msgstr "Döner Düğme %lld · Basılı tutarak sağa döndürme"
+
+#: crates/ui/src/names.rs:25
+msgid "Play/Pause"
+msgstr "Çal/Duraklat"
+
+#: crates/ui/src/names.rs:26
+msgid "Stop"
+msgstr "Durdur"
+
+#: crates/ui/src/names.rs:27
+msgid "Prev Song"
+msgstr "Önceki Parça"
+
+#: crates/ui/src/names.rs:28
+msgid "Next Song"
+msgstr "Sonraki Parça"
+
+#: crates/ui/src/names.rs:29
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+#: crates/ui/src/names.rs:30
+msgid "Volume+"
+msgstr "Ses +"
+
+#: crates/ui/src/names.rs:31
+msgid "Volume-"
+msgstr "Ses -"
+
+#: crates/ui/src/names.rs:32
+msgid "Brightness+"
+msgstr "Parlaklık +"
+
+#: crates/ui/src/names.rs:33
+msgid "Brightness-"
+msgstr "Parlaklık -"
+
+#: crates/ui/src/names.rs:34
+msgid "Bass+"
+msgstr "Bas +"
+
+#: crates/ui/src/names.rs:35
+msgid "Bass-"
+msgstr "Bas -"
+
+#: crates/ui/src/names.rs:36
+msgid "Treble+"
+msgstr "Tiz +"
+
+#: crates/ui/src/names.rs:37
+msgid "Treble-"
+msgstr "Tiz -"
+
+#: crates/ui/src/names.rs:38
+msgid "Media Player"
+msgstr "Medya Oynatıcı"
+
+#: crates/ui/src/names.rs:39
+msgid "Email"
+msgstr "E-posta"
+
+#: crates/ui/src/names.rs:40
+msgid "Calculator"
+msgstr "Hesap Makinesi"
+
+#: crates/ui/src/names.rs:41
+msgid "My Computer"
+msgstr "Bilgisayarım"
+
+#: crates/ui/src/names.rs:42
+msgid "Web Home"
+msgstr "Web: Ana Sayfa"
+
+#: crates/ui/src/names.rs:43
+msgid "Web Back"
+msgstr "Web: Geri"
+
+#: crates/ui/src/names.rs:44
+msgid "Web Forward"
+msgstr "Web: İleri"
+
+#: crates/ui/src/names.rs:45
+msgid "Web Refresh"
+msgstr "Web: Yenile"
+
+#: crates/ui/src/names.rs:82
+msgid "Mouse Left"
+msgstr "Sol Fare Düğmesi"
+
+#: crates/ui/src/names.rs:83
+msgid "Mouse Centre"
+msgstr "Orta Fare Düğmesi"
+
+#: crates/ui/src/names.rs:84
+msgid "Mouse Right"
+msgstr "Sağ Fare Düğmesi"
+
+#: crates/ui/src/names.rs:85
+msgid "Mouse wheel Up"
+msgstr "Fare Tekerleği Yukarı"
+
+#: crates/ui/src/names.rs:86
+msgid "Mouse wheel Down"
+msgstr "Fare Tekerleği Aşağı"
+
+#: crates/ui/src/names.rs:87
+msgid "Ctrl + Mouse wheel Up"
+msgstr "Ctrl + Fare Tekerleği Yukarı"
+
+#: crates/ui/src/names.rs:88
+msgid "Ctrl + Mouse wheel Down"
+msgstr "Ctrl + Fare Tekerleği Aşağı"
+
+#: crates/ui/src/names.rs:89
+msgid "Shift + Mouse wheel Up"
+msgstr "Shift + Fare Tekerleği Yukarı"
+
+#: crates/ui/src/names.rs:90
+msgid "Shift + Mouse wheel Down"
+msgstr "Shift + Fare Tekerleği Aşağı"
+
+#: crates/ui/src/names.rs:91
+msgid "Alt + Mouse wheel Up"
+msgstr "Alt + Fare Tekerleği Yukarı"
+
+#: crates/ui/src/names.rs:92
+msgid "Alt + Mouse wheel Down"
+msgstr "Alt + Fare Tekerleği Aşağı"
+
+#: crates/ui/src/names.rs:111
+msgid "Control"
+msgstr "Kontrol"
+
+#: crates/ui/src/names.rs:112
+msgid "Alt"
+msgstr "Alt"
+
+#: crates/ui/src/names.rs:113
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/names.rs:114
+msgid "Super"
+msgstr "Super"
+
+#: crates/ui/src/names.rs:115
+msgid "Right Control"
+msgstr "Sağ Kontrol"
+
+#: crates/ui/src/names.rs:116
+msgid "Right Alt"
+msgstr "Sağ Alt"
+
+#: crates/ui/src/names.rs:117
+msgid "Right Shift"
+msgstr "Sağ Shift"
+
+#: crates/ui/src/names.rs:118
+msgid "Right Super"
+msgstr "Sağ Super"
+
+#: crates/ui/src/names.rs:124
+msgid "Red"
+msgstr "Kırmızı"
+
+#: crates/ui/src/names.rs:125
+msgid "Orange"
+msgstr "Turuncu"
+
+#: crates/ui/src/names.rs:126
+msgid "Yellow"
+msgstr "Sarı"
+
+#: crates/ui/src/names.rs:127
+msgid "Green"
+msgstr "Yeşil"
+
+#: crates/ui/src/names.rs:128
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+#: crates/ui/src/names.rs:129
+msgid "Blue"
+msgstr "Mavi"
+
+#: crates/ui/src/names.rs:130
+msgid "Purple"
+msgstr "Mor"
+
+#: crates/ui/src/names.rs:149
+msgid "Keyboard"
+msgstr "Klavye"
+
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+msgid "Mouse"
+msgstr "Fare"
+
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+msgid "Multimedia"
+msgstr "Çoklu Ortam"
+
+#: crates/ui/src/names.rs:153
+msgid "Other"
+msgstr "Diğer"
+
+#: crates/ui/src/names.rs:161
+msgid "Off"
+msgstr "Kapalı"
+
+#: crates/ui/src/names.rs:162
+msgid "Blink Last Key"
+msgstr "Yanıp Sönen Son Tuş"
+
+#: crates/ui/src/names.rs:163
+msgid "Running Light"
+msgstr "Akan Işık"
+
+#: crates/ui/src/names.rs:164
+msgid "Mode %lld"
+msgstr "Mod %lld"
+
+#: crates/ui/src/names.rs:170
+msgid "The last key pressed keeps blinking, in a new color with each press."
+msgstr "Son basılan tuş yanıp sönmeye devam eder; her basışta renk değişir."
+
+#: crates/ui/src/names.rs:171
+msgid "A light runs across the keys in order, in a new color each round."
+msgstr "Işık tuşların üzerinden sırayla akar; her turda renk değişir."
+
+#: crates/ui/src/names.rs:186
+msgid "Letters"
+msgstr "Harfler"
+
+#: crates/ui/src/names.rs:187
+msgid "Numbers"
+msgstr "Rakamlar"
+
+#: crates/ui/src/names.rs:188
+msgid "Editing"
+msgstr "Düzenleme"
+
+#: crates/ui/src/names.rs:189
+msgid "Symbols"
+msgstr "Semboller"
+
+#: crates/ui/src/names.rs:190
+msgid "Function Keys"
+msgstr "İşlev Tuşları"
+
+#: crates/ui/src/names.rs:191
+msgid "Navigation"
+msgstr "Dolaşma"
+
+#: crates/ui/src/names.rs:192
+msgid "Numpad"
+msgstr "Sayısal Tuş Takımı"
+
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+msgid "LED"
+msgstr "LED"
+
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+msgid "Delay"
+msgstr "Gecikme"
+
+#: crates/ui/src/names.rs:208
+msgid "Saved to the simulator — nothing was written to a keyboard."
+msgstr "Simülatöre kaydedildi — hiçbir klavyeye bir şey yazılmadı."
+
+#: crates/ui/src/names.rs:209
+msgid "Saved to the keyboard."
+msgstr "Klavyeye kaydedildi."
+
+#: crates/ui/src/names.rs:210
+msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
+msgstr "Kaydedildi, ancak geri okunduğunda bazı tuşlar veya döner düğmeler farklı çıktı. Bu değişiklikler kaydedilmemiş olarak kalır."
+
+#: crates/ui/src/names.rs:211
+msgid "Saved, but the keyboard couldn’t be read back to check."
+msgstr "Kaydedildi, ancak doğrulamak için klavyeden geri okunamadı."
+
+#: crates/ui/src/names.rs:212
+msgid "Read from the keyboard."
+msgstr "Klavyeden okundu."
+
+#: crates/ui/src/names.rs:213
+msgid "Nothing to save — no key has changed."
+msgstr "Kaydedilecek bir şey yok — hiçbir tuş değişmedi."
+
+#: crates/ui/src/names.rs:214
+msgid "The keyboard couldn’t be asked what it is."
+msgstr "Klavyenin türü sorulamadı."
+
+#: crates/ui/src/names.rs:215
+msgid "Reading from the keyboard failed."
+msgstr "Klavyeden okunamadı."
+
+#: crates/ui/src/names.rs:216
+msgid "Some keys or knobs couldn’t be read. They’re shown as before."
+msgstr "Bazı tuşlar veya döner düğmeler okunamadı. Bunlar önceki gibi gösteriliyor."
+
+#: crates/ui/src/names.rs:217
+msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
+msgstr "Bu klavyenin firmware’i (tür %lld) henüz test edilmedi. Tuşlar yanlış okunur veya kaydedilirse lütfen aygıt günlüğüyle birlikte bildirin."
+
+#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+msgid "Writing to the keyboard failed (%@)."
+msgstr "Klavyeye yazılamadı (%@)."
+
+#: crates/ui/src/names.rs:222
+msgid "The keyboard is no longer connected."
+msgstr "Klavye artık bağlı değil."
+
+#: crates/ui/src/names.rs:223
+msgid "A key holds up to %lld presses."
+msgstr "Bir tuşa en fazla %lld tuş vuruşu atanabilir."
+
+#: crates/ui/src/names.rs:226
+msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
+msgstr "Yalnızca niteleme tuşları atanırsa tuş bir niteleme tuşuna dönüşür; bu yüzden başka tuş vuruşlarıyla birlikte kullanılamazlar."
+
+#: crates/ui/src/names.rs:228
+msgid "Only keys 1–%lld have a color. Select one of them."
+msgstr "Yalnızca 1–%lld numaralı tuşların rengi vardır. Bunlardan birini seçin."
+
+#: crates/ui/src/names.rs:229
+msgid "This keyboard can’t do that."
+msgstr "Bu klavye bunu desteklemiyor."
+
+#: crates/ui/src/names.rs:239
+msgid "Media Key %@"
+msgstr "Medya Tuşu %@"
+
+#: crates/ui/src/names.rs:248
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/names.rs:249
+msgid "Escape"
+msgstr "Esc"
+
+#: crates/ui/src/names.rs:250
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/names.rs:251
+msgid "Tab"
+msgstr "Tab"
+
+#: crates/ui/src/names.rs:252
+msgid "Space"
+msgstr "Boşluk"
+
+#: crates/ui/src/names.rs:253
+msgid "Caps Lock"
+msgstr "Büyük Harf Kilidi"
+
+#: crates/ui/src/names.rs:254
+msgid "Menu Key"
+msgstr "Menü Tuşu"
+
+#: crates/ui/src/names.rs:255
+msgid "Print Screen"
+msgstr "Ekranı Yazdır"
+
+#: crates/ui/src/names.rs:256
+msgid "Scroll Lock"
+msgstr "Sarma Kilidi"
+
+#: crates/ui/src/names.rs:257
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/names.rs:258
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/names.rs:259
+msgid "Page Up"
+msgstr "Page Up"
+
+#: crates/ui/src/names.rs:260
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/names.rs:261
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/names.rs:262
+msgid "Page Down"
+msgstr "Page Down"
+
+#: crates/ui/src/names.rs:263
+msgid "Right Arrow"
+msgstr "Sağ Ok"
+
+#: crates/ui/src/names.rs:264
+msgid "Left Arrow"
+msgstr "Sol Ok"
+
+#: crates/ui/src/names.rs:265
+msgid "Down Arrow"
+msgstr "Aşağı Ok"
+
+#: crates/ui/src/names.rs:266
+msgid "Up Arrow"
+msgstr "Yukarı Ok"
+
+#: crates/ui/src/names.rs:267
+msgid "Num Lock"
+msgstr "Num Lock"
+
+#: crates/ui/src/names.rs:268
+msgid "Keypad Enter"
+msgstr "Sayısal Tuş Takımı Enter"
+
+#: crates/ui/src/names.rs:278
+msgid "Keypad %@"
+msgstr "Sayısal Tuş Takımı %@"
+
+#: crates/ui/src/names.rs:280
+msgid "Non-US Key %@ %@"
+msgstr "ABD Dışı Tuş %1$@ %2$@"
+
+#: crates/ui/src/names.rs:287
+msgid "Looking for the keyboard"
+msgstr "Klavye aranıyor"
+
+#: crates/ui/src/names.rs:288
+msgid "Connected to %@, interface %lld"
+msgstr "Bağlandı: %1$@, arabirim %2$lld"
+
+#: crates/ui/src/names.rs:290
+msgid "The keyboard couldn’t be opened (%@)."
+msgstr "Klavye açılamadı (%@)."
+
+#: crates/ui/src/names.rs:292
+msgid "Simulated keyboard: %@"
+msgstr "Simülatör klavyesi: %@"
+
+#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
+msgid "Report ID %lld"
+msgstr "Rapor Kimliği %lld"
+
+#: crates/ui/src/names.rs:309
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "%1$lld tuş · %2$lld döner düğme · Tür %3$lld"
+
+#: crates/ui/src/names.rs:322
+msgid "Interface %lld · %@ · %@ · %@"
+msgstr "Arabirim %1$lld · %2$@ · %3$@ · %4$@"
+
+#: crates/ui/src/names.rs:335
+msgid "8890 Packets · %@"
+msgstr "8890 Paketleri · %@"
+
+#: crates/ui/src/names.rs:336
+msgid "884x · Standard Firmware"
+msgstr "884x · Standart Firmware"
+
+#: crates/ui/src/names.rs:337
+msgid "884x · Legacy Firmware"
+msgstr "884x · Eski Firmware"
+
+#: crates/ui/src/names.rs:338
+msgid "884x · Doesn’t Answer Identification"
+msgstr "884x · Tür Sorgusuna Yanıt Vermiyor"
+
+#: crates/ui/src/pages.rs:71
+msgid "A media key replaces what the key did."
+msgstr "Medya tuşu, tuşun önceki işlevinin yerini alır."
+
+#: crates/ui/src/pages.rs:80
+msgid "A mouse action replaces what the key did."
+msgstr "Fare eylemi, tuşun önceki işlevinin yerini alır."
+
+#: crates/ui/src/pages.rs:189
+msgid "Key Layout"
+msgstr "Tuş Düzeni"
+
+#: crates/ui/src/pages.rs:190
+msgid "Modifiers Only"
+msgstr "Yalnızca Niteleme Tuşları"
+
+#: crates/ui/src/pages.rs:191
+msgid "Makes the key hold these modifiers, as a modifier key does."
+msgstr "Tuş basılıyken bu niteleme tuşları da basılı sayılır; tuş, bir niteleme tuşu gibi çalışır."
+
+#: crates/ui/src/pages.rs:264
+msgid "Modifiers apply to the next key."
+msgstr "Niteleme tuşları bir sonraki tuşa uygulanır."
+
+#: crates/ui/src/pages.rs:266
+msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
+msgstr "Niteleme tuşları bir sonraki tuşa uygulanır. Her niteleme tuşu bir tuş vuruşu sayılır ve bir tuşa en fazla %lld tuş vuruşu atanabilir."
+
+#: crates/ui/src/pages.rs:271
+msgid "Modifiers apply to the next key. A key holds up to %lld presses."
+msgstr "Niteleme tuşları bir sonraki tuşa uygulanır. Bir tuşa en fazla %lld tuş vuruşu atanabilir."
+
+#: crates/ui/src/pages.rs:335
+msgid "This keyboard doesn’t take this key."
+msgstr "Bu tuş bu klavyeye atanamaz."
+
+#: crates/ui/src/pages.rs:360
+msgid "More Keys"
+msgstr "Diğer Tuşlar"
+
+#: crates/ui/src/pages.rs:377
+msgid "Modifiers"
+msgstr "Niteleme Tuşları"
+
+#: crates/ui/src/pages.rs:396
+msgid "Shift Symbols"
+msgstr "Shift Sembolleri"
+
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+msgid "Color"
+msgstr "Renk"
+
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+msgid "Lighting is set per layer; no key selection is needed."
+msgstr "Aydınlatma her katman için ayrı ayarlanır; tuş seçmeniz gerekmez."
+
+#: crates/ui/src/pages.rs:548
+msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
+msgstr "Klavyede 1–%lld numaralı tuşlardan birini seçin, ardından rengini belirleyin."
+
+#: crates/ui/src/pages.rs:594
+msgid "Effect"
+msgstr "Efekt"
+
+#: crates/ui/src/pages.rs:677
+msgid "The selected key has no presses."
+msgstr "Seçili tuşta tuş vuruşu yok."
+
+#: crates/ui/src/pages.rs:681
+msgid "Press %lld"
+msgstr "Tuş Vuruşu %lld"
+
+#: crates/ui/src/pages.rs:697
+msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
+msgstr "Her tuş vuruşu gönderilmeden önce bekleyebilir. Önce Tuşlar sayfasında tuşa tuş vuruşları ekleyin."
+
+#: crates/ui/src/pages.rs:711
+msgid "One wait for the whole key. Its presses stay."
+msgstr "Tuşun tamamı için tek bir bekleme. Tuş vuruşları olduğu gibi kalır."
+
+#: crates/ui/src/preferences.rs:30
+msgid "Language & Appearance"
+msgstr "Dil ve Görünüş"
+
+#: crates/ui/src/preferences.rs:31
+msgid "The base language is English. You can follow the system language or choose one yourself."
+msgstr "Temel dil İngilizcedir. Sistem dilini izleyebilir veya kendiniz bir dil seçebilirsiniz."
+
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+msgid "Follow System"
+msgstr "Sistemi İzle"
+
+#: crates/ui/src/preferences.rs:39
+msgid "Language"
+msgstr "Dil"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Light"
+msgstr "Açık"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Dark"
+msgstr "Koyu"
+
+#: crates/ui/src/preferences.rs:51
+msgid "Appearance"
+msgstr "Görünüş"
+
+#: crates/ui/src/preferences.rs:62
+msgid "UI"
+msgstr "UI"
+
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+msgid "Preferences"
+msgstr "Tercihler"
+
+#: crates/ui/src/preferences.rs:66
+msgid "General"
+msgstr "Genel"
+
+#: crates/ui/src/preferences.rs:69
+msgid "Prevent key repeat after changing the lighting"
+msgstr "Aydınlatma değiştirildikten sonra tuş tekrarını önle"
+
+#: crates/ui/src/preferences.rs:77
+msgid "Firmware Workarounds"
+msgstr "Firmware Hatası Önlemleri"
+
+#: crates/ui/src/preferences.rs:78
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "1189:8890 klavyesi, aydınlatması kaydedildikten sonra bir tuşa basıldığında o tuşun ilk tuş vuruşunu durmadan tekrarlar (üreticinin yazılımında da aynısı olur). Bu seçenek açıkken uygulama, bunu önlemek için aydınlatmadan sonra bir kaydetme komutu daha gönderir; tuşlar olduğu gibi kalır. Kapalıyken uygulama yalnızca üreticinin yazılımının gönderdiklerini gönderir."
+
+#: crates/ui/src/preferences.rs:85
+msgid "Check for updates automatically"
+msgstr "Güncellemeleri otomatik olarak denetle"
+
+#: crates/ui/src/preferences.rs:130
+msgid "Language Changed"
+msgstr "Dil Değiştirildi"
+
+#: crates/ui/src/preferences.rs:131
+msgid "%@ needs to relaunch to apply the change."
+msgstr "Değişikliğin uygulanması için %@ yeniden çalıştırılmalı."
+
+#: crates/ui/src/preferences.rs:133
+msgid "Later"
+msgstr "Sonra"
+
+#: crates/ui/src/preferences.rs:133
+msgid "Relaunch Now"
+msgstr "Şimdi Yeniden Çalıştır"
+
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ ücretsizdir. İşinize yaradıysa desteğiniz çok değerli."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "Sponsor Ol"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — küçük USB makro klavyelerin tuşlarını, döner düğmelerini ve aydınlatmasını ayarlayan uygulama"
+
+#: crates/ui/src/window.rs:76
+msgid "Keys appear here once the keyboard is connected."
+msgstr "Klavye bağlandığında tuşlar burada görünür."
+
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+msgid "Shape…"
+msgstr "Şekil…"
+
+#: crates/ui/src/window.rs:143
+msgid "Download"
+msgstr "İndir"
+
+#: crates/ui/src/window.rs:330
+msgid "Clear Key"
+msgstr "Tuşu Temizle"
+
+#: crates/ui/src/window.rs:339
+msgid "Check for Updates…"
+msgstr "Güncellemeleri Denetle…"
+
+#: crates/ui/src/window.rs:341
+msgid "About %@"
+msgstr "%@ Hakkında"
+
+#: crates/ui/src/window.rs:392
+msgid "%@ is up to date."
+msgstr "%@ güncel."
+
+#: crates/ui/src/window.rs:393
+msgid "Couldn’t check for updates."
+msgstr "Güncellemeler denetlenemedi."
+
+#: crates/ui/src/window.rs:400
+msgid "%1$@ %2$@ is available."
+msgstr "%1$@ %2$@ sürümü kullanılabilir."
+
+#: crates/ui/src/window.rs:426
+msgid "Keyboard on USB"
+msgstr "USB’ye Takılı Klavye"
+
+#: crates/ui/src/window.rs:588
+msgid "Switch Keyboards?"
+msgstr "Klavye Değiştirilsin mi?"
+
+#: crates/ui/src/window.rs:589
+msgid "Changes you haven’t saved will be lost."
+msgstr "Kaydetmediğiniz değişiklikler kaybolacak."
+
+#: crates/ui/src/window.rs:591
+msgid "Switch"
+msgstr "Değiştir"
+
+#: crates/ui/src/window.rs:627
+msgid "Simulator in use"
+msgstr "Simülatör kullanılıyor"
+
+#: crates/ui/src/window.rs:630
+msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
+msgstr "Bu gerçek bir klavye değil. Burada kaydettiğiniz hiçbir şey herhangi bir klavyeye yazılmaz."
+
+#: crates/ui/src/window.rs:638
+msgid "Back to the Keyboard on USB"
+msgstr "USB’ye Takılı Klavyeye Dön"

@@ -13,6 +13,7 @@ mod preferences;
 mod screenshot;
 mod settings;
 mod shape;
+mod sponsor;
 mod updates;
 mod widgets;
 mod window;
@@ -42,6 +43,19 @@ pub struct AppInfo {
     pub issue_url: Option<String>,
     /// Where the new-version notice looks (`updates.rs`), or `None` for a build without it.
     pub update_feed: Option<String>,
+    /// Where Preferences ▸ Sponsor points, or `None` for a build without it — one without the `sponsor` feature has none
+    /// either way (`sponsor.rs`).
+    pub sponsor: Option<SponsorLinks>,
+}
+
+/// Preferences ▸ Sponsor's links: where to sponsor, and the site Share sends.
+#[derive(Clone, Debug)]
+pub struct SponsorLinks {
+    pub github_sponsors: String,
+    pub kofi: String,
+    /// The site's address without a trailing `/` — Share sends its page in the interface's language: the address alone
+    /// in English, `/<language>/` after it in the others.
+    pub site: String,
 }
 
 /// How the interface starts.
@@ -53,6 +67,8 @@ pub struct Launch {
     pub locale_dir: PathBuf,
     /// The interface's own choices: language, appearance, the Keys page's layout.
     pub settings_path: PathBuf,
+    /// Preferences ▸ Sponsor's own values — its switch, the saves and when it last opened, the share message (`sponsor.rs`).
+    pub support_path: PathBuf,
 }
 
 /// Reads the interface's choices and sets up its language. Call it first — before any other thread starts,
@@ -146,7 +162,7 @@ pub fn run(launch: Launch, settings: Rc<Settings>, editor: Rc<EditorModel>, log:
             return;
         }
         preferences::apply_appearance(settings.choices().appearance);
-        let created = window::MainWindow::new(app, &launch.info, settings.clone(), editor.clone(), log.clone());
+        let created = window::MainWindow::new(app, &launch, settings.clone(), editor.clone(), log.clone());
         glib::spawn_future_local(editor.run());
         glib::spawn_future_local(log.run());
         created.window.present();

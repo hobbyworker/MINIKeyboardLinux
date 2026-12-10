@@ -901,6 +901,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "supportkit"
+version = "3.0.0"
+dependencies = [
+ "gtk4",
+ "libadwaita",
+ "serde_json",
+]
+
+[[package]]
 name = "syn"
 version = "3.0.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1011,6 +1020,7 @@ dependencies = [
  "serde",
  "serde_json",
  "soup3",
+ "supportkit",
 ]
 
 [[package]]

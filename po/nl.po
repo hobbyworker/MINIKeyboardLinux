@@ -1,0 +1,995 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: minikeyboard\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+msgid "Simulator"
+msgstr "Simulator"
+
+#: crates/ui/src/dialogs.rs:63
+msgid "The keyboard reports its keys and knobs: %@"
+msgstr "Het toetsenbord meldt deze toetsen en draaiknoppen: %@"
+
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+msgid "Keys: %lld · Knobs: %lld"
+msgstr "Toetsen: %lld · Draaiknoppen: %lld"
+
+#: crates/ui/src/dialogs.rs:65
+msgid "The keyboard doesn’t say how many keys and knobs it has."
+msgstr "Het toetsenbord geeft niet door hoeveel toetsen en draaiknoppen het heeft."
+
+#: crates/ui/src/dialogs.rs:68
+msgid "Its real shape isn’t known either. Set how many keys and knobs it has and how many keys are in a row, then rotate it to match how it sits in front of you."
+msgstr "Ook de echte vorm is onbekend. Stel in hoeveel toetsen en draaiknoppen het toetsenbord heeft en hoeveel toetsen er op een rij staan, en roteer de vorm dan tot die klopt met hoe het toetsenbord voor je ligt."
+
+#: crates/ui/src/dialogs.rs:72
+msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
+msgstr "Kies de vorm die bij het toetsenbord past en roteer die dan tot hij klopt met hoe het toetsenbord voor je ligt."
+
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+msgid "Rotate"
+msgstr "Roteer"
+
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+msgid "Cancel"
+msgstr "Annuleer"
+
+#: crates/ui/src/dialogs.rs:174
+msgid "Done"
+msgstr "Gereed"
+
+#: crates/ui/src/dialogs.rs:189
+msgid "Choose the Keyboard’s Shape"
+msgstr "Kies de vorm van het toetsenbord"
+
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+msgid "Keys"
+msgstr "Toetsen"
+
+#: crates/ui/src/dialogs.rs:244
+msgid "Keys per row"
+msgstr "Toetsen per rij"
+
+#: crates/ui/src/dialogs.rs:247
+msgid "Knobs"
+msgstr "Draaiknoppen"
+
+#: crates/ui/src/dialogs.rs:348
+msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
+msgstr "Linux laat een app een USB-toetsenbord alleen openen als een udev-regel de aangemelde gebruiker toegang tot het apparaat geeft. Voer deze opdrachten één keer uit in een terminal – ze schrijven %@ – en sluit het toetsenbord daarna opnieuw aan."
+
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
+msgid "Copy"
+msgstr "Kopieer"
+
+#: crates/ui/src/dialogs.rs:379
+msgid "Allow Access to the Keyboard"
+msgstr "Toegang tot het toetsenbord toestaan"
+
+#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+msgid "Choose a Keyboard"
+msgstr "Kies een toetsenbord"
+
+#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+msgid "Keyboard Information"
+msgstr "Toetsenbordinformatie"
+
+#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+msgid "Retry"
+msgstr "Probeer opnieuw"
+
+#: crates/ui/src/header.rs:62
+msgid "How to Allow…"
+msgstr "Toegang instellen…"
+
+#: crates/ui/src/header.rs:79
+msgid "Main Menu"
+msgstr "Hoofdmenu"
+
+#: crates/ui/src/header.rs:83
+msgid "Save"
+msgstr "Bewaar"
+
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+msgid "Save to Keyboard"
+msgstr "Bewaar op toetsenbord"
+
+#: crates/ui/src/header.rs:86
+msgid "Read"
+msgstr "Lees uit"
+
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+msgid "Read from Keyboard"
+msgstr "Lees toetsenbord uit"
+
+#: crates/ui/src/header.rs:163
+msgid "Not Connected"
+msgstr "Niet verbonden"
+
+#: crates/ui/src/header.rs:163
+msgid "Connect the keyboard via USB."
+msgstr "Sluit het toetsenbord aan via USB."
+
+#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+msgid "Access to the keyboard is needed"
+msgstr "Toegang tot het toetsenbord is vereist"
+
+#: crates/ui/src/header.rs:166
+msgid "Add the udev rule for this keyboard, then plug it in again."
+msgstr "Voeg de udev-regel voor dit toetsenbord toe en sluit het daarna opnieuw aan."
+
+#: crates/ui/src/header.rs:168
+msgid "The keyboard couldn’t be opened"
+msgstr "Kan toetsenbord niet openen"
+
+#: crates/ui/src/header.rs:171
+msgid "Asking the keyboard what it is…"
+msgstr "Toetsenbordtype opvragen…"
+
+#: crates/ui/src/header.rs:172
+msgid "Reading…"
+msgstr "Uitlezen…"
+
+#: crates/ui/src/header.rs:173
+msgid "Saving…"
+msgstr "Bewaren…"
+
+#: crates/ui/src/header.rs:174
+msgid "Simulated Keyboard"
+msgstr "Gesimuleerd toetsenbord"
+
+#: crates/ui/src/header.rs:175
+msgid "Connected"
+msgstr "Verbonden"
+
+#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+msgid "%@ · %@"
+msgstr "%@ · %@"
+
+#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+msgid "Layer %lld"
+msgstr "Laag %lld"
+
+#: crates/ui/src/header.rs:278
+msgid "Not provided by the keyboard"
+msgstr "Niet opgegeven door het toetsenbord"
+
+#: crates/ui/src/header.rs:287
+msgid "Name"
+msgstr "Naam"
+
+#: crates/ui/src/header.rs:288
+msgid "Manufacturer"
+msgstr "Fabrikant"
+
+#: crates/ui/src/header.rs:289
+msgid "Serial Number"
+msgstr "Serienummer"
+
+#: crates/ui/src/header.rs:291
+msgid "Chip"
+msgstr "Chip"
+
+#: crates/ui/src/header.rs:293
+msgid "Firmware"
+msgstr "Firmware"
+
+#: crates/ui/src/header.rs:304
+msgid "Not tested yet"
+msgstr "Nog niet getest"
+
+#: crates/ui/src/header.rs:319
+msgid "Power"
+msgstr "Stroom"
+
+#: crates/ui/src/header.rs:333
+msgid "Interfaces"
+msgstr "Interfaces"
+
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+msgid "Configuration Channel"
+msgstr "Configuratiekanaal"
+
+#: crates/ui/src/header.rs:336
+msgid "Commands"
+msgstr "Commandoset"
+
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
+msgid "Select a key or knob."
+msgstr "Selecteer een toets of draaiknop."
+
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+msgid "Clear"
+msgstr "Wis"
+
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+msgid "Clear Layer"
+msgstr "Wis laag"
+
+#: crates/ui/src/inspector.rs:84
+msgid "Next key with %@"
+msgstr "Volgende toets met %@"
+
+#: crates/ui/src/inspector.rs:97
+msgid "Unsaved changes"
+msgstr "Niet-bewaarde wijzigingen"
+
+#: crates/ui/src/inspector.rs:102
+msgid "No unsaved changes"
+msgstr "Geen niet-bewaarde wijzigingen"
+
+#: crates/ui/src/inspector.rs:124
+msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
+msgstr "Onbekend – dit toetsenbord geeft niet door wat zijn toetsen doen. Wat je hier instelt, wordt bij het bewaren naar het toetsenbord geschreven."
+
+#: crates/ui/src/inspector.rs:132
+msgid "Nothing"
+msgstr "Niets"
+
+#: crates/ui/src/inspector.rs:163
+msgid "Waits %lld ms"
+msgstr "Wacht %lld ms"
+
+#: crates/ui/src/inspector.rs:165
+msgid "%lld of %lld presses"
+msgstr "%1$lld van %2$lld toetsaanslagen"
+
+#: crates/ui/src/inspector.rs:168
+msgid "Remove Last Press"
+msgstr "Verwijder laatste toetsaanslag"
+
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
+msgid "Expand All"
+msgstr "Vouw alles uit"
+
+#: crates/ui/src/log_window.rs:62
+msgid "No packets yet."
+msgstr "Nog geen pakketten."
+
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+msgid "Device Log"
+msgstr "Apparaatlogboek"
+
+#: crates/ui/src/log_window.rs:154
+msgid "Packets: %lld"
+msgstr "Pakketten: %lld"
+
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
+msgid "Expand"
+msgstr "Vouw uit"
+
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+msgid "%lld bytes"
+msgstr "%lld bytes"
+
+#: crates/ui/src/log_window.rs:266
+msgid "Collapse All"
+msgstr "Vouw alles samen"
+
+#: crates/ui/src/log_window.rs:275
+msgid "Collapse"
+msgstr "Vouw samen"
+
+#: crates/ui/src/names.rs:12
+msgid "Key %lld"
+msgstr "Toets %lld"
+
+#: crates/ui/src/names.rs:13
+msgid "Knob %lld · Rotate left"
+msgstr "Draaiknop %lld · Linksom draaien"
+
+#: crates/ui/src/names.rs:14
+msgid "Knob %lld · Press"
+msgstr "Draaiknop %lld · Indrukken"
+
+#: crates/ui/src/names.rs:15
+msgid "Knob %lld · Rotate right"
+msgstr "Draaiknop %lld · Rechtsom draaien"
+
+#: crates/ui/src/names.rs:16
+msgid "Knob %lld · Press and rotate left"
+msgstr "Draaiknop %lld · Ingedrukt linksom draaien"
+
+#: crates/ui/src/names.rs:18
+msgid "Knob %lld · Press and rotate right"
+msgstr "Draaiknop %lld · Ingedrukt rechtsom draaien"
+
+#: crates/ui/src/names.rs:25
+msgid "Play/Pause"
+msgstr "Speel af/pauzeer"
+
+#: crates/ui/src/names.rs:26
+msgid "Stop"
+msgstr "Stop"
+
+#: crates/ui/src/names.rs:27
+msgid "Prev Song"
+msgstr "Vorig nummer"
+
+#: crates/ui/src/names.rs:28
+msgid "Next Song"
+msgstr "Volgend nummer"
+
+#: crates/ui/src/names.rs:29
+msgid "Mute"
+msgstr "Geluid uit"
+
+#: crates/ui/src/names.rs:30
+msgid "Volume+"
+msgstr "Volume +"
+
+#: crates/ui/src/names.rs:31
+msgid "Volume-"
+msgstr "Volume -"
+
+#: crates/ui/src/names.rs:32
+msgid "Brightness+"
+msgstr "Helderheid +"
+
+#: crates/ui/src/names.rs:33
+msgid "Brightness-"
+msgstr "Helderheid -"
+
+#: crates/ui/src/names.rs:34
+msgid "Bass+"
+msgstr "Lage tonen +"
+
+#: crates/ui/src/names.rs:35
+msgid "Bass-"
+msgstr "Lage tonen -"
+
+#: crates/ui/src/names.rs:36
+msgid "Treble+"
+msgstr "Hoge tonen +"
+
+#: crates/ui/src/names.rs:37
+msgid "Treble-"
+msgstr "Hoge tonen -"
+
+#: crates/ui/src/names.rs:38
+msgid "Media Player"
+msgstr "Mediaspeler"
+
+#: crates/ui/src/names.rs:39
+msgid "Email"
+msgstr "E‑mail"
+
+#: crates/ui/src/names.rs:40
+msgid "Calculator"
+msgstr "Rekenmachine"
+
+#: crates/ui/src/names.rs:41
+msgid "My Computer"
+msgstr "Deze computer"
+
+#: crates/ui/src/names.rs:42
+msgid "Web Home"
+msgstr "Web: startpagina"
+
+#: crates/ui/src/names.rs:43
+msgid "Web Back"
+msgstr "Web: terug"
+
+#: crates/ui/src/names.rs:44
+msgid "Web Forward"
+msgstr "Web: vooruit"
+
+#: crates/ui/src/names.rs:45
+msgid "Web Refresh"
+msgstr "Web: vernieuwen"
+
+#: crates/ui/src/names.rs:82
+msgid "Mouse Left"
+msgstr "Linkermuisknop"
+
+#: crates/ui/src/names.rs:83
+msgid "Mouse Centre"
+msgstr "Middelste muisknop"
+
+#: crates/ui/src/names.rs:84
+msgid "Mouse Right"
+msgstr "Rechtermuisknop"
+
+#: crates/ui/src/names.rs:85
+msgid "Mouse wheel Up"
+msgstr "Muiswiel omhoog"
+
+#: crates/ui/src/names.rs:86
+msgid "Mouse wheel Down"
+msgstr "Muiswiel omlaag"
+
+#: crates/ui/src/names.rs:87
+msgid "Ctrl + Mouse wheel Up"
+msgstr "Ctrl + muiswiel omhoog"
+
+#: crates/ui/src/names.rs:88
+msgid "Ctrl + Mouse wheel Down"
+msgstr "Ctrl + muiswiel omlaag"
+
+#: crates/ui/src/names.rs:89
+msgid "Shift + Mouse wheel Up"
+msgstr "Shift + muiswiel omhoog"
+
+#: crates/ui/src/names.rs:90
+msgid "Shift + Mouse wheel Down"
+msgstr "Shift + muiswiel omlaag"
+
+#: crates/ui/src/names.rs:91
+msgid "Alt + Mouse wheel Up"
+msgstr "Alt + muiswiel omhoog"
+
+#: crates/ui/src/names.rs:92
+msgid "Alt + Mouse wheel Down"
+msgstr "Alt + muiswiel omlaag"
+
+#: crates/ui/src/names.rs:111
+msgid "Control"
+msgstr "Control"
+
+#: crates/ui/src/names.rs:112
+msgid "Alt"
+msgstr "Alt"
+
+#: crates/ui/src/names.rs:113
+msgid "Shift"
+msgstr "Shift"
+
+#: crates/ui/src/names.rs:114
+msgid "Super"
+msgstr "Super"
+
+#: crates/ui/src/names.rs:115
+msgid "Right Control"
+msgstr "Control-rechts"
+
+#: crates/ui/src/names.rs:116
+msgid "Right Alt"
+msgstr "Alt-rechts"
+
+#: crates/ui/src/names.rs:117
+msgid "Right Shift"
+msgstr "Shift-rechts"
+
+#: crates/ui/src/names.rs:118
+msgid "Right Super"
+msgstr "Super-rechts"
+
+#: crates/ui/src/names.rs:124
+msgid "Red"
+msgstr "Rood"
+
+#: crates/ui/src/names.rs:125
+msgid "Orange"
+msgstr "Oranje"
+
+#: crates/ui/src/names.rs:126
+msgid "Yellow"
+msgstr "Geel"
+
+#: crates/ui/src/names.rs:127
+msgid "Green"
+msgstr "Groen"
+
+#: crates/ui/src/names.rs:128
+msgid "Cyan"
+msgstr "Cyaan"
+
+#: crates/ui/src/names.rs:129
+msgid "Blue"
+msgstr "Blauw"
+
+#: crates/ui/src/names.rs:130
+msgid "Purple"
+msgstr "Paars"
+
+#: crates/ui/src/names.rs:149
+msgid "Keyboard"
+msgstr "Toetsenbord"
+
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+msgid "Mouse"
+msgstr "Muis"
+
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: crates/ui/src/names.rs:153
+msgid "Other"
+msgstr "Overig"
+
+#: crates/ui/src/names.rs:161
+msgid "Off"
+msgstr "Uit"
+
+#: crates/ui/src/names.rs:162
+msgid "Blink Last Key"
+msgstr "Laatste toets knippert"
+
+#: crates/ui/src/names.rs:163
+msgid "Running Light"
+msgstr "Looplicht"
+
+#: crates/ui/src/names.rs:164
+msgid "Mode %lld"
+msgstr "Modus %lld"
+
+#: crates/ui/src/names.rs:170
+msgid "The last key pressed keeps blinking, in a new color with each press."
+msgstr "De laatst ingedrukte toets blijft knipperen, bij elke aanslag in een nieuwe kleur."
+
+#: crates/ui/src/names.rs:171
+msgid "A light runs across the keys in order, in a new color each round."
+msgstr "Een licht loopt de toetsen een voor een langs, elke ronde in een nieuwe kleur."
+
+#: crates/ui/src/names.rs:186
+msgid "Letters"
+msgstr "Letters"
+
+#: crates/ui/src/names.rs:187
+msgid "Numbers"
+msgstr "Cijfers"
+
+#: crates/ui/src/names.rs:188
+msgid "Editing"
+msgstr "Bewerken"
+
+#: crates/ui/src/names.rs:189
+msgid "Symbols"
+msgstr "Symbolen"
+
+#: crates/ui/src/names.rs:190
+msgid "Function Keys"
+msgstr "Functietoetsen"
+
+#: crates/ui/src/names.rs:191
+msgid "Navigation"
+msgstr "Navigatie"
+
+#: crates/ui/src/names.rs:192
+msgid "Numpad"
+msgstr "Numeriek toetsenblok"
+
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+msgid "LED"
+msgstr "LED"
+
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+msgid "Delay"
+msgstr "Vertraging"
+
+#: crates/ui/src/names.rs:208
+msgid "Saved to the simulator — nothing was written to a keyboard."
+msgstr "Bewaard in de simulator – er is niets naar een toetsenbord geschreven."
+
+#: crates/ui/src/names.rs:209
+msgid "Saved to the keyboard."
+msgstr "Bewaard op het toetsenbord."
+
+#: crates/ui/src/names.rs:210
+msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
+msgstr "Bewaard, maar bij het teruglezen wijken sommige toetsen of draaiknoppen af. Die wijzigingen gelden nog als niet bewaard."
+
+#: crates/ui/src/names.rs:211
+msgid "Saved, but the keyboard couldn’t be read back to check."
+msgstr "Bewaard, maar het toetsenbord kon ter controle niet worden teruggelezen."
+
+#: crates/ui/src/names.rs:212
+msgid "Read from the keyboard."
+msgstr "Toetsenbord uitgelezen."
+
+#: crates/ui/src/names.rs:213
+msgid "Nothing to save — no key has changed."
+msgstr "Niets te bewaren – er is geen toets gewijzigd."
+
+#: crates/ui/src/names.rs:214
+msgid "The keyboard couldn’t be asked what it is."
+msgstr "Het type van het toetsenbord kon niet worden opgevraagd."
+
+#: crates/ui/src/names.rs:215
+msgid "Reading from the keyboard failed."
+msgstr "Uitlezen van het toetsenbord is mislukt."
+
+#: crates/ui/src/names.rs:216
+msgid "Some keys or knobs couldn’t be read. They’re shown as before."
+msgstr "Sommige toetsen of draaiknoppen konden niet worden uitgelezen. Die worden weergegeven zoals voorheen."
+
+#: crates/ui/src/names.rs:217
+msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
+msgstr "De firmware van dit toetsenbord (type %lld) is nog niet getest. Worden toetsen verkeerd uitgelezen of bewaard? Meld het dan en voeg het apparaatlogboek toe."
+
+#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+msgid "Writing to the keyboard failed (%@)."
+msgstr "Schrijven naar het toetsenbord is mislukt (%@)."
+
+#: crates/ui/src/names.rs:222
+msgid "The keyboard is no longer connected."
+msgstr "Het toetsenbord is niet meer verbonden."
+
+#: crates/ui/src/names.rs:223
+msgid "A key holds up to %lld presses."
+msgstr "Een toets kan maximaal %lld toetsaanslagen bevatten."
+
+#: crates/ui/src/names.rs:226
+msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
+msgstr "Met alleen speciale toetsen wordt de toets zelf een speciale toets; ze kunnen dus niet samen met andere toetsaanslagen."
+
+#: crates/ui/src/names.rs:228
+msgid "Only keys 1–%lld have a color. Select one of them."
+msgstr "Alleen toetsen 1–%lld hebben een kleur. Selecteer er een."
+
+#: crates/ui/src/names.rs:229
+msgid "This keyboard can’t do that."
+msgstr "Dit toetsenbord ondersteunt dat niet."
+
+#: crates/ui/src/names.rs:239
+msgid "Media Key %@"
+msgstr "Mediatoets %@"
+
+#: crates/ui/src/names.rs:248
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/names.rs:249
+msgid "Escape"
+msgstr "Escape"
+
+#: crates/ui/src/names.rs:250
+msgid "Backspace"
+msgstr "Backspace"
+
+#: crates/ui/src/names.rs:251
+msgid "Tab"
+msgstr "Tab"
+
+#: crates/ui/src/names.rs:252
+msgid "Space"
+msgstr "Spatie"
+
+#: crates/ui/src/names.rs:253
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: crates/ui/src/names.rs:254
+msgid "Menu Key"
+msgstr "Menutoets"
+
+#: crates/ui/src/names.rs:255
+msgid "Print Screen"
+msgstr "Druk scherm af"
+
+#: crates/ui/src/names.rs:256
+msgid "Scroll Lock"
+msgstr "Scrolvergrendeling"
+
+#: crates/ui/src/names.rs:257
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/names.rs:258
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/names.rs:259
+msgid "Page Up"
+msgstr "Pagina omhoog"
+
+#: crates/ui/src/names.rs:260
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/names.rs:261
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/names.rs:262
+msgid "Page Down"
+msgstr "Pagina omlaag"
+
+#: crates/ui/src/names.rs:263
+msgid "Right Arrow"
+msgstr "Pijl-rechts"
+
+#: crates/ui/src/names.rs:264
+msgid "Left Arrow"
+msgstr "Pijl-links"
+
+#: crates/ui/src/names.rs:265
+msgid "Down Arrow"
+msgstr "Pijl-omlaag"
+
+#: crates/ui/src/names.rs:266
+msgid "Up Arrow"
+msgstr "Pijl-omhoog"
+
+#: crates/ui/src/names.rs:267
+msgid "Num Lock"
+msgstr "Num Lock"
+
+#: crates/ui/src/names.rs:268
+msgid "Keypad Enter"
+msgstr "Enter (toetsenblok)"
+
+#: crates/ui/src/names.rs:278
+msgid "Keypad %@"
+msgstr "Toetsenblok %@"
+
+#: crates/ui/src/names.rs:280
+msgid "Non-US Key %@ %@"
+msgstr "Niet-Amerikaanse toets %1$@ %2$@"
+
+#: crates/ui/src/names.rs:287
+msgid "Looking for the keyboard"
+msgstr "Zoeken naar het toetsenbord"
+
+#: crates/ui/src/names.rs:288
+msgid "Connected to %@, interface %lld"
+msgstr "Verbonden met %1$@, interface %2$lld"
+
+#: crates/ui/src/names.rs:290
+msgid "The keyboard couldn’t be opened (%@)."
+msgstr "Het toetsenbord kon niet worden geopend (%@)."
+
+#: crates/ui/src/names.rs:292
+msgid "Simulated keyboard: %@"
+msgstr "Gesimuleerd toetsenbord: %@"
+
+#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
+msgid "Report ID %lld"
+msgstr "Report-ID %lld"
+
+#: crates/ui/src/names.rs:309
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "Toetsen: %1$lld · Draaiknoppen: %2$lld · Type %3$lld"
+
+#: crates/ui/src/names.rs:322
+msgid "Interface %lld · %@ · %@ · %@"
+msgstr "Interface %1$lld · %2$@ · %3$@ · %4$@"
+
+#: crates/ui/src/names.rs:335
+msgid "8890 Packets · %@"
+msgstr "8890-pakketten · %@"
+
+#: crates/ui/src/names.rs:336
+msgid "884x · Standard Firmware"
+msgstr "884x · Standaardfirmware"
+
+#: crates/ui/src/names.rs:337
+msgid "884x · Legacy Firmware"
+msgstr "884x · Oudere firmware"
+
+#: crates/ui/src/names.rs:338
+msgid "884x · Doesn’t Answer Identification"
+msgstr "884x · Reageert niet op identificatie"
+
+#: crates/ui/src/pages.rs:71
+msgid "A media key replaces what the key did."
+msgstr "Een mediatoets vervangt wat de toets eerst deed."
+
+#: crates/ui/src/pages.rs:80
+msgid "A mouse action replaces what the key did."
+msgstr "Een muisactie vervangt wat de toets eerst deed."
+
+#: crates/ui/src/pages.rs:189
+msgid "Key Layout"
+msgstr "Toetsindeling"
+
+#: crates/ui/src/pages.rs:190
+msgid "Modifiers Only"
+msgstr "Alleen speciale toetsen"
+
+#: crates/ui/src/pages.rs:191
+msgid "Makes the key hold these modifiers, as a modifier key does."
+msgstr "De toets houdt deze speciale toetsen ingedrukt, zoals een speciale toets dat doet."
+
+#: crates/ui/src/pages.rs:264
+msgid "Modifiers apply to the next key."
+msgstr "Speciale toetsen gelden voor de volgende toets."
+
+#: crates/ui/src/pages.rs:266
+msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
+msgstr "Speciale toetsen gelden voor de volgende toets. Een toets kan maximaal %lld toetsaanslagen bevatten; elke speciale toets telt als één."
+
+#: crates/ui/src/pages.rs:271
+msgid "Modifiers apply to the next key. A key holds up to %lld presses."
+msgstr "Speciale toetsen gelden voor de volgende toets. Een toets kan maximaal %lld toetsaanslagen bevatten."
+
+#: crates/ui/src/pages.rs:335
+msgid "This keyboard doesn’t take this key."
+msgstr "Dit toetsenbord ondersteunt deze toets niet."
+
+#: crates/ui/src/pages.rs:360
+msgid "More Keys"
+msgstr "Overige toetsen"
+
+#: crates/ui/src/pages.rs:377
+msgid "Modifiers"
+msgstr "Speciale toetsen"
+
+#: crates/ui/src/pages.rs:396
+msgid "Shift Symbols"
+msgstr "Shift-symbolen"
+
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+msgid "Color"
+msgstr "Kleur"
+
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+msgid "Lighting is set per layer; no key selection is needed."
+msgstr "Verlichting stel je per laag in; je hoeft geen toets te selecteren."
+
+#: crates/ui/src/pages.rs:548
+msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
+msgstr "Selecteer een van de toetsen 1–%lld op het toetsenbord en kies dan de kleur."
+
+#: crates/ui/src/pages.rs:594
+msgid "Effect"
+msgstr "Effect"
+
+#: crates/ui/src/pages.rs:677
+msgid "The selected key has no presses."
+msgstr "De geselecteerde toets heeft geen toetsaanslagen."
+
+#: crates/ui/src/pages.rs:681
+msgid "Press %lld"
+msgstr "Toetsaanslag %lld"
+
+#: crates/ui/src/pages.rs:697
+msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
+msgstr "Elke toetsaanslag kan wachten voordat hij wordt verstuurd. Geef de toets eerst zijn toetsaanslagen op de pagina ‘Toetsen’."
+
+#: crates/ui/src/pages.rs:711
+msgid "One wait for the whole key. Its presses stay."
+msgstr "Eén wachttijd voor de hele toets. De toetsaanslagen blijven behouden."
+
+#: crates/ui/src/preferences.rs:30
+msgid "Language & Appearance"
+msgstr "Taal en weergave"
+
+#: crates/ui/src/preferences.rs:31
+msgid "The base language is English. You can follow the system language or choose one yourself."
+msgstr "De basistaal is Engels. Je kunt de systeemtaal volgen of zelf een taal kiezen."
+
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+msgid "Follow System"
+msgstr "Volg systeem"
+
+#: crates/ui/src/preferences.rs:39
+msgid "Language"
+msgstr "Taal"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Light"
+msgstr "Licht"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Dark"
+msgstr "Donker"
+
+#: crates/ui/src/preferences.rs:51
+msgid "Appearance"
+msgstr "Weergave"
+
+#: crates/ui/src/preferences.rs:62
+msgid "UI"
+msgstr "UI"
+
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+msgid "Preferences"
+msgstr "Voorkeuren"
+
+#: crates/ui/src/preferences.rs:66
+msgid "General"
+msgstr "Algemeen"
+
+#: crates/ui/src/preferences.rs:69
+msgid "Prevent key repeat after changing the lighting"
+msgstr "Voorkom toetsherhaling na het wijzigen van de verlichting"
+
+#: crates/ui/src/preferences.rs:77
+msgid "Firmware Workarounds"
+msgstr "Firmwarefouten omzeilen"
+
+#: crates/ui/src/preferences.rs:78
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "Nadat de verlichting is bewaard, herhaalt het 1189:8890-toetsenbord bij het indrukken van een toets eindeloos het eerste teken (de software van de fabrikant doet hetzelfde). Als dit is ingeschakeld, stuurt de app na de verlichting nog een bewaaropdracht om dat te voorkomen; de toetsen blijven zoals ze waren. Als dit is uitgeschakeld, stuurt de app alleen wat de software van de fabrikant ook stuurt."
+
+#: crates/ui/src/preferences.rs:85
+msgid "Check for updates automatically"
+msgstr "Controleer automatisch op updates"
+
+#: crates/ui/src/preferences.rs:130
+msgid "Language Changed"
+msgstr "Taal gewijzigd"
+
+#: crates/ui/src/preferences.rs:131
+msgid "%@ needs to relaunch to apply the change."
+msgstr "%@ moet opnieuw worden geopend om de wijziging toe te passen."
+
+#: crates/ui/src/preferences.rs:133
+msgid "Later"
+msgstr "Later"
+
+#: crates/ui/src/preferences.rs:133
+msgid "Relaunch Now"
+msgstr "Open nu opnieuw"
+
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ is gratis. Heb je er iets aan gehad, dan betekent je steun veel."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "Steunen"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ – de app om de toetsen, draaiknoppen en verlichting van kleine USB-macrotoetsenborden in te stellen"
+
+#: crates/ui/src/window.rs:76
+msgid "Keys appear here once the keyboard is connected."
+msgstr "De toetsen verschijnen hier zodra het toetsenbord is verbonden."
+
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+msgid "Shape…"
+msgstr "Vorm…"
+
+#: crates/ui/src/window.rs:143
+msgid "Download"
+msgstr "Downloaden"
+
+#: crates/ui/src/window.rs:330
+msgid "Clear Key"
+msgstr "Wis toets"
+
+#: crates/ui/src/window.rs:339
+msgid "Check for Updates…"
+msgstr "Controleer op updates…"
+
+#: crates/ui/src/window.rs:341
+msgid "About %@"
+msgstr "Over %@"
+
+#: crates/ui/src/window.rs:392
+msgid "%@ is up to date."
+msgstr "%@ is up-to-date."
+
+#: crates/ui/src/window.rs:393
+msgid "Couldn’t check for updates."
+msgstr "Kon niet controleren op updates."
+
+#: crates/ui/src/window.rs:400
+msgid "%1$@ %2$@ is available."
+msgstr "%1$@ %2$@ is beschikbaar."
+
+#: crates/ui/src/window.rs:426
+msgid "Keyboard on USB"
+msgstr "Toetsenbord via USB"
+
+#: crates/ui/src/window.rs:588
+msgid "Switch Keyboards?"
+msgstr "Van toetsenbord wisselen?"
+
+#: crates/ui/src/window.rs:589
+msgid "Changes you haven’t saved will be lost."
+msgstr "Wijzigingen die je niet hebt bewaard, gaan verloren."
+
+#: crates/ui/src/window.rs:591
+msgid "Switch"
+msgstr "Wissel"
+
+#: crates/ui/src/window.rs:627
+msgid "Simulator in use"
+msgstr "Simulator in gebruik"
+
+#: crates/ui/src/window.rs:630
+msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
+msgstr "Dit is geen echt toetsenbord. Wat je hier bewaart, wordt naar geen enkel toetsenbord geschreven."
+
+#: crates/ui/src/window.rs:638
+msgid "Back to the Keyboard on USB"
+msgstr "Terug naar toetsenbord via USB"

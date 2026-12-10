@@ -1,0 +1,10 @@
+Threads logo — images/threads-black.png, images/threads-white.png
+
+The Threads logo, black on a light theme and white on a dark one, on the button that opens a post on Threads. It is not
+covered by this project's MIT License.
+
+Owner: Meta Platforms, Inc. Terms: Meta's Brand Resource Center for Threads, https://www.meta.com/brand/resources/threads/
+— among them (quoted, shortened): "Anyone using assets for Threads should only use the logos found on our Brand Resource
+Center site…", and the logo "…must be surrounded by a minimum amount of clear space. To determine the clear space needed,
+note the width of the icon and divide by 4." That page links to Meta's trademarks,
+https://www.facebook.com/brand/resources/facebookcompany/our-trademarks

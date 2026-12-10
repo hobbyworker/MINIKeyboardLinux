@@ -1,0 +1,995 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: minikeyboard\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+msgid "Simulator"
+msgstr "Simulator"
+
+#: crates/ui/src/dialogs.rs:63
+msgid "The keyboard reports its keys and knobs: %@"
+msgstr "Tangentbordet anger sina tangenter och vred: %@"
+
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+msgid "Keys: %lld · Knobs: %lld"
+msgstr "Tangenter: %lld · Vred: %lld"
+
+#: crates/ui/src/dialogs.rs:65
+msgid "The keyboard doesn’t say how many keys and knobs it has."
+msgstr "Tangentbordet talar inte om hur många tangenter och vred det har."
+
+#: crates/ui/src/dialogs.rs:68
+msgid "Its real shape isn’t known either. Set how many keys and knobs it has and how many keys are in a row, then rotate it to match how it sits in front of you."
+msgstr "Den verkliga formen är inte heller känd. Ange hur många tangenter och vred tangentbordet har och hur många tangenter det är per rad. Rotera sedan formen så att den ligger som tangentbordet framför dig."
+
+#: crates/ui/src/dialogs.rs:72
+msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
+msgstr "Välj den form som stämmer med tangentbordet och rotera den sedan så att den ligger som tangentbordet framför dig."
+
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+msgid "Rotate"
+msgstr "Rotera"
+
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: crates/ui/src/dialogs.rs:174
+msgid "Done"
+msgstr "Klar"
+
+#: crates/ui/src/dialogs.rs:189
+msgid "Choose the Keyboard’s Shape"
+msgstr "Välj tangentbordets form"
+
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+msgid "Keys"
+msgstr "Tangenter"
+
+#: crates/ui/src/dialogs.rs:244
+msgid "Keys per row"
+msgstr "Tangenter per rad"
+
+#: crates/ui/src/dialogs.rs:247
+msgid "Knobs"
+msgstr "Vred"
+
+#: crates/ui/src/dialogs.rs:348
+msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
+msgstr "I Linux kan en app bara öppna ett USB-tangentbord om en udev-regel ger den inloggade användaren åtkomst till enheten. Kör de här kommandona en gång i en terminal (de skapar %@) och anslut sedan tangentbordet igen."
+
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
+msgid "Copy"
+msgstr "Kopiera"
+
+#: crates/ui/src/dialogs.rs:379
+msgid "Allow Access to the Keyboard"
+msgstr "Tillåt åtkomst till tangentbordet"
+
+#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+msgid "Choose a Keyboard"
+msgstr "Välj tangentbord"
+
+#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+msgid "Keyboard Information"
+msgstr "Tangentbordsinformation"
+
+#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+msgid "Retry"
+msgstr "Försök igen"
+
+#: crates/ui/src/header.rs:62
+msgid "How to Allow…"
+msgstr "Så tillåter du åtkomst…"
+
+#: crates/ui/src/header.rs:79
+msgid "Main Menu"
+msgstr "Huvudmeny"
+
+#: crates/ui/src/header.rs:83
+msgid "Save"
+msgstr "Spara"
+
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+msgid "Save to Keyboard"
+msgstr "Spara på tangentbordet"
+
+#: crates/ui/src/header.rs:86
+msgid "Read"
+msgstr "Läs"
+
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+msgid "Read from Keyboard"
+msgstr "Läs från tangentbordet"
+
+#: crates/ui/src/header.rs:163
+msgid "Not Connected"
+msgstr "Ej ansluten"
+
+#: crates/ui/src/header.rs:163
+msgid "Connect the keyboard via USB."
+msgstr "Anslut tangentbordet via USB."
+
+#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+msgid "Access to the keyboard is needed"
+msgstr "Åtkomst till tangentbordet krävs"
+
+#: crates/ui/src/header.rs:166
+msgid "Add the udev rule for this keyboard, then plug it in again."
+msgstr "Lägg till udev-regeln för det här tangentbordet och anslut det sedan igen."
+
+#: crates/ui/src/header.rs:168
+msgid "The keyboard couldn’t be opened"
+msgstr "Det gick inte att öppna tangentbordet"
+
+#: crates/ui/src/header.rs:171
+msgid "Asking the keyboard what it is…"
+msgstr "Frågar tangentbordet vilken typ det är…"
+
+#: crates/ui/src/header.rs:172
+msgid "Reading…"
+msgstr "Läser…"
+
+#: crates/ui/src/header.rs:173
+msgid "Saving…"
+msgstr "Sparar…"
+
+#: crates/ui/src/header.rs:174
+msgid "Simulated Keyboard"
+msgstr "Simulerat tangentbord"
+
+#: crates/ui/src/header.rs:175
+msgid "Connected"
+msgstr "Ansluten"
+
+#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+msgid "%@ · %@"
+msgstr "%@ · %@"
+
+#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+msgid "Layer %lld"
+msgstr "Lager %lld"
+
+#: crates/ui/src/header.rs:278
+msgid "Not provided by the keyboard"
+msgstr "Anges inte av tangentbordet"
+
+#: crates/ui/src/header.rs:287
+msgid "Name"
+msgstr "Namn"
+
+#: crates/ui/src/header.rs:288
+msgid "Manufacturer"
+msgstr "Tillverkare"
+
+#: crates/ui/src/header.rs:289
+msgid "Serial Number"
+msgstr "Serienummer"
+
+#: crates/ui/src/header.rs:291
+msgid "Chip"
+msgstr "Chip"
+
+#: crates/ui/src/header.rs:293
+msgid "Firmware"
+msgstr "Fast programvara"
+
+#: crates/ui/src/header.rs:304
+msgid "Not tested yet"
+msgstr "Inte testad än"
+
+#: crates/ui/src/header.rs:319
+msgid "Power"
+msgstr "Ström"
+
+#: crates/ui/src/header.rs:333
+msgid "Interfaces"
+msgstr "Gränssnitt"
+
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+msgid "Configuration Channel"
+msgstr "Konfigurationskanal"
+
+#: crates/ui/src/header.rs:336
+msgid "Commands"
+msgstr "Kommandouppsättning"
+
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
+msgid "Select a key or knob."
+msgstr "Markera en tangent eller ett vred."
+
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+msgid "Clear"
+msgstr "Rensa"
+
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+msgid "Clear Layer"
+msgstr "Rensa lager"
+
+#: crates/ui/src/inspector.rs:84
+msgid "Next key with %@"
+msgstr "Nästa tangent med %@"
+
+#: crates/ui/src/inspector.rs:97
+msgid "Unsaved changes"
+msgstr "Osparade ändringar"
+
+#: crates/ui/src/inspector.rs:102
+msgid "No unsaved changes"
+msgstr "Inga osparade ändringar"
+
+#: crates/ui/src/inspector.rs:124
+msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
+msgstr "Okänt – det här tangentbordet talar inte om vad tangenterna gör. Det du ställer in här skrivs till tangentbordet när du sparar."
+
+#: crates/ui/src/inspector.rs:132
+msgid "Nothing"
+msgstr "Ingenting"
+
+#: crates/ui/src/inspector.rs:163
+msgid "Waits %lld ms"
+msgstr "Väntar %lld ms"
+
+#: crates/ui/src/inspector.rs:165
+msgid "%lld of %lld presses"
+msgstr "%1$lld av %2$lld tangenttryckningar"
+
+#: crates/ui/src/inspector.rs:168
+msgid "Remove Last Press"
+msgstr "Ta bort sista tangenttryckningen"
+
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
+msgid "Expand All"
+msgstr "Expandera alla"
+
+#: crates/ui/src/log_window.rs:62
+msgid "No packets yet."
+msgstr "Inga paket än."
+
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+msgid "Device Log"
+msgstr "Enhetslogg"
+
+#: crates/ui/src/log_window.rs:154
+msgid "Packets: %lld"
+msgstr "Paket: %lld"
+
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
+msgid "Expand"
+msgstr "Expandera"
+
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+msgid "%lld bytes"
+msgstr "%lld byte"
+
+#: crates/ui/src/log_window.rs:266
+msgid "Collapse All"
+msgstr "Förminska alla"
+
+#: crates/ui/src/log_window.rs:275
+msgid "Collapse"
+msgstr "Förminska"
+
+#: crates/ui/src/names.rs:12
+msgid "Key %lld"
+msgstr "Tangent %lld"
+
+#: crates/ui/src/names.rs:13
+msgid "Knob %lld · Rotate left"
+msgstr "Vred %lld · Vrid åt vänster"
+
+#: crates/ui/src/names.rs:14
+msgid "Knob %lld · Press"
+msgstr "Vred %lld · Tryck"
+
+#: crates/ui/src/names.rs:15
+msgid "Knob %lld · Rotate right"
+msgstr "Vred %lld · Vrid åt höger"
+
+#: crates/ui/src/names.rs:16
+msgid "Knob %lld · Press and rotate left"
+msgstr "Vred %lld · Håll in och vrid åt vänster"
+
+#: crates/ui/src/names.rs:18
+msgid "Knob %lld · Press and rotate right"
+msgstr "Vred %lld · Håll in och vrid åt höger"
+
+#: crates/ui/src/names.rs:25
+msgid "Play/Pause"
+msgstr "Spela upp/pausa"
+
+#: crates/ui/src/names.rs:26
+msgid "Stop"
+msgstr "Stopp"
+
+#: crates/ui/src/names.rs:27
+msgid "Prev Song"
+msgstr "Föregående låt"
+
+#: crates/ui/src/names.rs:28
+msgid "Next Song"
+msgstr "Nästa låt"
+
+#: crates/ui/src/names.rs:29
+msgid "Mute"
+msgstr "Ljud av"
+
+#: crates/ui/src/names.rs:30
+msgid "Volume+"
+msgstr "Volym +"
+
+#: crates/ui/src/names.rs:31
+msgid "Volume-"
+msgstr "Volym -"
+
+#: crates/ui/src/names.rs:32
+msgid "Brightness+"
+msgstr "Ljusstyrka +"
+
+#: crates/ui/src/names.rs:33
+msgid "Brightness-"
+msgstr "Ljusstyrka -"
+
+#: crates/ui/src/names.rs:34
+msgid "Bass+"
+msgstr "Bas +"
+
+#: crates/ui/src/names.rs:35
+msgid "Bass-"
+msgstr "Bas -"
+
+#: crates/ui/src/names.rs:36
+msgid "Treble+"
+msgstr "Diskant +"
+
+#: crates/ui/src/names.rs:37
+msgid "Treble-"
+msgstr "Diskant -"
+
+#: crates/ui/src/names.rs:38
+msgid "Media Player"
+msgstr "Mediaspelare"
+
+#: crates/ui/src/names.rs:39
+msgid "Email"
+msgstr "E-post"
+
+#: crates/ui/src/names.rs:40
+msgid "Calculator"
+msgstr "Kalkylator"
+
+#: crates/ui/src/names.rs:41
+msgid "My Computer"
+msgstr "Den här datorn"
+
+#: crates/ui/src/names.rs:42
+msgid "Web Home"
+msgstr "Webb: Startsida"
+
+#: crates/ui/src/names.rs:43
+msgid "Web Back"
+msgstr "Webb: Bakåt"
+
+#: crates/ui/src/names.rs:44
+msgid "Web Forward"
+msgstr "Webb: Framåt"
+
+#: crates/ui/src/names.rs:45
+msgid "Web Refresh"
+msgstr "Webb: Uppdatera"
+
+#: crates/ui/src/names.rs:82
+msgid "Mouse Left"
+msgstr "Vänster musknapp"
+
+#: crates/ui/src/names.rs:83
+msgid "Mouse Centre"
+msgstr "Mellersta musknapp"
+
+#: crates/ui/src/names.rs:84
+msgid "Mouse Right"
+msgstr "Höger musknapp"
+
+#: crates/ui/src/names.rs:85
+msgid "Mouse wheel Up"
+msgstr "Mushjul uppåt"
+
+#: crates/ui/src/names.rs:86
+msgid "Mouse wheel Down"
+msgstr "Mushjul nedåt"
+
+#: crates/ui/src/names.rs:87
+msgid "Ctrl + Mouse wheel Up"
+msgstr "Ctrl + mushjul uppåt"
+
+#: crates/ui/src/names.rs:88
+msgid "Ctrl + Mouse wheel Down"
+msgstr "Ctrl + mushjul nedåt"
+
+#: crates/ui/src/names.rs:89
+msgid "Shift + Mouse wheel Up"
+msgstr "Skift + mushjul uppåt"
+
+#: crates/ui/src/names.rs:90
+msgid "Shift + Mouse wheel Down"
+msgstr "Skift + mushjul nedåt"
+
+#: crates/ui/src/names.rs:91
+msgid "Alt + Mouse wheel Up"
+msgstr "Alt + mushjul uppåt"
+
+#: crates/ui/src/names.rs:92
+msgid "Alt + Mouse wheel Down"
+msgstr "Alt + mushjul nedåt"
+
+#: crates/ui/src/names.rs:111
+msgid "Control"
+msgstr "Kontroll"
+
+#: crates/ui/src/names.rs:112
+msgid "Alt"
+msgstr "Alt"
+
+#: crates/ui/src/names.rs:113
+msgid "Shift"
+msgstr "Skift"
+
+#: crates/ui/src/names.rs:114
+msgid "Super"
+msgstr "Super"
+
+#: crates/ui/src/names.rs:115
+msgid "Right Control"
+msgstr "Höger kontrolltangent"
+
+#: crates/ui/src/names.rs:116
+msgid "Right Alt"
+msgstr "Höger Alt-tangent"
+
+#: crates/ui/src/names.rs:117
+msgid "Right Shift"
+msgstr "Höger skifttangent"
+
+#: crates/ui/src/names.rs:118
+msgid "Right Super"
+msgstr "Höger Super-tangent"
+
+#: crates/ui/src/names.rs:124
+msgid "Red"
+msgstr "Röd"
+
+#: crates/ui/src/names.rs:125
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui/src/names.rs:126
+msgid "Yellow"
+msgstr "Gul"
+
+#: crates/ui/src/names.rs:127
+msgid "Green"
+msgstr "Grön"
+
+#: crates/ui/src/names.rs:128
+msgid "Cyan"
+msgstr "Cyan"
+
+#: crates/ui/src/names.rs:129
+msgid "Blue"
+msgstr "Blå"
+
+#: crates/ui/src/names.rs:130
+msgid "Purple"
+msgstr "Lila"
+
+#: crates/ui/src/names.rs:149
+msgid "Keyboard"
+msgstr "Tangentbord"
+
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+msgid "Mouse"
+msgstr "Mus"
+
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: crates/ui/src/names.rs:153
+msgid "Other"
+msgstr "Övrigt"
+
+#: crates/ui/src/names.rs:161
+msgid "Off"
+msgstr "Av"
+
+#: crates/ui/src/names.rs:162
+msgid "Blink Last Key"
+msgstr "Senaste tangenten blinkar"
+
+#: crates/ui/src/names.rs:163
+msgid "Running Light"
+msgstr "Löpande ljus"
+
+#: crates/ui/src/names.rs:164
+msgid "Mode %lld"
+msgstr "Läge %lld"
+
+#: crates/ui/src/names.rs:170
+msgid "The last key pressed keeps blinking, in a new color with each press."
+msgstr "Den senast nedtryckta tangenten fortsätter att blinka, med en ny färg för varje tryck."
+
+#: crates/ui/src/names.rs:171
+msgid "A light runs across the keys in order, in a new color each round."
+msgstr "Ett ljus vandrar över tangenterna i tur och ordning, med en ny färg för varje varv."
+
+#: crates/ui/src/names.rs:186
+msgid "Letters"
+msgstr "Bokstäver"
+
+#: crates/ui/src/names.rs:187
+msgid "Numbers"
+msgstr "Siffror"
+
+#: crates/ui/src/names.rs:188
+msgid "Editing"
+msgstr "Redigering"
+
+#: crates/ui/src/names.rs:189
+msgid "Symbols"
+msgstr "Symboler"
+
+#: crates/ui/src/names.rs:190
+msgid "Function Keys"
+msgstr "Funktionstangenter"
+
+#: crates/ui/src/names.rs:191
+msgid "Navigation"
+msgstr "Navigering"
+
+#: crates/ui/src/names.rs:192
+msgid "Numpad"
+msgstr "Numeriskt tangentbord"
+
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+msgid "LED"
+msgstr "LED"
+
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+msgid "Delay"
+msgstr "Fördröjning"
+
+#: crates/ui/src/names.rs:208
+msgid "Saved to the simulator — nothing was written to a keyboard."
+msgstr "Sparat i simulatorn – inget skrevs till något tangentbord."
+
+#: crates/ui/src/names.rs:209
+msgid "Saved to the keyboard."
+msgstr "Sparat på tangentbordet."
+
+#: crates/ui/src/names.rs:210
+msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
+msgstr "Sparat, men vissa tangenter eller vred var annorlunda när de lästes tillbaka. De ändringarna räknas fortfarande som osparade."
+
+#: crates/ui/src/names.rs:211
+msgid "Saved, but the keyboard couldn’t be read back to check."
+msgstr "Sparat, men tangentbordet kunde inte läsas tillbaka för kontroll."
+
+#: crates/ui/src/names.rs:212
+msgid "Read from the keyboard."
+msgstr "Läst från tangentbordet."
+
+#: crates/ui/src/names.rs:213
+msgid "Nothing to save — no key has changed."
+msgstr "Inget att spara – ingen tangent har ändrats."
+
+#: crates/ui/src/names.rs:214
+msgid "The keyboard couldn’t be asked what it is."
+msgstr "Det gick inte att fråga tangentbordet vilken typ det är."
+
+#: crates/ui/src/names.rs:215
+msgid "Reading from the keyboard failed."
+msgstr "Det gick inte att läsa från tangentbordet."
+
+#: crates/ui/src/names.rs:216
+msgid "Some keys or knobs couldn’t be read. They’re shown as before."
+msgstr "Vissa tangenter eller vred kunde inte läsas. De visas som tidigare."
+
+#: crates/ui/src/names.rs:217
+msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
+msgstr "Det här tangentbordets fasta programvara (typ %lld) har inte testats än. Om tangenter läses eller sparas fel får du gärna rapportera det och bifoga enhetsloggen."
+
+#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+msgid "Writing to the keyboard failed (%@)."
+msgstr "Det gick inte att skriva till tangentbordet (%@)."
+
+#: crates/ui/src/names.rs:222
+msgid "The keyboard is no longer connected."
+msgstr "Tangentbordet är inte längre anslutet."
+
+#: crates/ui/src/names.rs:223
+msgid "A key holds up to %lld presses."
+msgstr "En tangent rymmer upp till %lld tangenttryckningar."
+
+#: crates/ui/src/names.rs:226
+msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
+msgstr "Med bara specialtangenter blir tangenten själv en specialtangent, så de kan inte kombineras med andra tangenttryckningar."
+
+#: crates/ui/src/names.rs:228
+msgid "Only keys 1–%lld have a color. Select one of them."
+msgstr "Endast tangenterna 1–%lld har en färg. Markera en av dem."
+
+#: crates/ui/src/names.rs:229
+msgid "This keyboard can’t do that."
+msgstr "Det här tangentbordet har inte stöd för det."
+
+#: crates/ui/src/names.rs:239
+msgid "Media Key %@"
+msgstr "Medietangent %@"
+
+#: crates/ui/src/names.rs:248
+msgid "Enter"
+msgstr "Enter"
+
+#: crates/ui/src/names.rs:249
+msgid "Escape"
+msgstr "Escape"
+
+#: crates/ui/src/names.rs:250
+msgid "Backspace"
+msgstr "Backsteg"
+
+#: crates/ui/src/names.rs:251
+msgid "Tab"
+msgstr "Tabb"
+
+#: crates/ui/src/names.rs:252
+msgid "Space"
+msgstr "Mellanslag"
+
+#: crates/ui/src/names.rs:253
+msgid "Caps Lock"
+msgstr "Skiftlås"
+
+#: crates/ui/src/names.rs:254
+msgid "Menu Key"
+msgstr "Menytangent"
+
+#: crates/ui/src/names.rs:255
+msgid "Print Screen"
+msgstr "Print Screen"
+
+#: crates/ui/src/names.rs:256
+msgid "Scroll Lock"
+msgstr "Scroll Lock"
+
+#: crates/ui/src/names.rs:257
+msgid "Insert"
+msgstr "Insert"
+
+#: crates/ui/src/names.rs:258
+msgid "Home"
+msgstr "Home"
+
+#: crates/ui/src/names.rs:259
+msgid "Page Up"
+msgstr "Page Up"
+
+#: crates/ui/src/names.rs:260
+msgid "Delete"
+msgstr "Delete"
+
+#: crates/ui/src/names.rs:261
+msgid "End"
+msgstr "End"
+
+#: crates/ui/src/names.rs:262
+msgid "Page Down"
+msgstr "Page Down"
+
+#: crates/ui/src/names.rs:263
+msgid "Right Arrow"
+msgstr "Högerpil"
+
+#: crates/ui/src/names.rs:264
+msgid "Left Arrow"
+msgstr "Vänsterpil"
+
+#: crates/ui/src/names.rs:265
+msgid "Down Arrow"
+msgstr "Nedåtpil"
+
+#: crates/ui/src/names.rs:266
+msgid "Up Arrow"
+msgstr "Uppåtpil"
+
+#: crates/ui/src/names.rs:267
+msgid "Num Lock"
+msgstr "Num Lock"
+
+#: crates/ui/src/names.rs:268
+msgid "Keypad Enter"
+msgstr "Enter (numeriskt)"
+
+#: crates/ui/src/names.rs:278
+msgid "Keypad %@"
+msgstr "%@ (numeriskt)"
+
+#: crates/ui/src/names.rs:280
+msgid "Non-US Key %@ %@"
+msgstr "Icke-US-tangent %1$@ %2$@"
+
+#: crates/ui/src/names.rs:287
+msgid "Looking for the keyboard"
+msgstr "Letar efter tangentbordet"
+
+#: crates/ui/src/names.rs:288
+msgid "Connected to %@, interface %lld"
+msgstr "Ansluten till %1$@, gränssnitt %2$lld"
+
+#: crates/ui/src/names.rs:290
+msgid "The keyboard couldn’t be opened (%@)."
+msgstr "Det gick inte att öppna tangentbordet (%@)."
+
+#: crates/ui/src/names.rs:292
+msgid "Simulated keyboard: %@"
+msgstr "Simulerat tangentbord: %@"
+
+#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
+msgid "Report ID %lld"
+msgstr "Rapport-ID %lld"
+
+#: crates/ui/src/names.rs:309
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "Tangenter: %1$lld · Vred: %2$lld · Typ %3$lld"
+
+#: crates/ui/src/names.rs:322
+msgid "Interface %lld · %@ · %@ · %@"
+msgstr "Gränssnitt %1$lld · %2$@ · %3$@ · %4$@"
+
+#: crates/ui/src/names.rs:335
+msgid "8890 Packets · %@"
+msgstr "8890-paket · %@"
+
+#: crates/ui/src/names.rs:336
+msgid "884x · Standard Firmware"
+msgstr "884x · Fast programvara av standardtyp"
+
+#: crates/ui/src/names.rs:337
+msgid "884x · Legacy Firmware"
+msgstr "884x · Äldre fast programvara"
+
+#: crates/ui/src/names.rs:338
+msgid "884x · Doesn’t Answer Identification"
+msgstr "884x · Svarar inte på identifiering"
+
+#: crates/ui/src/pages.rs:71
+msgid "A media key replaces what the key did."
+msgstr "En medietangent ersätter det som tangenten gjorde tidigare."
+
+#: crates/ui/src/pages.rs:80
+msgid "A mouse action replaces what the key did."
+msgstr "En musåtgärd ersätter det som tangenten gjorde tidigare."
+
+#: crates/ui/src/pages.rs:189
+msgid "Key Layout"
+msgstr "Tangentlayout"
+
+#: crates/ui/src/pages.rs:190
+msgid "Modifiers Only"
+msgstr "Endast specialtangenter"
+
+#: crates/ui/src/pages.rs:191
+msgid "Makes the key hold these modifiers, as a modifier key does."
+msgstr "Så länge tangenten hålls ned är de här specialtangenterna också nedtryckta. Tangenten fungerar som en specialtangent."
+
+#: crates/ui/src/pages.rs:264
+msgid "Modifiers apply to the next key."
+msgstr "Specialtangenterna gäller för nästa tangent."
+
+#: crates/ui/src/pages.rs:266
+msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
+msgstr "Specialtangenterna gäller för nästa tangent. En tangent rymmer upp till %lld tangenttryckningar, och varje specialtangent räknas som en."
+
+#: crates/ui/src/pages.rs:271
+msgid "Modifiers apply to the next key. A key holds up to %lld presses."
+msgstr "Specialtangenterna gäller för nästa tangent. En tangent rymmer upp till %lld tangenttryckningar."
+
+#: crates/ui/src/pages.rs:335
+msgid "This keyboard doesn’t take this key."
+msgstr "Den här tangenten kan inte användas på det här tangentbordet."
+
+#: crates/ui/src/pages.rs:360
+msgid "More Keys"
+msgstr "Fler tangenter"
+
+#: crates/ui/src/pages.rs:377
+msgid "Modifiers"
+msgstr "Specialtangenter"
+
+#: crates/ui/src/pages.rs:396
+msgid "Shift Symbols"
+msgstr "Symboler med Skift"
+
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+msgid "Color"
+msgstr "Färg"
+
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+msgid "Lighting is set per layer; no key selection is needed."
+msgstr "Belysningen ställs in per lager, så du behöver inte markera någon tangent."
+
+#: crates/ui/src/pages.rs:548
+msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
+msgstr "Markera en av tangenterna 1–%lld på tangentbordet och välj sedan dess färg."
+
+#: crates/ui/src/pages.rs:594
+msgid "Effect"
+msgstr "Effekt"
+
+#: crates/ui/src/pages.rs:677
+msgid "The selected key has no presses."
+msgstr "Den markerade tangenten har inga tangenttryckningar."
+
+#: crates/ui/src/pages.rs:681
+msgid "Press %lld"
+msgstr "Tangenttryckning %lld"
+
+#: crates/ui/src/pages.rs:697
+msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
+msgstr "Varje tangenttryckning kan vänta innan den skickas. Lägg först till tangentens tangenttryckningar på sidan ”Tangenter”."
+
+#: crates/ui/src/pages.rs:711
+msgid "One wait for the whole key. Its presses stay."
+msgstr "En fördröjning för hela tangenten. Tangenttryckningarna finns kvar."
+
+#: crates/ui/src/preferences.rs:30
+msgid "Language & Appearance"
+msgstr "Språk och utseende"
+
+#: crates/ui/src/preferences.rs:31
+msgid "The base language is English. You can follow the system language or choose one yourself."
+msgstr "Basspråket är engelska. Du kan följa systemspråket eller välja ett språk själv."
+
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+msgid "Follow System"
+msgstr "Följ systemet"
+
+#: crates/ui/src/preferences.rs:39
+msgid "Language"
+msgstr "Språk"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Light"
+msgstr "Ljust"
+
+#: crates/ui/src/preferences.rs:49
+msgid "Dark"
+msgstr "Mörkt"
+
+#: crates/ui/src/preferences.rs:51
+msgid "Appearance"
+msgstr "Utseende"
+
+#: crates/ui/src/preferences.rs:62
+msgid "UI"
+msgstr "UI"
+
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+msgid "Preferences"
+msgstr "Inställningar"
+
+#: crates/ui/src/preferences.rs:66
+msgid "General"
+msgstr "Allmänt"
+
+#: crates/ui/src/preferences.rs:69
+msgid "Prevent key repeat after changing the lighting"
+msgstr "Förhindra tangentupprepning efter ändrad belysning"
+
+#: crates/ui/src/preferences.rs:77
+msgid "Firmware Workarounds"
+msgstr "Kringgå fel i fast programvara"
+
+#: crates/ui/src/preferences.rs:78
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "När belysningen har sparats upprepar tangentbordet 1189:8890 en tangents första tecken i all oändlighet när tangenten trycks ned (tillverkarens program gör likadant). När inställningen är på skickar appen ett extra sparkommando efter belysningen för att förhindra det. Tangenternas inställningar ändras inte. När den är av skickar appen exakt det som tillverkarens program skickar."
+
+#: crates/ui/src/preferences.rs:85
+msgid "Check for updates automatically"
+msgstr "Leta efter uppdateringar automatiskt"
+
+#: crates/ui/src/preferences.rs:130
+msgid "Language Changed"
+msgstr "Språket har ändrats"
+
+#: crates/ui/src/preferences.rs:131
+msgid "%@ needs to relaunch to apply the change."
+msgstr "%@ behöver startas om för att ändringen ska gälla."
+
+#: crates/ui/src/preferences.rs:133
+msgid "Later"
+msgstr "Senare"
+
+#: crates/ui/src/preferences.rs:133
+msgid "Relaunch Now"
+msgstr "Starta om nu"
+
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ är gratis. Om appen har varit till hjälp betyder ditt stöd mycket."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "Stötta"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ – appen som ställer in tangenter, vred och belysning på små USB-makrotangentbord"
+
+#: crates/ui/src/window.rs:76
+msgid "Keys appear here once the keyboard is connected."
+msgstr "Tangenterna visas här när tangentbordet är anslutet."
+
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+msgid "Shape…"
+msgstr "Form…"
+
+#: crates/ui/src/window.rs:143
+msgid "Download"
+msgstr "Hämta"
+
+#: crates/ui/src/window.rs:330
+msgid "Clear Key"
+msgstr "Rensa tangent"
+
+#: crates/ui/src/window.rs:339
+msgid "Check for Updates…"
+msgstr "Leta efter uppdateringar…"
+
+#: crates/ui/src/window.rs:341
+msgid "About %@"
+msgstr "Om %@"
+
+#: crates/ui/src/window.rs:392
+msgid "%@ is up to date."
+msgstr "%@ är uppdaterad."
+
+#: crates/ui/src/window.rs:393
+msgid "Couldn’t check for updates."
+msgstr "Det gick inte att leta efter uppdateringar."
+
+#: crates/ui/src/window.rs:400
+msgid "%1$@ %2$@ is available."
+msgstr "%1$@ %2$@ är tillgänglig."
+
+#: crates/ui/src/window.rs:426
+msgid "Keyboard on USB"
+msgstr "Tangentbord via USB"
+
+#: crates/ui/src/window.rs:588
+msgid "Switch Keyboards?"
+msgstr "Byta tangentbord?"
+
+#: crates/ui/src/window.rs:589
+msgid "Changes you haven’t saved will be lost."
+msgstr "Ändringar som du inte har sparat går förlorade."
+
+#: crates/ui/src/window.rs:591
+msgid "Switch"
+msgstr "Byt"
+
+#: crates/ui/src/window.rs:627
+msgid "Simulator in use"
+msgstr "Simulatorn används"
+
+#: crates/ui/src/window.rs:630
+msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
+msgstr "Det här är inget riktigt tangentbord. Inget du sparar här skrivs till något tangentbord."
+
+#: crates/ui/src/window.rs:638
+msgid "Back to the Keyboard on USB"
+msgstr "Tillbaka till tangentbordet via USB"

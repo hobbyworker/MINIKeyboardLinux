@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/ko/">웹사이트</a> · <a href="https://hobbyworker.me/ko/projects/minikeyboard/">블로그</a> · <a href="mailto:support@hobbyworker.me">문의</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <b>한국어</b> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 작은 USB 매크로 키보드에 키 설정을 쓰는 리눅스 앱입니다. 노브 하나뿐인 것부터 키 21개까지, 노브는 4개까지로 팔리는
 키보드들입니다. 키와 노브의 동작(왼쪽으로 회전 · 누르기 · 오른쪽으로 회전)마다 레이어 1–3 에 키 입력 · 멀티미디어 키 ·
@@ -32,8 +32,9 @@
 고른 것을 씁니다. `1189:8890` 은 제조사 앱이 모르는 키보드이고 그 자신의 도구도 모양을 그리지 않아 실제 모양을 알 수
 없습니다. 그래서 키와 노브가 몇 개인지, 한 줄에 키가 몇 개인지를 정하면 앱이 그대로 반듯하게 그립니다.
 
-앱은 18개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어(스페인 · 중남미) ·
-프랑스어 · 이탈리아어 · 포르투갈어(브라질 · 포르투갈) · 폴란드어 · 러시아어 · 인도네시아어 · 베트남어 · 태국어 · 아랍어.
+앱은 22개 언어로 나옵니다 — 영어 · 한국어 · 일본어 · 중국어(간체 · 번체) · 독일어 · 스페인어(스페인 · 중남미) ·
+프랑스어 · 이탈리아어 · 네덜란드어 · 포르투갈어(브라질 · 포르투갈) · 폴란드어 · 러시아어 · 스웨덴어 · 튀르키예어 ·
+인도네시아어 · 베트남어 · 태국어 · 힌디어 · 아랍어.
 데스크톱의 언어를 따르고, 그 밖의 언어에서는 영어로 나옵니다.
 
 이 저장소의 소스는 MIT 라이선스입니다. 앱 아이콘 — `data/icons/` 의 것과 맨 위의 그림 — 은 CC BY-SA 4.0 입니다
@@ -41,7 +42,7 @@
 
 ## macOS · Windows · 리눅스 · 웹
 
-MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 18개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
+MINIKeyboard 는 같은 규칙으로 만든 네 판이 있습니다 — 같은 명령, 같은 22개 언어. 세 앱은 같은 키보드를 다루고, 브라우저에서 도는 웹판은 그 가운데 `1189:8890` 을 뺀 키보드를 다룹니다.
 
 | 저장소 | GitHub |
 |---|---|
@@ -105,6 +106,11 @@ libusb1-devel`. 번역에는 gettext 의 `msgfmt` 가 필요합니다.
 쪽으로 이어 주는 배너를 띄웁니다. 앱이 내는 빌드는 이것을 쓰지 않고 — 업데이트는 Flatpak 이 가져옵니다 — 그 메뉴 항목도 설정도
 없습니다.
 
+앱 자신의 빌드에는 **기본 설정 ▸ 후원**도 있습니다 — 커피 한잔 · 공유. 저장 버튼과 메뉴 사이의 ♥ 가 이 페이지를 엽니다
+(거기의 **후원 버튼 보이기**로 ♥ 를 숨깁니다). `sponsor`
+기능(`make build FEATURES=sponsor`)이 켜고 `vendor/supportkit` 의 SupportKit for GTK 를 씁니다. 링크는 `MINIKEYBOARD_GITHUB_SPONSORS`
+· `MINIKEYBOARD_KOFI` · `MINIKEYBOARD_SHARE_SITE`. 기능 없이 빌드하면 아무것도 없습니다.
+
 **시뮬레이터** 하위 메뉴로 그 키보드 없이 앱을 써 볼 수 있습니다. `1189:8890`, 새 펌웨어의 배열들, 종류를 알려 주지 않는
 키보드 가운데 하나를 고르면 앱이 꽂힌 것처럼 같은 명령으로 동작하고, USB 로는 아무것도 나가지 않습니다. 쓰는 동안은 창 위의
 주황 띠가 그렇다고 알리고, **USB에 꽂힌 키보드로 돌아가기** 로 돌아옵니다. Debug 빌드는 모든 종류(`1189:8890` 의 다른 리포트
@@ -127,7 +133,7 @@ ID · 옛 펌웨어)를 고를 수 있고, `MINIKEYBOARD_SIMULATED_KEYBOARD`(예
    - **지연** — 지연을 기억하는 펌웨어에서.
 5. **저장**(Ctrl+S)이 바뀐 것을 씁니다. **읽기**(Ctrl+R)는 읽어 올 수 있는 키보드에서 지금 설정을 가져옵니다.
 
-**기본 설정**(Ctrl+,)에서 화면 언어(18개 가운데 하나, 또는 데스크톱의 언어)와 라이트 · 다크를 고릅니다. 업데이트 피드가 있는
+**기본 설정**(Ctrl+,)에서 화면 언어(22개 가운데 하나, 또는 데스크톱의 언어)와 라이트 · 다크를 고릅니다. 업데이트 피드가 있는
 빌드는 그 일반 쪽에 업데이트 자동 확인이 있습니다. **MINIKeyboard 정보** 에서 버전과 오픈소스 라이선스를 봅니다.
 
 **기본 설정 ▸ 일반 ▸ 펌웨어 버그 우회** 의 **조명을 바꾼 뒤 키 반복 막기** 는 처음부터 켜져 있습니다.
@@ -166,3 +172,6 @@ LICENSES/          아이콘의 라이선스 (CC BY-SA 4.0)
 ## 라이선스
 
 MIT — [LICENSE](../LICENSE) 를 보세요. 앱 아이콘은 CC BY-SA 4.0 — [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt) 를 보세요.
+
+`vendor/supportkit` 의 SupportKit for GTK 도 MIT 입니다. 그 안의 GitHub · Ko-fi · X · Threads 로고는 그 회사들의 것이고, 조건은
+[vendor/supportkit/LICENSES](../vendor/supportkit/LICENSES) 에 있습니다.

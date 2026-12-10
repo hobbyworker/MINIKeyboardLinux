@@ -153,3 +153,8 @@ button.canvas-control .caption {
   border-radius: 6px;
   padding: 3px 12px 5px 12px;
 }
+
+/* Preferences ▸ Sponsor's heart — the kits' heart red, the other editions' too. */
+.sponsor-heart {
+  color: #db334a;
+}

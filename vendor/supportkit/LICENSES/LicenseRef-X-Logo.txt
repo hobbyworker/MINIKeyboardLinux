@@ -1,0 +1,6 @@
+X logo — images/x-black.png, images/x-white.png
+
+The X logo, black on a light theme and white on a dark one, on the button that opens a post on X. It is not covered by
+this project's MIT License.
+
+Owner: X Corp. Terms: X's brand toolkit, https://about.x.com/en/who-we-are/brand-toolkit

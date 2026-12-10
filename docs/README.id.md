@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/id/">Situs web</a> · <a href="https://hobbyworker.me/id/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontak</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <b>Bahasa Indonesia</b> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Aplikasi Linux untuk menulis pengaturan tombol ke papan ketik makro USB berukuran kecil — papan ketik yang dijual
 mulai dari yang hanya punya satu kenop hingga yang punya 21 tombol, dengan kenop sampai empat buah. Untuk setiap
@@ -36,16 +36,17 @@ tahu memakai salah satu tata letak itu yang Anda pilih. `1189:8890` tidak dikena
 sendiri pun tidak menggambar bentuknya, jadi bentuk aslinya tidak diketahui. Karena itu, cukup tentukan jumlah tombol
 dan kenopnya serta jumlah tombol dalam satu baris, lalu aplikasi akan menggambarnya dengan rapi sesuai angka itu.
 
-Aplikasi ini tersedia dalam 18 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol
-(Spanyol dan Amerika Latin), Prancis, Italia, Portugis (Brasil dan Portugal), Polandia, Rusia, Indonesia, Vietnam, Thai,
-dan Arab. Aplikasi mengikuti bahasa desktop; untuk bahasa lainnya, aplikasi tampil dalam bahasa Inggris.
+Aplikasi ini tersedia dalam 22 bahasa — Inggris, Korea, Jepang, Tionghoa (Sederhana dan Tradisional), Jerman, Spanyol
+(Spanyol dan Amerika Latin), Prancis, Italia, Belanda, Portugis (Brasil dan Portugal), Polandia, Rusia, Swedia, Turki,
+Indonesia, Vietnam, Thai, Hindi, dan Arab. Aplikasi mengikuti bahasa desktop; untuk bahasa lainnya, aplikasi tampil
+dalam bahasa Inggris.
 
 Kode sumber di repositori ini berlisensi MIT. Ikon aplikasi — yang ada di `data/icons/` dan gambar di bagian atas —
 berlisensi CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)).
 
 ## macOS, Windows, Linux, dan web
 
-MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 18 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
+MINIKeyboard hadir dalam empat edisi yang dibuat dengan aturan yang sama — perintah yang sama, 22 bahasa yang sama. Ketiga aplikasi menangani papan ketik yang sama, dan edisi web, yang berjalan di browser, menangani semuanya kecuali `1189:8890`.
 
 | Repositori | GitHub |
 |---|---|
@@ -118,6 +119,12 @@ dan juga saat **Periksa Pembaruan…** diklik, lalu menampilkan banner yang meng
 Build yang dirilis aplikasi ini sendiri tidak memakainya — pembaruannya diambil oleh Flatpak — sehingga tidak punya
 item menu maupun pengaturan itu.
 
+Build milik aplikasi sendiri juga punya **Preferensi ▸ Dukung Pengembang** — Traktir Kopi dan Bagikan — serta ♥ di
+antara tombol Simpan dan menu untuk membukanya; **Tampilkan tombol Dukung Pengembang** di halaman itu menyembunyikan ♥
+tersebut. Keduanya dibawa fitur `sponsor` (`make build FEATURES=sponsor`), dengan SupportKit for GTK di
+`vendor/supportkit`; tautannya `MINIKEYBOARD_GITHUB_SPONSORS`, `MINIKEYBOARD_KOFI`, dan `MINIKEYBOARD_SHARE_SITE`. Build
+tanpa fitur ini sama sekali tidak memilikinya.
+
 Submenu **Simulator** memungkinkan Anda mencoba aplikasi tanpa papan ketik tersebut. Pilih `1189:8890`, tata letak dari
 firmware baru, atau papan ketik yang tidak memberi tahu jenisnya, dan aplikasi akan bekerja seolah-olah papan ketik itu
 tercolok — dengan perintah yang sama, tanpa ada yang dikirim ke USB. Selama digunakan, bilah oranye di bagian atas jendela
@@ -146,7 +153,7 @@ diterima.
 5. **Simpan** (Ctrl+S) menulis perubahan. **Baca** (Ctrl+R) mengambil pengaturan saat ini dari papan ketik yang bisa
    dibaca.
 
-Di **Preferensi** (Ctrl+,), Anda memilih bahasa antarmuka (salah satu dari 18 bahasa, atau bahasa desktop) serta
+Di **Preferensi** (Ctrl+,), Anda memilih bahasa antarmuka (salah satu dari 22 bahasa, atau bahasa desktop) serta
 tampilan terang atau gelap. Pada build yang punya feed pembaruan, halaman Umum-nya berisi pemeriksaan pembaruan
 otomatis. Di **Mengenai MINIKeyboard**, Anda bisa melihat versi dan lisensi sumber terbuka.
 
@@ -192,3 +199,6 @@ Standarnya adalah nol peringatan. Peringatan diperbaiki, bukan dimatikan.
 
 MIT — lihat [LICENSE](../LICENSE). Ikon aplikasi: CC BY-SA 4.0 — lihat
 [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).
+
+SupportKit for GTK di `vendor/supportkit` juga berlisensi MIT; logo GitHub, Ko-fi, X, dan Threads di dalamnya milik
+pemiliknya masing-masing, dengan ketentuan di [vendor/supportkit/LICENSES](../vendor/supportkit/LICENSES).

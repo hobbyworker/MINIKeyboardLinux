@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/vi/">Trang web</a> · <a href="https://hobbyworker.me/vi/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Liên hệ</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Ứng dụng Linux dùng để ghi thiết lập phím vào những bàn phím macro USB cỡ nhỏ — loại được bán từ bản chỉ có một núm xoay
 cho đến bản 21 phím, với tối đa bốn núm xoay. Với từng phím và từng thao tác của núm xoay (xoay sang trái, nhấn, xoay
@@ -35,17 +35,17 @@ cụ. Bàn phím loại thứ hai thường cho biết có bao nhiêu phím, bao
 biết hình dạng thực tế. Vì vậy, bạn chỉ cần đặt số phím, số núm xoay và số phím trên mỗi hàng, ứng dụng sẽ vẽ ra một bố
 cục ngay ngắn đúng như vậy.
 
-Ứng dụng có 18 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
-Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba Lan, tiếng Nga,
-tiếng Indonesia, tiếng Việt, tiếng Thái và tiếng Ả Rập. Ứng dụng theo ngôn ngữ của môi trường desktop; với các ngôn ngữ
-khác, ứng dụng hiển thị bằng tiếng Anh.
+Ứng dụng có 22 ngôn ngữ — tiếng Anh, tiếng Hàn, tiếng Nhật, tiếng Trung (Giản thể và Phồn thể), tiếng Đức, tiếng Tây Ban
+Nha (Tây Ban Nha và Mỹ Latinh), tiếng Pháp, tiếng Ý, tiếng Hà Lan, tiếng Bồ Đào Nha (Brazil và Bồ Đào Nha), tiếng Ba
+Lan, tiếng Nga, tiếng Thụy Điển, tiếng Thổ Nhĩ Kỳ, tiếng Indonesia, tiếng Việt, tiếng Thái, tiếng Hindi và tiếng Ả Rập.
+Ứng dụng theo ngôn ngữ của môi trường desktop; với các ngôn ngữ khác, ứng dụng hiển thị bằng tiếng Anh.
 
 Mã nguồn trong kho này được cấp phép MIT. Biểu tượng ứng dụng — trong `data/icons/`, và hình ở đầu trang — được cấp phép
 CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)).
 
 ## macOS, Windows, Linux và web
 
-MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 18 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
+MINIKeyboard có bốn phiên bản làm theo cùng quy tắc — cùng lệnh, cùng 22 ngôn ngữ. Ba ứng dụng dùng cùng các bàn phím, còn phiên bản web, chạy trong trình duyệt, dùng tất cả trừ `1189:8890`.
 
 | Kho mã | GitHub |
 |---|---|
@@ -114,6 +114,12 @@ khởi chạy và mỗi ngày một lần — trừ khi bạn tắt **Tự độ
 **Kiểm tra bản cập nhật…**, rồi hiện một biểu ngữ dẫn đến trang tải xuống của phiên bản mới. Các bản build do chính ứng
 dụng phát hành không dùng tính năng này — bản cập nhật đến qua Flatpak — nên không có mục menu lẫn thiết lập đó.
 
+Các bản dựng của chính ứng dụng còn có **Tùy chỉnh ▸ Ủng hộ** — Mời một ly cà phê và Chia sẻ. Nút ♥ giữa nút Lưu và menu
+sẽ mở trang này; có thể ẩn nút ♥ bằng **Hiển thị nút Ủng hộ** ngay trên trang đó. Tính năng `sponsor` mang cả hai đến
+(`make build FEATURES=sponsor`), với SupportKit for GTK trong `vendor/supportkit`; các liên kết là
+`MINIKEYBOARD_GITHUB_SPONSORS`, `MINIKEYBOARD_KOFI` và `MINIKEYBOARD_SHARE_SITE`. Bản dựng không có tính năng này thì
+không có gì cả.
+
 Menu con **Trình mô phỏng** giúp dùng thử ứng dụng mà không cần bàn phím đó. Chọn `1189:8890`, một bố cục của chương
 trình cơ sở mới, hoặc bàn phím không cho biết loại, ứng dụng sẽ hoạt động như thể bàn phím đang được cắm vào — với cùng
 các lệnh, không có gì được gửi qua USB. Trong lúc dùng, thanh màu cam ở đầu cửa sổ cho biết điều đó, và **Quay lại bàn
@@ -139,7 +145,7 @@ có thể xem mọi báo cáo đã ghi và mọi phản hồi nhận được.
    - **Độ trễ** — trên chương trình cơ sở có ghi nhớ độ trễ.
 5. **Lưu** (Ctrl+S) ghi những gì đã thay đổi. **Đọc** (Ctrl+R) lấy thiết lập hiện tại từ bàn phím đọc được.
 
-Trong **Tùy chỉnh** (Ctrl+,), bạn chọn ngôn ngữ giao diện (một trong 18 ngôn ngữ, hoặc ngôn ngữ của môi trường desktop)
+Trong **Tùy chỉnh** (Ctrl+,), bạn chọn ngôn ngữ giao diện (một trong 22 ngôn ngữ, hoặc ngôn ngữ của môi trường desktop)
 và chế độ sáng hoặc tối. Ở bản build có feed cập nhật, trang Chung trong đó có mục tự động kiểm tra bản cập nhật. Trong
 **Giới thiệu về MINIKeyboard**, bạn xem được phiên bản và giấy phép nguồn mở.
 
@@ -182,3 +188,6 @@ Tiêu chuẩn là không có cảnh báo nào. Cảnh báo được sửa chứ 
 
 MIT — xem [LICENSE](../LICENSE). Biểu tượng ứng dụng: CC BY-SA 4.0 — xem
 [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).
+
+SupportKit for GTK trong `vendor/supportkit` cũng theo giấy phép MIT; các logo GitHub, Ko-fi, X và Threads trong đó
+thuộc về chủ sở hữu của chúng, theo các điều khoản trong [vendor/supportkit/LICENSES](../vendor/supportkit/LICENSES).

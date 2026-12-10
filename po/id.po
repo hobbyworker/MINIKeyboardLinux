@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: id\n"
 
-#: crates/ui/src/canvas.rs:202 crates/ui/src/names.rs:320 crates/ui/src/window.rs:426
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
 msgid "Simulator"
 msgstr "Simulator"
 
@@ -30,11 +30,11 @@ msgstr "Bentuk sebenarnya juga tidak diketahui. Atur jumlah tombol dan kenop ser
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "Pilih bentuk yang sesuai dengan papan ketik, lalu putar hingga sama dengan posisinya di depan Anda."
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:78 crates/ui/src/window.rs:301
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
 msgid "Rotate"
 msgstr "Putar"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:541
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
 msgid "Cancel"
 msgstr "Batalkan"
 
@@ -62,7 +62,7 @@ msgstr "Kenop"
 msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
 msgstr "Di Linux, aplikasi hanya bisa membuka papan ketik USB jika aturan udev memberikan perangkatnya kepada pengguna yang masuk. Jalankan perintah ini sekali di terminal (perintah ini menulis %@), lalu colokkan lagi papan ketiknya."
 
-#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:42
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
 msgid "Copy"
 msgstr "Salin"
 
@@ -94,7 +94,7 @@ msgstr "Menu Utama"
 msgid "Save"
 msgstr "Simpan"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
 msgid "Save to Keyboard"
 msgstr "Simpan ke Papan Ketik"
 
@@ -102,7 +102,7 @@ msgstr "Simpan ke Papan Ketik"
 msgid "Read"
 msgstr "Baca"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
 msgid "Read from Keyboard"
 msgstr "Baca dari Papan Ketik"
 
@@ -186,27 +186,27 @@ msgstr "Belum diuji"
 msgid "Power"
 msgstr "Daya"
 
-#: crates/ui/src/header.rs:328
+#: crates/ui/src/header.rs:333
 msgid "Interfaces"
 msgstr "Antarmuka"
 
-#: crates/ui/src/header.rs:330 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
 msgid "Configuration Channel"
 msgstr "Saluran konfigurasi"
 
-#: crates/ui/src/header.rs:331
+#: crates/ui/src/header.rs:336
 msgid "Commands"
 msgstr "Perintah"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:696
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
 msgid "Select a key or knob."
 msgstr "Pilih tombol atau kenop."
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:43
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "Bersihkan"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:299
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
 msgid "Clear Layer"
 msgstr "Bersihkan Lapisan"
 
@@ -230,47 +230,47 @@ msgstr "Tidak diketahui — papan ketik ini tidak memberi tahu fungsi tombolnya.
 msgid "Nothing"
 msgstr "Tidak ada"
 
-#: crates/ui/src/inspector.rs:160
+#: crates/ui/src/inspector.rs:163
 msgid "Waits %lld ms"
 msgstr "Menunggu %lld md"
 
-#: crates/ui/src/inspector.rs:162
+#: crates/ui/src/inspector.rs:165
 msgid "%lld of %lld presses"
 msgstr "%1$lld dari %2$lld tekanan"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:168
 msgid "Remove Last Press"
 msgstr "Hapus Tekanan Terakhir"
 
-#: crates/ui/src/log_window.rs:41 crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
 msgstr "Luaskan Semua"
 
-#: crates/ui/src/log_window.rs:61
+#: crates/ui/src/log_window.rs:62
 msgid "No packets yet."
 msgstr "Belum ada paket."
 
-#: crates/ui/src/log_window.rs:78 crates/ui/src/window.rs:302
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
 msgid "Device Log"
 msgstr "Log Perangkat"
 
-#: crates/ui/src/log_window.rs:153
+#: crates/ui/src/log_window.rs:154
 msgid "Packets: %lld"
 msgstr "Paket: %lld"
 
-#: crates/ui/src/log_window.rs:177 crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
 msgid "Expand"
 msgstr "Luaskan"
 
-#: crates/ui/src/log_window.rs:199 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
 msgid "%lld bytes"
 msgstr "%lld bita"
 
-#: crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:266
 msgid "Collapse All"
 msgstr "Ciutkan Semua"
 
-#: crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:275
 msgid "Collapse"
 msgstr "Ciutkan"
 
@@ -490,11 +490,11 @@ msgstr "Ungu"
 msgid "Keyboard"
 msgstr "Papan ketik"
 
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:77
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "Tetikus"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:68
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "Multimedia"
 
@@ -554,11 +554,11 @@ msgstr "Navigasi"
 msgid "Numpad"
 msgstr "Keypad Numerik"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:574
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:687 crates/ui/src/pages.rs:699
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
 msgid "Delay"
 msgstr "Tunda"
 
@@ -766,23 +766,23 @@ msgstr "884x · Firmware lama"
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · Tidak menjawab jenisnya"
 
-#: crates/ui/src/pages.rs:69
+#: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
 msgstr "Tombol media menggantikan tindakan tombol sebelumnya."
 
-#: crates/ui/src/pages.rs:78
+#: crates/ui/src/pages.rs:80
 msgid "A mouse action replaces what the key did."
 msgstr "Tindakan tetikus menggantikan tindakan tombol sebelumnya."
 
-#: crates/ui/src/pages.rs:187
+#: crates/ui/src/pages.rs:189
 msgid "Key Layout"
 msgstr "Tata letak tombol"
 
-#: crates/ui/src/pages.rs:188
+#: crates/ui/src/pages.rs:190
 msgid "Modifiers Only"
 msgstr "Hanya pengubah"
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "Tombol menahan tombol pengubah ini, seperti tombol pengubah."
 
@@ -802,182 +802,194 @@ msgstr "Tombol pengubah berlaku untuk tombol berikutnya. Satu tombol dapat menam
 msgid "This keyboard doesn’t take this key."
 msgstr "Tombol ini tidak dapat dipasang pada papan ketik ini."
 
-#: crates/ui/src/pages.rs:356
+#: crates/ui/src/pages.rs:360
 msgid "More Keys"
 msgstr "Tombol lainnya"
 
-#: crates/ui/src/pages.rs:372
+#: crates/ui/src/pages.rs:377
 msgid "Modifiers"
 msgstr "Tombol Pengubah"
 
-#: crates/ui/src/pages.rs:389
+#: crates/ui/src/pages.rs:396
 msgid "Shift Symbols"
 msgstr "Simbol Shift"
 
-#: crates/ui/src/pages.rs:506 crates/ui/src/pages.rs:542
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
 msgid "Color"
 msgstr "Warna"
 
-#: crates/ui/src/pages.rs:510 crates/ui/src/pages.rs:574
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "Pencahayaan diatur per lapisan, jadi tidak perlu memilih tombol."
 
-#: crates/ui/src/pages.rs:541
+#: crates/ui/src/pages.rs:548
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "Pilih salah satu tombol 1–%lld di papan ketik, lalu pilih warnanya."
 
-#: crates/ui/src/pages.rs:587
+#: crates/ui/src/pages.rs:594
 msgid "Effect"
 msgstr "Efek"
 
-#: crates/ui/src/pages.rs:670
+#: crates/ui/src/pages.rs:677
 msgid "The selected key has no presses."
 msgstr "Tombol yang dipilih tidak memiliki tekanan."
 
-#: crates/ui/src/pages.rs:674
+#: crates/ui/src/pages.rs:681
 msgid "Press %lld"
 msgstr "Tekanan %lld"
 
-#: crates/ui/src/pages.rs:686
+#: crates/ui/src/pages.rs:697
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "Setiap tekanan dapat menunggu sebelum dikirim. Tambahkan dulu tekanan tombol di halaman Tombol."
 
-#: crates/ui/src/pages.rs:700
+#: crates/ui/src/pages.rs:711
 msgid "One wait for the whole key. Its presses stay."
 msgstr "Satu jeda untuk seluruh tombol. Tekanannya tetap ada."
 
-#: crates/ui/src/preferences.rs:28
+#: crates/ui/src/preferences.rs:30
 msgid "Language & Appearance"
 msgstr "Bahasa & Tampilan"
 
-#: crates/ui/src/preferences.rs:29
+#: crates/ui/src/preferences.rs:31
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "Bahasa dasarnya adalah bahasa Inggris. Anda bisa mengikuti bahasa sistem atau memilih sendiri."
 
-#: crates/ui/src/preferences.rs:35 crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
 msgid "Follow System"
 msgstr "Ikuti Sistem"
 
-#: crates/ui/src/preferences.rs:37
+#: crates/ui/src/preferences.rs:39
 msgid "Language"
 msgstr "Bahasa"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Light"
 msgstr "Terang"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Dark"
 msgstr "Gelap"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:51
 msgid "Appearance"
 msgstr "Tampilan"
 
-#: crates/ui/src/preferences.rs:60
+#: crates/ui/src/preferences.rs:62
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:62 crates/ui/src/window.rs:306
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
 msgid "Preferences"
 msgstr "Preferensi"
 
-#: crates/ui/src/preferences.rs:64
+#: crates/ui/src/preferences.rs:66
 msgid "General"
 msgstr "Umum"
 
-#: crates/ui/src/preferences.rs:67
+#: crates/ui/src/preferences.rs:69
 msgid "Prevent key repeat after changing the lighting"
 msgstr "Cegah pengulangan tombol setelah mengubah pencahayaan"
 
-#: crates/ui/src/preferences.rs:75
+#: crates/ui/src/preferences.rs:77
 msgid "Firmware Workarounds"
 msgstr "Penanganan bug firmware"
 
-#: crates/ui/src/preferences.rs:76
+#: crates/ui/src/preferences.rs:78
 msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
 msgstr "Setelah pencahayaan disimpan, papan ketik 1189:8890 mengulang karakter pertama sebuah tombol tanpa henti saat tombol itu ditekan (perangkat lunak pabrikannya juga begitu). Jika aktif, aplikasi mengirim satu perintah simpan lagi setelah pencahayaan untuk mencegahnya; pengaturan tombol tidak berubah. Jika nonaktif, aplikasi hanya mengirim hal yang sama dengan perangkat lunak pabrikan."
 
-#: crates/ui/src/preferences.rs:83
+#: crates/ui/src/preferences.rs:85
 msgid "Check for updates automatically"
 msgstr "Periksa pembaruan secara otomatis"
 
-#: crates/ui/src/preferences.rs:124
+#: crates/ui/src/preferences.rs:130
 msgid "Language Changed"
 msgstr "Bahasa Diubah"
 
-#: crates/ui/src/preferences.rs:125
+#: crates/ui/src/preferences.rs:131
 msgid "%@ needs to relaunch to apply the change."
 msgstr "%@ perlu diluncurkan ulang untuk menerapkan perubahan."
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Later"
 msgstr "Nanti"
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Relaunch Now"
 msgstr "Luncurkan Ulang Sekarang"
 
-#: crates/ui/src/window.rs:70
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ gratis. Jika terasa membantu, dukungan Anda sangat berarti."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "Dukung Pengembang"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — aplikasi untuk mengatur tombol, kenop, dan pencahayaan papan ketik makro USB kecil"
+
+#: crates/ui/src/window.rs:76
 msgid "Keys appear here once the keyboard is connected."
 msgstr "Tombol akan muncul di sini setelah papan ketik terhubung."
 
-#: crates/ui/src/window.rs:84 crates/ui/src/window.rs:301
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
 msgid "Shape…"
 msgstr "Bentuk…"
 
-#: crates/ui/src/window.rs:137
+#: crates/ui/src/window.rs:143
 msgid "Download"
 msgstr "Unduh"
 
-#: crates/ui/src/window.rs:299
+#: crates/ui/src/window.rs:330
 msgid "Clear Key"
 msgstr "Bersihkan Tombol"
 
-#: crates/ui/src/window.rs:308
+#: crates/ui/src/window.rs:339
 msgid "Check for Updates…"
 msgstr "Periksa Pembaruan…"
 
-#: crates/ui/src/window.rs:310
+#: crates/ui/src/window.rs:341
 msgid "About %@"
 msgstr "Mengenai %@"
 
-#: crates/ui/src/window.rs:361
+#: crates/ui/src/window.rs:392
 msgid "%@ is up to date."
 msgstr "%@ sudah versi terbaru."
 
-#: crates/ui/src/window.rs:362
+#: crates/ui/src/window.rs:393
 msgid "Couldn’t check for updates."
 msgstr "Tidak dapat memeriksa pembaruan."
 
-#: crates/ui/src/window.rs:369
+#: crates/ui/src/window.rs:400
 msgid "%1$@ %2$@ is available."
 msgstr "%1$@ %2$@ sudah tersedia."
 
-#: crates/ui/src/window.rs:395
+#: crates/ui/src/window.rs:426
 msgid "Keyboard on USB"
 msgstr "Papan ketik di USB"
 
-#: crates/ui/src/window.rs:538
+#: crates/ui/src/window.rs:588
 msgid "Switch Keyboards?"
 msgstr "Ganti Papan Ketik?"
 
-#: crates/ui/src/window.rs:539
+#: crates/ui/src/window.rs:589
 msgid "Changes you haven’t saved will be lost."
 msgstr "Perubahan yang belum disimpan akan hilang."
 
-#: crates/ui/src/window.rs:541
+#: crates/ui/src/window.rs:591
 msgid "Switch"
 msgstr "Ganti"
 
-#: crates/ui/src/window.rs:577
+#: crates/ui/src/window.rs:627
 msgid "Simulator in use"
 msgstr "Simulator sedang digunakan"
 
-#: crates/ui/src/window.rs:580
+#: crates/ui/src/window.rs:630
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "Ini bukan papan ketik sungguhan. Apa pun yang Anda simpan di sini tidak ditulis ke papan ketik mana pun."
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:638
 msgid "Back to the Keyboard on USB"
 msgstr "Kembali ke papan ketik di USB"

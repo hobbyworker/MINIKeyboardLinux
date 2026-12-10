@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: ar\n"
 
-#: crates/ui/src/canvas.rs:202 crates/ui/src/names.rs:320 crates/ui/src/window.rs:426
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
 msgid "Simulator"
 msgstr "المحاكي"
 
@@ -30,11 +30,11 @@ msgstr "شكلها الحقيقي غير معروف أيضًا. حدد عدد ا
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "اختر الشكل الذي يطابق لوحة المفاتيح، ثم دوّره ليطابق وضعها أمامك."
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:78 crates/ui/src/window.rs:301
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
 msgid "Rotate"
 msgstr "تدوير"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:541
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -62,7 +62,7 @@ msgstr "المقابض"
 msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
 msgstr "لا يسمح Linux للتطبيق بفتح لوحة مفاتيح USB إلا إذا كانت هناك قاعدة udev تمنح الجهاز للمستخدم الذي سجّل الدخول. شغّل هذه الأوامر في الطرفية مرة واحدة — فهي تكتب الملف %@ — ثم أعد توصيل لوحة المفاتيح."
 
-#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:42
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
 msgid "Copy"
 msgstr "نسخ"
 
@@ -94,7 +94,7 @@ msgstr "القائمة الرئيسية"
 msgid "Save"
 msgstr "حفظ"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
 msgid "Save to Keyboard"
 msgstr "حفظ في لوحة المفاتيح"
 
@@ -102,7 +102,7 @@ msgstr "حفظ في لوحة المفاتيح"
 msgid "Read"
 msgstr "قراءة"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
 msgid "Read from Keyboard"
 msgstr "قراءة من لوحة المفاتيح"
 
@@ -186,27 +186,27 @@ msgstr "لم يتم اختباره بعد"
 msgid "Power"
 msgstr "الطاقة"
 
-#: crates/ui/src/header.rs:328
+#: crates/ui/src/header.rs:333
 msgid "Interfaces"
 msgstr "الواجهات"
 
-#: crates/ui/src/header.rs:330 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
 msgid "Configuration Channel"
 msgstr "قناة التكوين"
 
-#: crates/ui/src/header.rs:331
+#: crates/ui/src/header.rs:336
 msgid "Commands"
 msgstr "مجموعة الأوامر"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:696
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
 msgid "Select a key or knob."
 msgstr "حدد مفتاحًا أو مقبضًا."
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:43
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "مسح"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:299
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
 msgid "Clear Layer"
 msgstr "مسح الطبقة"
 
@@ -230,47 +230,47 @@ msgstr "غير معروف — لا تكشف لوحة المفاتيح هذه ع�
 msgid "Nothing"
 msgstr "لا شيء"
 
-#: crates/ui/src/inspector.rs:160
+#: crates/ui/src/inspector.rs:163
 msgid "Waits %lld ms"
 msgstr "انتظار %lld ms"
 
-#: crates/ui/src/inspector.rs:162
+#: crates/ui/src/inspector.rs:165
 msgid "%lld of %lld presses"
 msgstr "الضغطات: %1$lld من %2$lld"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:168
 msgid "Remove Last Press"
 msgstr "إزالة آخر ضغطة"
 
-#: crates/ui/src/log_window.rs:41 crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
 msgstr "توسيع الكل"
 
-#: crates/ui/src/log_window.rs:61
+#: crates/ui/src/log_window.rs:62
 msgid "No packets yet."
 msgstr "لا توجد حزم بعد."
 
-#: crates/ui/src/log_window.rs:78 crates/ui/src/window.rs:302
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
 msgid "Device Log"
 msgstr "سجل الجهاز"
 
-#: crates/ui/src/log_window.rs:153
+#: crates/ui/src/log_window.rs:154
 msgid "Packets: %lld"
 msgstr "الحزم: %lld"
 
-#: crates/ui/src/log_window.rs:177 crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
 msgid "Expand"
 msgstr "توسيع"
 
-#: crates/ui/src/log_window.rs:199 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
 msgid "%lld bytes"
 msgstr "%lld بايت"
 
-#: crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:266
 msgid "Collapse All"
 msgstr "طي الكل"
 
-#: crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:275
 msgid "Collapse"
 msgstr "طي"
 
@@ -490,11 +490,11 @@ msgstr "أرجواني"
 msgid "Keyboard"
 msgstr "لوحة المفاتيح"
 
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:77
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "الماوس"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:68
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "الوسائط المتعددة"
 
@@ -554,11 +554,11 @@ msgstr "التنقل"
 msgid "Numpad"
 msgstr "لوحة الأرقام"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:574
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:687 crates/ui/src/pages.rs:699
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
 msgid "Delay"
 msgstr "التأخير"
 
@@ -766,23 +766,23 @@ msgstr "884x · برنامج ثابت قديم"
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · لا استجابة لاستعلام النوع"
 
-#: crates/ui/src/pages.rs:69
+#: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
 msgstr "يحل مفتاح الوسائط محل الإجراء السابق للمفتاح."
 
-#: crates/ui/src/pages.rs:78
+#: crates/ui/src/pages.rs:80
 msgid "A mouse action replaces what the key did."
 msgstr "يحل إجراء الماوس محل الإجراء السابق للمفتاح."
 
-#: crates/ui/src/pages.rs:187
+#: crates/ui/src/pages.rs:189
 msgid "Key Layout"
 msgstr "ترتيب المفاتيح"
 
-#: crates/ui/src/pages.rs:188
+#: crates/ui/src/pages.rs:190
 msgid "Modifiers Only"
 msgstr "مفاتيح التعديل فقط"
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "يُبقي مفاتيح التعديل هذه مضغوطة ما دام المفتاح مضغوطًا، كما يفعل مفتاح التعديل."
 
@@ -802,182 +802,194 @@ msgstr "تنطبق مفاتيح التعديل على المفتاح التال�
 msgid "This keyboard doesn’t take this key."
 msgstr "لا يمكن تعيين هذا المفتاح في لوحة المفاتيح هذه."
 
-#: crates/ui/src/pages.rs:356
+#: crates/ui/src/pages.rs:360
 msgid "More Keys"
 msgstr "مفاتيح أخرى"
 
-#: crates/ui/src/pages.rs:372
+#: crates/ui/src/pages.rs:377
 msgid "Modifiers"
 msgstr "مفاتيح التعديل"
 
-#: crates/ui/src/pages.rs:389
+#: crates/ui/src/pages.rs:396
 msgid "Shift Symbols"
 msgstr "رموز Shift"
 
-#: crates/ui/src/pages.rs:506 crates/ui/src/pages.rs:542
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
 msgid "Color"
 msgstr "اللون"
 
-#: crates/ui/src/pages.rs:510 crates/ui/src/pages.rs:574
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "تُضبط الإضاءة لكل طبقة على حدة، فلا داعي لتحديد مفتاح."
 
-#: crates/ui/src/pages.rs:541
+#: crates/ui/src/pages.rs:548
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "حدد أحد المفاتيح 1–%lld على لوحة المفاتيح، ثم اختر لونه."
 
-#: crates/ui/src/pages.rs:587
+#: crates/ui/src/pages.rs:594
 msgid "Effect"
 msgstr "التأثير"
 
-#: crates/ui/src/pages.rs:670
+#: crates/ui/src/pages.rs:677
 msgid "The selected key has no presses."
 msgstr "لا توجد ضغطات في المفتاح المحدد."
 
-#: crates/ui/src/pages.rs:674
+#: crates/ui/src/pages.rs:681
 msgid "Press %lld"
 msgstr "الضغطة %lld"
 
-#: crates/ui/src/pages.rs:686
+#: crates/ui/src/pages.rs:697
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "يمكن أن تنتظر كل ضغطة قبل إرسالها. أضف أولًا ضغطات المفتاح في صفحة «المفاتيح»."
 
-#: crates/ui/src/pages.rs:700
+#: crates/ui/src/pages.rs:711
 msgid "One wait for the whole key. Its presses stay."
 msgstr "انتظار واحد للمفتاح كله، وتبقى ضغطاته كما هي."
 
-#: crates/ui/src/preferences.rs:28
+#: crates/ui/src/preferences.rs:30
 msgid "Language & Appearance"
 msgstr "اللغة والمظهر"
 
-#: crates/ui/src/preferences.rs:29
+#: crates/ui/src/preferences.rs:31
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "اللغة الأساسية هي الإنجليزية. يمكنك اتباع لغة النظام أو اختيار لغة بنفسك."
 
-#: crates/ui/src/preferences.rs:35 crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
 msgid "Follow System"
 msgstr "حسب النظام"
 
-#: crates/ui/src/preferences.rs:37
+#: crates/ui/src/preferences.rs:39
 msgid "Language"
 msgstr "اللغة"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Light"
 msgstr "فاتح"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Dark"
 msgstr "داكن"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:51
 msgid "Appearance"
 msgstr "المظهر"
 
-#: crates/ui/src/preferences.rs:60
+#: crates/ui/src/preferences.rs:62
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:62 crates/ui/src/window.rs:306
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
 msgid "Preferences"
 msgstr "التفضيلات"
 
-#: crates/ui/src/preferences.rs:64
+#: crates/ui/src/preferences.rs:66
 msgid "General"
 msgstr "عام"
 
-#: crates/ui/src/preferences.rs:67
+#: crates/ui/src/preferences.rs:69
 msgid "Prevent key repeat after changing the lighting"
 msgstr "منع تكرار المفاتيح بعد تغيير الإضاءة"
 
-#: crates/ui/src/preferences.rs:75
+#: crates/ui/src/preferences.rs:77
 msgid "Firmware Workarounds"
 msgstr "تجاوز أخطاء البرنامج الثابت"
 
-#: crates/ui/src/preferences.rs:76
+#: crates/ui/src/preferences.rs:78
 msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
 msgstr "بعد حفظ الإضاءة في لوحة المفاتيح 1189:8890، يتكرر أول حرف في المفتاح بلا توقف عند الضغط عليه (ويحدث الأمر نفسه مع برنامج الشركة المصنعة). عند تشغيل هذا الخيار، يرسل التطبيق أمر حفظ إضافيًا بعد الإضاءة لمنع ذلك، ولا تتغير إعدادات المفاتيح. وعند إيقافه، يرسل التطبيق ما يرسله برنامج الشركة المصنعة فقط."
 
-#: crates/ui/src/preferences.rs:83
+#: crates/ui/src/preferences.rs:85
 msgid "Check for updates automatically"
 msgstr "التحقق من وجود تحديثات تلقائيًا"
 
-#: crates/ui/src/preferences.rs:124
+#: crates/ui/src/preferences.rs:130
 msgid "Language Changed"
 msgstr "تم تغيير اللغة"
 
-#: crates/ui/src/preferences.rs:125
+#: crates/ui/src/preferences.rs:131
 msgid "%@ needs to relaunch to apply the change."
 msgstr "يجب إعادة تشغيل %@ حتى يسري التغيير."
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Later"
 msgstr "لاحقًا"
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Relaunch Now"
 msgstr "إعادة التشغيل الآن"
 
-#: crates/ui/src/window.rs:70
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ مجاني. وإن كان قد نفعك، فدعمك يعني الكثير."
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "دعم المطوّر"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — تطبيق لضبط مفاتيح لوحات مفاتيح الماكرو الصغيرة بمنفذ USB ومقابضها وإضاءتها"
+
+#: crates/ui/src/window.rs:76
 msgid "Keys appear here once the keyboard is connected."
 msgstr "ستظهر المفاتيح هنا بعد توصيل لوحة المفاتيح."
 
-#: crates/ui/src/window.rs:84 crates/ui/src/window.rs:301
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
 msgid "Shape…"
 msgstr "الشكل…"
 
-#: crates/ui/src/window.rs:137
+#: crates/ui/src/window.rs:143
 msgid "Download"
 msgstr "تنزيل"
 
-#: crates/ui/src/window.rs:299
+#: crates/ui/src/window.rs:330
 msgid "Clear Key"
 msgstr "مسح المفتاح"
 
-#: crates/ui/src/window.rs:308
+#: crates/ui/src/window.rs:339
 msgid "Check for Updates…"
 msgstr "التحقق من وجود تحديثات…"
 
-#: crates/ui/src/window.rs:310
+#: crates/ui/src/window.rs:341
 msgid "About %@"
 msgstr "حول %@"
 
-#: crates/ui/src/window.rs:361
+#: crates/ui/src/window.rs:392
 msgid "%@ is up to date."
 msgstr "لديك أحدث إصدار من %@."
 
-#: crates/ui/src/window.rs:362
+#: crates/ui/src/window.rs:393
 msgid "Couldn’t check for updates."
 msgstr "تعذر التحقق من وجود تحديثات."
 
-#: crates/ui/src/window.rs:369
+#: crates/ui/src/window.rs:400
 msgid "%1$@ %2$@ is available."
 msgstr "يتوفر الإصدار %2$@ من %1$@."
 
-#: crates/ui/src/window.rs:395
+#: crates/ui/src/window.rs:426
 msgid "Keyboard on USB"
 msgstr "لوحة مفاتيح USB"
 
-#: crates/ui/src/window.rs:538
+#: crates/ui/src/window.rs:588
 msgid "Switch Keyboards?"
 msgstr "هل تريد تبديل لوحة المفاتيح؟"
 
-#: crates/ui/src/window.rs:539
+#: crates/ui/src/window.rs:589
 msgid "Changes you haven’t saved will be lost."
 msgstr "ستفقد التغييرات التي لم تحفظها."
 
-#: crates/ui/src/window.rs:541
+#: crates/ui/src/window.rs:591
 msgid "Switch"
 msgstr "تبديل"
 
-#: crates/ui/src/window.rs:577
+#: crates/ui/src/window.rs:627
 msgid "Simulator in use"
 msgstr "المحاكي قيد الاستخدام"
 
-#: crates/ui/src/window.rs:580
+#: crates/ui/src/window.rs:630
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "هذه ليست لوحة مفاتيح حقيقية. لا يُكتب أي شيء تحفظه هنا على أي لوحة مفاتيح."
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:638
 msgid "Back to the Keyboard on USB"
 msgstr "العودة إلى لوحة مفاتيح USB"

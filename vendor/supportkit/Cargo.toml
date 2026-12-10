@@ -1,0 +1,27 @@
+# SupportKit for GTK 4 and libadwaita — the sections of a support pane. SupportKitApple's and SupportKitWin's Linux pair: the
+# same sections, words and rules at the same version (the version is theirs — 2.5 is the first with a Linux kit).
+[package]
+name = "supportkit"
+version = "3.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Support sections for GTK 4 and libadwaita apps: Buy Me a Coffee, Share and the thank-you note, in 22 languages"
+# The code is MIT. The logos in images/ are their owners' trademarks under their own terms, not MIT (LICENSES/, REUSE.toml).
+license = "MIT"
+repository = "https://github.com/hobbyworker/SupportKitLinux"
+readme = "README.md"
+publish = false
+
+[dependencies]
+# The same majors as the apps that use the kit (MINIKeyboard's Linux edition) — one gtk-rs in the build, its types shared.
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_6"] }
+serde_json = "1.0"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }

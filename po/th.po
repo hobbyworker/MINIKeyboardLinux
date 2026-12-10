@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: th\n"
 
-#: crates/ui/src/canvas.rs:202 crates/ui/src/names.rs:320 crates/ui/src/window.rs:426
+#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
 msgid "Simulator"
 msgstr "โปรแกรมจำลอง"
 
@@ -30,11 +30,11 @@ msgstr "ไม่ทราบรูปทรงจริงของแป้น
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "เลือกรูปทรงที่ตรงกับแป้นพิมพ์ แล้วหมุนให้ตรงกับแป้นพิมพ์ที่วางอยู่ตรงหน้าคุณ"
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:78 crates/ui/src/window.rs:301
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
 msgid "Rotate"
 msgstr "หมุน"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:541
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -62,7 +62,7 @@ msgstr "ปุ่มหมุน"
 msgid "Linux lets an app open a USB keyboard only when a udev rule gives the signed-in user its device. Run these commands in a terminal once — they write %@ — then plug the keyboard in again."
 msgstr "Linux จะให้แอปเปิดแป้นพิมพ์ USB ได้ก็ต่อเมื่อมีกฎ udev ที่มอบอุปกรณ์นั้นให้ผู้ใช้ที่เข้าระบบอยู่ ให้เรียกใช้คำสั่งเหล่านี้ในเทอร์มินัลหนึ่งครั้ง — คำสั่งจะเขียนไฟล์ %@ — แล้วเสียบแป้นพิมพ์ใหม่อีกครั้ง"
 
-#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:42
+#: crates/ui/src/dialogs.rs:371 crates/ui/src/log_window.rs:43
 msgid "Copy"
 msgstr "คัดลอก"
 
@@ -94,7 +94,7 @@ msgstr "เมนูหลัก"
 msgid "Save"
 msgstr "บันทึก"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
 msgid "Save to Keyboard"
 msgstr "บันทึกลงแป้นพิมพ์"
 
@@ -102,7 +102,7 @@ msgstr "บันทึกลงแป้นพิมพ์"
 msgid "Read"
 msgstr "อ่าน"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:295
+#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
 msgid "Read from Keyboard"
 msgstr "อ่านจากแป้นพิมพ์"
 
@@ -186,27 +186,27 @@ msgstr "ยังไม่ได้ทดสอบ"
 msgid "Power"
 msgstr "พลังงานไฟฟ้า"
 
-#: crates/ui/src/header.rs:328
+#: crates/ui/src/header.rs:333
 msgid "Interfaces"
 msgstr "อินเทอร์เฟซ"
 
-#: crates/ui/src/header.rs:330 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
 msgid "Configuration Channel"
 msgstr "ช่องทางการตั้งค่า"
 
-#: crates/ui/src/header.rs:331
+#: crates/ui/src/header.rs:336
 msgid "Commands"
 msgstr "ชุดคำสั่ง"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:696
+#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
 msgid "Select a key or knob."
 msgstr "เลือกปุ่มหรือปุ่มหมุน"
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:43
+#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "ล้าง"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:299
+#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
 msgid "Clear Layer"
 msgstr "ล้างเลเยอร์"
 
@@ -230,47 +230,47 @@ msgstr "ไม่ทราบ — แป้นพิมพ์นี้ไม่�
 msgid "Nothing"
 msgstr "ไม่มี"
 
-#: crates/ui/src/inspector.rs:160
+#: crates/ui/src/inspector.rs:163
 msgid "Waits %lld ms"
 msgstr "รอ %lld ms"
 
-#: crates/ui/src/inspector.rs:162
+#: crates/ui/src/inspector.rs:165
 msgid "%lld of %lld presses"
 msgstr "การกด %1$lld จาก %2$lld ครั้ง"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:168
 msgid "Remove Last Press"
 msgstr "เอาการกดล่าสุดออก"
 
-#: crates/ui/src/log_window.rs:41 crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
 msgstr "ขยายทั้งหมด"
 
-#: crates/ui/src/log_window.rs:61
+#: crates/ui/src/log_window.rs:62
 msgid "No packets yet."
 msgstr "ยังไม่มีแพ็คเกต"
 
-#: crates/ui/src/log_window.rs:78 crates/ui/src/window.rs:302
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
 msgid "Device Log"
 msgstr "ประวัติอุปกรณ์"
 
-#: crates/ui/src/log_window.rs:153
+#: crates/ui/src/log_window.rs:154
 msgid "Packets: %lld"
 msgstr "แพ็คเกต: %lld"
 
-#: crates/ui/src/log_window.rs:177 crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:178 crates/ui/src/log_window.rs:275
 msgid "Expand"
 msgstr "ขยาย"
 
-#: crates/ui/src/log_window.rs:199 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
 msgid "%lld bytes"
 msgstr "%lld ไบต์"
 
-#: crates/ui/src/log_window.rs:261
+#: crates/ui/src/log_window.rs:266
 msgid "Collapse All"
 msgstr "ยุบทั้งหมด"
 
-#: crates/ui/src/log_window.rs:270
+#: crates/ui/src/log_window.rs:275
 msgid "Collapse"
 msgstr "ยุบ"
 
@@ -490,11 +490,11 @@ msgstr "สีม่วง"
 msgid "Keyboard"
 msgstr "แป้นพิมพ์"
 
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:77
+#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "เมาส์"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:68
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "มัลติมีเดีย"
 
@@ -554,11 +554,11 @@ msgstr "การนำทาง"
 msgid "Numpad"
 msgstr "แป้นตัวเลข"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:574
+#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:687 crates/ui/src/pages.rs:699
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
 msgid "Delay"
 msgstr "หน่วงเวลา"
 
@@ -766,23 +766,23 @@ msgstr "884x · เฟิร์มแวร์รุ่นเก่า"
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · ไม่ตอบเมื่อถามประเภท"
 
-#: crates/ui/src/pages.rs:69
+#: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
 msgstr "ปุ่มสื่อจะแทนที่สิ่งที่ปุ่มเคยทำ"
 
-#: crates/ui/src/pages.rs:78
+#: crates/ui/src/pages.rs:80
 msgid "A mouse action replaces what the key did."
 msgstr "การทำงานของเมาส์จะแทนที่สิ่งที่ปุ่มเคยทำ"
 
-#: crates/ui/src/pages.rs:187
+#: crates/ui/src/pages.rs:189
 msgid "Key Layout"
 msgstr "การเรียงปุ่ม"
 
-#: crates/ui/src/pages.rs:188
+#: crates/ui/src/pages.rs:190
 msgid "Modifiers Only"
 msgstr "ปุ่มปรับค่าเท่านั้น"
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "ทำให้ปุ่มนี้กดปุ่มปรับค่าเหล่านี้ค้างไว้ เช่นเดียวกับปุ่มปรับค่า"
 
@@ -802,182 +802,194 @@ msgstr "ปุ่มปรับค่าจะใช้กับปุ่มถ
 msgid "This keyboard doesn’t take this key."
 msgstr "แป้นพิมพ์นี้ไม่รองรับปุ่มนี้"
 
-#: crates/ui/src/pages.rs:356
+#: crates/ui/src/pages.rs:360
 msgid "More Keys"
 msgstr "ปุ่มอื่นๆ"
 
-#: crates/ui/src/pages.rs:372
+#: crates/ui/src/pages.rs:377
 msgid "Modifiers"
 msgstr "ปุ่มปรับค่า"
 
-#: crates/ui/src/pages.rs:389
+#: crates/ui/src/pages.rs:396
 msgid "Shift Symbols"
 msgstr "สัญลักษณ์ที่ใช้ Shift"
 
-#: crates/ui/src/pages.rs:506 crates/ui/src/pages.rs:542
+#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
 msgid "Color"
 msgstr "สี"
 
-#: crates/ui/src/pages.rs:510 crates/ui/src/pages.rs:574
+#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "แสงไฟตั้งค่าแยกตามเลเยอร์ จึงไม่ต้องเลือกปุ่ม"
 
-#: crates/ui/src/pages.rs:541
+#: crates/ui/src/pages.rs:548
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "เลือกปุ่มใดปุ่มหนึ่งจากปุ่ม 1–%lld บนแป้นพิมพ์ แล้วเลือกสีของปุ่ม"
 
-#: crates/ui/src/pages.rs:587
+#: crates/ui/src/pages.rs:594
 msgid "Effect"
 msgstr "เอฟเฟ็กต์"
 
-#: crates/ui/src/pages.rs:670
+#: crates/ui/src/pages.rs:677
 msgid "The selected key has no presses."
 msgstr "ปุ่มที่เลือกยังไม่มีการกด"
 
-#: crates/ui/src/pages.rs:674
+#: crates/ui/src/pages.rs:681
 msgid "Press %lld"
 msgstr "การกดครั้งที่ %lld"
 
-#: crates/ui/src/pages.rs:686
+#: crates/ui/src/pages.rs:697
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "ตั้งให้การกดแต่ละครั้งรอก่อนส่งได้ ใส่การกดให้ปุ่มในหน้า “ปุ่ม” ก่อน"
 
-#: crates/ui/src/pages.rs:700
+#: crates/ui/src/pages.rs:711
 msgid "One wait for the whole key. Its presses stay."
 msgstr "รอครั้งเดียวสำหรับทั้งปุ่ม การกดของปุ่มยังอยู่เหมือนเดิม"
 
-#: crates/ui/src/preferences.rs:28
+#: crates/ui/src/preferences.rs:30
 msgid "Language & Appearance"
 msgstr "ภาษาและรูปแบบ"
 
-#: crates/ui/src/preferences.rs:29
+#: crates/ui/src/preferences.rs:31
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "ภาษาพื้นฐานคือภาษาอังกฤษ คุณสามารถใช้ภาษาของระบบหรือเลือกภาษาเองได้"
 
-#: crates/ui/src/preferences.rs:35 crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
 msgid "Follow System"
 msgstr "ตามระบบ"
 
-#: crates/ui/src/preferences.rs:37
+#: crates/ui/src/preferences.rs:39
 msgid "Language"
 msgstr "ภาษา"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Light"
 msgstr "สว่าง"
 
-#: crates/ui/src/preferences.rs:47
+#: crates/ui/src/preferences.rs:49
 msgid "Dark"
 msgstr "มืด"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:51
 msgid "Appearance"
 msgstr "รูปแบบ"
 
-#: crates/ui/src/preferences.rs:60
+#: crates/ui/src/preferences.rs:62
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:62 crates/ui/src/window.rs:306
+#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
 msgid "Preferences"
 msgstr "ปรับแต่ง"
 
-#: crates/ui/src/preferences.rs:64
+#: crates/ui/src/preferences.rs:66
 msgid "General"
 msgstr "ทั่วไป"
 
-#: crates/ui/src/preferences.rs:67
+#: crates/ui/src/preferences.rs:69
 msgid "Prevent key repeat after changing the lighting"
 msgstr "ป้องกันการกดปุ่มซ้ำหลังเปลี่ยนแสงไฟ"
 
-#: crates/ui/src/preferences.rs:75
+#: crates/ui/src/preferences.rs:77
 msgid "Firmware Workarounds"
 msgstr "วิธีเลี่ยงข้อบกพร่องของเฟิร์มแวร์"
 
-#: crates/ui/src/preferences.rs:76
+#: crates/ui/src/preferences.rs:78
 msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
 msgstr "หลังบันทึกแสงไฟ แป้นพิมพ์ 1189:8890 จะพิมพ์อักขระแรกของปุ่มซ้ำไม่หยุดเมื่อกดปุ่มนั้น (ซอฟต์แวร์ของผู้ผลิตก็เป็นเช่นนี้) เมื่อเปิด แอปจะส่งคำสั่งบันทึกอีกหนึ่งครั้งหลังแสงไฟเพื่อป้องกันปัญหานี้ โดยการตั้งค่าปุ่มจะไม่เปลี่ยน เมื่อปิด แอปจะส่งเฉพาะสิ่งที่ซอฟต์แวร์ของผู้ผลิตส่ง"
 
-#: crates/ui/src/preferences.rs:83
+#: crates/ui/src/preferences.rs:85
 msgid "Check for updates automatically"
 msgstr "ตรวจหารายการอัปเดตโดยอัตโนมัติ"
 
-#: crates/ui/src/preferences.rs:124
+#: crates/ui/src/preferences.rs:130
 msgid "Language Changed"
 msgstr "เปลี่ยนภาษาแล้ว"
 
-#: crates/ui/src/preferences.rs:125
+#: crates/ui/src/preferences.rs:131
 msgid "%@ needs to relaunch to apply the change."
 msgstr "ต้องเปิดใช้ %@ อีกครั้งเพื่อให้การเปลี่ยนแปลงมีผล"
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Later"
 msgstr "ภายหลัง"
 
-#: crates/ui/src/preferences.rs:127
+#: crates/ui/src/preferences.rs:133
 msgid "Relaunch Now"
 msgstr "เปิดใช้อีกครั้งตอนนี้"
 
-#: crates/ui/src/window.rs:70
+#: crates/ui/src/sponsor.rs:76
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ เป็นแอปฟรี หากเป็นประโยชน์กับคุณ การสนับสนุนของคุณมีความหมายมาก"
+
+#: crates/ui/src/sponsor.rs:82
+msgid "Sponsor"
+msgstr "สนับสนุน"
+
+#: crates/ui/src/sponsor.rs:103
+msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
+msgstr "%@ — แอปตั้งค่าปุ่ม ปุ่มหมุน และแสงไฟของแป้นพิมพ์มาโคร USB ขนาดเล็ก"
+
+#: crates/ui/src/window.rs:76
 msgid "Keys appear here once the keyboard is connected."
 msgstr "ปุ่มจะแสดงที่นี่เมื่อเชื่อมต่อแป้นพิมพ์"
 
-#: crates/ui/src/window.rs:84 crates/ui/src/window.rs:301
+#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
 msgid "Shape…"
 msgstr "รูปทรง…"
 
-#: crates/ui/src/window.rs:137
+#: crates/ui/src/window.rs:143
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
-#: crates/ui/src/window.rs:299
+#: crates/ui/src/window.rs:330
 msgid "Clear Key"
 msgstr "ล้างปุ่ม"
 
-#: crates/ui/src/window.rs:308
+#: crates/ui/src/window.rs:339
 msgid "Check for Updates…"
 msgstr "ตรวจหารายการอัปเดต…"
 
-#: crates/ui/src/window.rs:310
+#: crates/ui/src/window.rs:341
 msgid "About %@"
 msgstr "เกี่ยวกับ %@"
 
-#: crates/ui/src/window.rs:361
+#: crates/ui/src/window.rs:392
 msgid "%@ is up to date."
 msgstr "%@ เป็นเวอร์ชั่นล่าสุดแล้ว"
 
-#: crates/ui/src/window.rs:362
+#: crates/ui/src/window.rs:393
 msgid "Couldn’t check for updates."
 msgstr "ไม่สามารถตรวจหารายการอัปเดตได้"
 
-#: crates/ui/src/window.rs:369
+#: crates/ui/src/window.rs:400
 msgid "%1$@ %2$@ is available."
 msgstr "มี %1$@ %2$@ ให้ดาวน์โหลดแล้ว"
 
-#: crates/ui/src/window.rs:395
+#: crates/ui/src/window.rs:426
 msgid "Keyboard on USB"
 msgstr "แป้นพิมพ์ที่เชื่อมต่อผ่าน USB"
 
-#: crates/ui/src/window.rs:538
+#: crates/ui/src/window.rs:588
 msgid "Switch Keyboards?"
 msgstr "สลับแป้นพิมพ์หรือไม่"
 
-#: crates/ui/src/window.rs:539
+#: crates/ui/src/window.rs:589
 msgid "Changes you haven’t saved will be lost."
 msgstr "การเปลี่ยนแปลงที่คุณยังไม่ได้บันทึกจะหายไป"
 
-#: crates/ui/src/window.rs:541
+#: crates/ui/src/window.rs:591
 msgid "Switch"
 msgstr "สลับ"
 
-#: crates/ui/src/window.rs:577
+#: crates/ui/src/window.rs:627
 msgid "Simulator in use"
 msgstr "กำลังใช้โปรแกรมจำลอง"
 
-#: crates/ui/src/window.rs:580
+#: crates/ui/src/window.rs:630
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "นี่ไม่ใช่แป้นพิมพ์จริง สิ่งที่คุณบันทึกที่นี่จะไม่ถูกเขียนลงแป้นพิมพ์ใดๆ"
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:638
 msgid "Back to the Keyboard on USB"
 msgstr "กลับไปใช้แป้นพิมพ์ที่เชื่อมต่อผ่าน USB"

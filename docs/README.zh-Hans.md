@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/zh-hans/">网站</a> · <a href="https://hobbyworker.me/zh-hans/projects/minikeyboard/">博客</a> · <a href="mailto:support@hobbyworker.me">联系</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 这是一款向小型 USB 宏键盘写入按键设置的 Linux 应用。这类键盘在售的型号从只有一个旋钮到多达 21 个按键不等，旋钮最多 4 个。对于每个按键和旋钮的动作（向左旋转、按下、向右旋转），可以在第 1–3 层设置按键输入、多媒体键或鼠标动作，还可以设置键盘的灯光。它是按同样规则打造的 macOS 应用的 Linux 版，使用相同的命令。
 
@@ -26,13 +26,13 @@
 
 `1189:8890` 是厂商的 Windows 设置工具“MINI KeyBoard”所支持的键盘，其余则是厂商的跨平台应用“MINI_KEYBOARD”会查找的键盘。本应用同时使用这两个工具的命令。第二类键盘大多会告知自己有几个按键和旋钮、使用什么固件，因此应用会照原样绘制厂商应用所绘制的布局；不告知的键盘则采用用户从这些布局中选择的那一种。`1189:8890` 是厂商应用不认识的键盘，它自己的工具也不绘制外形，因此无法得知其实际形状。所以只要设定按键和旋钮的数量以及每行的按键数，应用就会照此绘制出整齐的排列。
 
-应用提供 18 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、印度尼西亚语、越南语、泰语和阿拉伯语。应用跟随桌面的语言，其他语言则显示为英语。
+应用提供 22 种语言：英语、韩语、日语、中文（简体、繁体）、德语、西班牙语（西班牙、拉丁美洲）、法语、意大利语、荷兰语、葡萄牙语（巴西、葡萄牙）、波兰语、俄语、瑞典语、土耳其语、印度尼西亚语、越南语、泰语、印地语和阿拉伯语。应用跟随桌面的语言，其他语言则显示为英语。
 
 本仓库的源代码采用 MIT 许可证。应用图标（`data/icons/` 中的图标以及顶部的图片）采用 CC BY-SA 4.0 许可证（[`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)）。
 
 ## macOS、Windows、Linux 和网页
 
-MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 18 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
+MINIKeyboard 有四个按相同规则制作的版本——相同的命令、相同的 22 种语言。三个应用支持相同的键盘；在浏览器中运行的网页版支持其中除 `1189:8890` 以外的键盘。
 
 | 仓库 | GitHub |
 |---|---|
@@ -82,6 +82,8 @@ make run      # 带翻译的 Debug 构建
 
 应用也可以自己通知新版本：提供了 `MINIKEYBOARD_UPDATE_FEED` 的构建会在启动时和每天一次读取该 RSS 源（在首选项中关闭**自动检查更新**后则不读取），点击**检查更新…**时也会读取，然后显示一条横幅，引导你前往新版本的下载页面。本应用发布的构建不使用它——更新由 Flatpak 获取——因此既没有该菜单项，也没有该设置。
 
+应用自己的构建还有**首选项 ▸ 赞助**——请我喝杯咖啡和共享。“保存”按钮和菜单之间的 ♥ 会打开该页面（可用该页面中的**显示赞助按钮**隐藏 ♥）。它们由 `sponsor` 功能开启（`make build FEATURES=sponsor`），使用 `vendor/supportkit` 中的 SupportKit for GTK；链接为 `MINIKEYBOARD_GITHUB_SPONSORS`、`MINIKEYBOARD_KOFI` 和 `MINIKEYBOARD_SHARE_SITE`。不带此功能的构建则完全没有这些。
+
 在**模拟器**子菜单中，可以在没有对应键盘的情况下试用应用。选择 `1189:8890`、新固件的布局，或者不告知类型的键盘中的一个，应用就会像键盘已经插上一样，用同样的命令运行，而不会向 USB 发送任何内容。使用期间，窗口顶部的橙色横条会提示这一点，点击**返回 USB 上的键盘**即可返回。Debug 构建提供所有种类（`1189:8890` 的其他报告 ID、旧固件），设置 `MINIKEYBOARD_SIMULATED_KEYBOARD`（例如 `8890-3`）即可直接以该键盘启动。在**设备日志**中可以查看写入的所有报告和收到的所有回复。
 
 ## 使用方法
@@ -96,7 +98,7 @@ make run      # 带翻译的 Debug 构建
    - **延迟**：适用于能记住延迟的固件。
 5. **保存**（Ctrl+S）会写入更改的内容。**读取**（Ctrl+R）会从支持读取的键盘获取当前设置。
 
-在**首选项**（Ctrl+,）中可以选择界面语言（18 种之一，或跟随桌面）以及浅色或深色外观。在有更新源的构建中，其“通用”页面中有自动检查更新的选项。在**关于MINIKeyboard**中可以查看版本和开源许可证。
+在**首选项**（Ctrl+,）中可以选择界面语言（22 种之一，或跟随桌面）以及浅色或深色外观。在有更新源的构建中，其“通用”页面中有自动检查更新的选项。在**关于MINIKeyboard**中可以查看版本和开源许可证。
 
 **首选项 ▸ 通用 ▸ 固件问题规避**中的**更改灯光后防止按键重复**默认开启。`1189:8890` 的固件在保存灯光后会让按键的第一个字符不停重复（厂商软件也是如此），所以应用会在灯光之后再发送一次不含按键的保存命令。关闭后，应用只发送与厂商软件相同的内容。另外，这款键盘拔下后会忘记灯光设置。
 
@@ -128,3 +130,5 @@ LICENSES/          图标的许可证（CC BY-SA 4.0）
 ## 许可证
 
 MIT — 参见 [LICENSE](../LICENSE)。应用图标采用 CC BY-SA 4.0 — 参见 [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt)。
+
+`vendor/supportkit` 中的 SupportKit for GTK 同样采用 MIT 许可证；其中的 GitHub、Ko-fi、X 和 Threads 标志归各自所有者所有，条款见 [vendor/supportkit/LICENSES](../vendor/supportkit/LICENSES)。

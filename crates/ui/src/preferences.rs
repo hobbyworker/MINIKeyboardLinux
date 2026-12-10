@@ -1,5 +1,5 @@
 //! Preferences — what the app sends a keyboard and the automatic update check (in a build with a feed), the interface
-//! language, and light or dark — and About.
+//! language, and light or dark, and Sponsor in a build with it — and About.
 
 use std::rc::Rc;
 
@@ -8,6 +8,7 @@ use adw::prelude::*;
 use crate::AppInfo;
 use crate::i18n::{t, tf};
 use crate::settings::{Appearance, LANGUAGES, Settings};
+use crate::sponsor::Sponsor;
 
 /// Light, dark or the system's, at once.
 pub fn apply_appearance(appearance: Appearance) {
@@ -22,6 +23,7 @@ pub fn preferences_dialog(
     settings: &Rc<Settings>,
     app: &AppInfo,
     window: &adw::ApplicationWindow,
+    sponsor: Option<&Sponsor>,
 ) -> adw::PreferencesDialog {
     let choices = settings.choices();
     let group = adw::PreferencesGroup::builder()
@@ -91,6 +93,10 @@ pub fn preferences_dialog(
     }
     dialog.add(&general);
     dialog.add(&page);
+    // Sponsor after the others, as the macOS app has it after General and UI.
+    if let Some(sponsor) = sponsor {
+        dialog.add(&sponsor.page());
+    }
 
     {
         let settings = settings.clone();

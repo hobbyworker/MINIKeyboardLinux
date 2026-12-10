@@ -14,5 +14,9 @@ presentation.workspace = true
 ui.workspace = true
 gtk.workspace = true
 
+[features]
+# Preferences ▸ Sponsor and the ♥ that opens it (`make build FEATURES=sponsor`) — the app's own builds.
+sponsor = ["ui/sponsor"]
+
 [lints]
 workspace = true

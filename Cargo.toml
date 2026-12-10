@@ -17,6 +17,8 @@ domain = { path = "crates/domain" }
 datalayer = { path = "crates/datalayer" }
 presentation = { path = "crates/presentation" }
 ui = { path = "crates/ui" }
+# SupportKit for GTK — Preferences ▸ Sponsor and its switch "Show Sponsor button", copied in at a tag (vendor/supportkit/VENDORED.md).
+supportkit = { path = "vendor/supportkit" }
 async-channel = "2.5"
 futures-executor = "0.3"
 futures = "0.3"

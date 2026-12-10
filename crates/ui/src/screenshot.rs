@@ -7,8 +7,9 @@
 //! The steps, separated by `;`, are what a user would do:
 //! `arrangement:6,3,1`, `layout:9add2`, `select:key:3`, `select:knob:1:press`, `modifier:super`, `press:0x06`,
 //! `tab:media`, `keys:qwerty`, `media:8`, `mouse:3`, `mode:2`, `color:255,0,0`, `layer:2`, `info`, and
-//! `action:<name>` for any of the window's actions (`device-log`, `preferences`, `about`, `allow`, `shape` …), and
-//! `update:<version>` for the banner of a newer version.
+//! `action:<name>` for any of the window's actions (`device-log`, `preferences`, `about`, `allow`, `shape`, `sponsor` …),
+//! `update:<version>` for the banner of a newer version, and `wait:<ms>` for what a step started (a save) to finish
+//! before the next.
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -29,31 +30,34 @@ pub fn schedule(app: &adw::Application, main: &Rc<MainWindow>, settings: &Rc<Set
     let steps = std::env::var("MINIKEYBOARD_SCREENSHOT_STEPS").unwrap_or_default();
     let target = std::env::var("MINIKEYBOARD_SCREENSHOT_WINDOW").unwrap_or_default();
     let (app, main, settings) = (app.clone(), main.clone(), settings.clone());
-    // The keyboard connects and is identified first.
-    glib::timeout_add_local_once(Duration::from_millis(400), move || {
+    glib::spawn_future_local(async move {
+        // The keyboard connects and is identified first.
+        glib::timeout_future(Duration::from_millis(400)).await;
         for step in steps.split(';').map(str::trim).filter(|step| !step.is_empty()) {
-            if !take(&main, &settings, step) {
+            // `wait:<ms>` — time for what a step started (a save) to finish before the next.
+            if let Some(wait) = step.strip_prefix("wait:").and_then(|ms| ms.parse().ok()) {
+                glib::timeout_future(Duration::from_millis(wait)).await;
+            } else if !take(&main, &settings, step) {
                 eprintln!("Unknown screenshot step: {step}");
             }
         }
-        glib::timeout_add_local_once(Duration::from_millis(delay), move || {
-            let widget: gtk::Widget = match target.as_str() {
-                "log" => app
-                    .windows()
-                    .into_iter()
-                    .find(|window| *window != main.window.clone().upcast::<gtk::Window>())
-                    .map_or_else(|| main.window.clone().upcast(), |window| window.upcast()),
-                // A popover is a surface of its own, so it is drawn on its own.
-                "popover" => {
-                    main.header.info.popover().map_or_else(|| main.window.clone().upcast(), |popover| popover.upcast())
-                }
-                _ => main.window.clone().upcast(),
-            };
-            if save(&widget, &path).is_none() {
-                eprintln!("The window couldn’t be drawn into {}.", path.display());
+        glib::timeout_future(Duration::from_millis(delay)).await;
+        let widget: gtk::Widget = match target.as_str() {
+            "log" => app
+                .windows()
+                .into_iter()
+                .find(|window| *window != main.window.clone().upcast::<gtk::Window>())
+                .map_or_else(|| main.window.clone().upcast(), |window| window.upcast()),
+            // A popover is a surface of its own, so it is drawn on its own.
+            "popover" => {
+                main.header.info.popover().map_or_else(|| main.window.clone().upcast(), |popover| popover.upcast())
             }
-            app.quit();
-        });
+            _ => main.window.clone().upcast(),
+        };
+        if save(&widget, &path).is_none() {
+            eprintln!("The window couldn’t be drawn into {}.", path.display());
+        }
+        app.quit();
     });
 }
 

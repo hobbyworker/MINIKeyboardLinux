@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://mini-kb.hobbyworker.me/de/">Website</a> · <a href="https://hobbyworker.me/de/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Kontakt</a></p>
 
-<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <b>Deutsch</b> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
 
 Eine Linux-App, die Tastenbelegungen auf kleine USB-Makrotastaturen schreibt – auf die Modelle, die es vom einzelnen
 Drehknopf bis zu 21 Tasten und mit bis zu vier Drehknöpfen zu kaufen gibt. Für jede Aktion einer Taste oder eines
@@ -37,17 +37,17 @@ kennt die `1189:8890` nicht, und ihr eigenes Tool zeichnet keine Form, daher ist
 gibst an, wie viele Tasten und Drehknöpfe sie hat und wie viele Tasten in einer Reihe liegen, und die App zeichnet
 daraus eine ordentliche Anordnung.
 
-Die App gibt es in 18 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
-Spanisch (Spanien und Lateinamerika), Französisch, Italienisch, Portugiesisch (Brasilien und Portugal), Polnisch,
-Russisch, Indonesisch, Vietnamesisch, Thailändisch und Arabisch. Sie folgt der Sprache des Desktops; in allen anderen
-Sprachen erscheint sie auf Englisch.
+Die App gibt es in 22 Sprachen – Englisch, Koreanisch, Japanisch, Chinesisch (vereinfacht und traditionell), Deutsch,
+Spanisch (Spanien und Lateinamerika), Französisch, Italienisch, Niederländisch, Portugiesisch (Brasilien und Portugal),
+Polnisch, Russisch, Schwedisch, Türkisch, Indonesisch, Vietnamesisch, Thailändisch, Hindi und Arabisch. Sie folgt der
+Sprache des Desktops; in allen anderen Sprachen erscheint sie auf Englisch.
 
 Der Quellcode in diesem Repository steht unter der MIT-Lizenz. Das App-Symbol – die Dateien in `data/icons/` und das
 Bild ganz oben – steht unter CC BY-SA 4.0 ([`LICENSES/CC-BY-SA-4.0.txt`](../LICENSES/CC-BY-SA-4.0.txt)).
 
 ## macOS, Windows, Linux und das Web
 
-MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 18 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
+MINIKeyboard gibt es in vier Ausgaben nach denselben Regeln – dieselben Befehle, dieselben 22 Sprachen. Die drei Apps nehmen dieselben Tastaturen, die Web-Ausgabe, die im Browser läuft, alle außer der `1189:8890`.
 
 | Repository | GitHub |
 |---|---|
@@ -119,6 +119,12 @@ bei **Nach Updates suchen…** und zeigt dann ein Banner an, das zur Download-Se
 der App selbst nutzen das nicht – ihre Updates bringt Flatpak –, daher haben sie weder diesen Menüpunkt noch diese
 Einstellung.
 
+Die eigenen Builds der App haben außerdem **Einstellungen ▸ Unterstützen** – Einen Kaffee spendieren und Teilen – und
+zwischen „Sichern“ und dem Menü ein ♥, das diese Seite öffnet; **Schaltfläche „Unterstützen“ anzeigen** dort blendet es
+aus. Das Feature `sponsor` bringt beides mit (`make build FEATURES=sponsor`), mit SupportKit for GTK in
+`vendor/supportkit`; die Links sind `MINIKEYBOARD_GITHUB_SPONSORS`, `MINIKEYBOARD_KOFI` und `MINIKEYBOARD_SHARE_SITE`.
+Ein Build ohne das Feature hat nichts davon.
+
 Im Untermenü **Simulator** kannst du die App ohne die betreffende Tastatur ausprobieren: Wähle eine `1189:8890`, eine
 Anordnung auf der neueren Firmware oder eine Tastatur, die ihren Typ nicht angibt – dann verhält sich die App, als wäre
 sie angeschlossen, mit denselben Befehlen, nur dass nichts über USB hinausgeht. Solange eine simulierte Tastatur aktiv ist,
@@ -148,7 +154,7 @@ jede Antwort.
 5. **Sichern** (Ctrl+S) schreibt, was sich geändert hat. **Lesen** (Ctrl+R) holt bei einer Tastatur, die sich auslesen
    lässt, die aktuellen Einstellungen.
 
-In den **Einstellungen** (Ctrl+,) wählst du die Sprache der Oberfläche (eine der 18 oder die des Desktops) und Hell
+In den **Einstellungen** (Ctrl+,) wählst du die Sprache der Oberfläche (eine der 22 oder die des Desktops) und Hell
 oder Dunkel; in einem Build mit Update-Feed findest du dort unter „Allgemein“ die automatische Suche nach Updates.
 Unter **Über „MINIKeyboard“** stehen die Version und die Open-Source-Lizenzen.
 
@@ -194,3 +200,6 @@ Null Warnungen ist der Maßstab. Warnungen werden behoben, nicht abgeschaltet.
 
 MIT – siehe [LICENSE](../LICENSE). Das App-Symbol: CC BY-SA 4.0 – siehe
 [LICENSES/CC-BY-SA-4.0.txt](../LICENSES/CC-BY-SA-4.0.txt).
+
+SupportKit for GTK in `vendor/supportkit` steht ebenfalls unter MIT; die Logos von GitHub, Ko-fi, X und Threads darin
+gehören ihren Inhabern, zu den Bedingungen in [vendor/supportkit/LICENSES](../vendor/supportkit/LICENSES).

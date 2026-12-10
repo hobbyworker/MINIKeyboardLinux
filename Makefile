@@ -4,6 +4,8 @@
 # with gettext's msgfmt for the translations.
 
 PREFIX  ?= /usr/local
+# The app's features: `sponsor` — Preferences ▸ Sponsor and the ♥ that opens it; the app's own builds have it.
+FEATURES ?=
 APP_ID  := me.hobbyworker.MINIKeyboard
 LOCALES := target/locale
 SHARE    = $(DESTDIR)$(PREFIX)/share
@@ -14,15 +16,17 @@ SHARE    = $(DESTDIR)$(PREFIX)/share
 help:  ## the commands
 	@awk 'BEGIN{FS=":.*## "} /^[a-z][a-z-]*:.*## /{printf "  %-16s %s\n",$$1,$$2}' $(MAKEFILE_LIST)
 
-build:  ## a release build for PREFIX — target/release/minikeyboard, looking for its translations under PREFIX
-	MINIKEYBOARD_LOCALE_DIR=$(PREFIX)/share/locale cargo build --release --locked
+build:  ## a release build for PREFIX — target/release/minikeyboard, looking for its translations under PREFIX (FEATURES=sponsor)
+	MINIKEYBOARD_LOCALE_DIR=$(PREFIX)/share/locale cargo build --release --locked -p minikeyboard $(if $(FEATURES),--features $(FEATURES))
 
-test:  ## every crate's tests — the app doesn't open a window or a keyboard
+test:  ## every crate's tests, with and without the features — the app doesn't open a window or a keyboard
 	cargo test --workspace
+	cargo test --workspace --all-features
 
-check:  ## formatting and lints; warnings are errors
+check:  ## formatting and lints, with and without the features; warnings are errors
 	cargo fmt --all --check
 	cargo clippy --workspace --all-targets -- -D warnings
+	cargo clippy --workspace --all-targets --all-features -- -D warnings
 
 locale:  ## the translations, compiled into target/locale
 	@for po in po/*.po; do \
@@ -30,16 +34,17 @@ locale:  ## the translations, compiled into target/locale
 		msgfmt -o $(LOCALES)/$$name/LC_MESSAGES/minikeyboard.mo $$po; \
 	done
 
-run: locale  ## a debug build with its translations — it has the Simulator menu
-	MINIKEYBOARD_LOCALE_DIR=$(LOCALES) cargo run
+run: locale  ## a debug build with its translations — it has the Simulator menu (FEATURES=sponsor)
+	MINIKEYBOARD_LOCALE_DIR=$(LOCALES) cargo run -p minikeyboard $(if $(FEATURES),--features $(FEATURES))
 
-install: install-locale  ## after `make build`: the program, translations, desktop file, metainfo, icons and licenses, into DESTDIR/PREFIX
+install: install-locale  ## after `make build`: the program, translations, desktop file, metainfo, icons and licenses (the kit's too with FEATURES=sponsor), into DESTDIR/PREFIX
 	install -Dm755 target/release/minikeyboard $(DESTDIR)$(PREFIX)/bin/minikeyboard
 	install -Dm644 data/$(APP_ID).desktop -t $(SHARE)/applications
 	install -Dm644 data/$(APP_ID).metainfo.xml -t $(SHARE)/metainfo
 	install -Dm644 data/icons/hicolor/scalable/apps/$(APP_ID).svg -t $(SHARE)/icons/hicolor/scalable/apps
 	install -Dm644 data/icons/hicolor/symbolic/apps/$(APP_ID)-symbolic.svg -t $(SHARE)/icons/hicolor/symbolic/apps
 	install -Dm644 LICENSE LICENSES/CC-BY-SA-4.0.txt -t $(SHARE)/licenses/$(APP_ID)
+	$(if $(findstring sponsor,$(FEATURES)),install -Dm644 vendor/supportkit/LICENSE vendor/supportkit/LICENSES/*.txt -t $(SHARE)/licenses/$(APP_ID)/supportkit)
 
 install-locale: locale  ## the translations, into DESTDIR/PREFIX/share/locale
 	@for directory in $(LOCALES)/*; do \

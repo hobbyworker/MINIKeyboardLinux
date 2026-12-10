@@ -7,7 +7,6 @@ use adw::prelude::*;
 use gtk::{gio, glib};
 use presentation::{DeviceLogModel, EditorModel, SimulatorChoice, SimulatorGroup};
 
-use crate::AppInfo;
 use crate::canvas::KeyboardCanvas;
 use crate::dialogs::{LayoutDialog, permission_dialog};
 use crate::header::Header;
@@ -18,7 +17,9 @@ use crate::names::{commands_text, notice_message, simulator_kind_title};
 use crate::pages::ActionPanel;
 use crate::preferences::{about_dialog, preferences_dialog};
 use crate::settings::Settings;
+use crate::sponsor::{self, Sponsor};
 use crate::updates::{self, Release};
+use crate::{AppInfo, Launch};
 
 /// The inspector column's width: the inspector's own least (270, and 16 either side).
 const INSPECTOR_WIDTH: i32 = 302;
@@ -46,16 +47,19 @@ pub struct MainWindow {
     toast: RefCell<Option<adw::Toast>>,
     actions: RefCell<Vec<(&'static str, gio::SimpleAction)>>,
     simulator: RefCell<Option<gio::SimpleAction>>,
+    /// Preferences ▸ Sponsor and the ♥ that opens it, in a build with them (`sponsor.rs`).
+    sponsor: Option<Rc<Sponsor>>,
 }
 
 impl MainWindow {
     pub fn new(
         app: &adw::Application,
-        info: &AppInfo,
+        launch: &Launch,
         settings: Rc<Settings>,
         editor: Rc<EditorModel>,
         log: Rc<DeviceLogModel>,
     ) -> Rc<Self> {
+        let info = &launch.info;
         let header = Header::new(editor.clone());
 
         let canvas = KeyboardCanvas::default();
@@ -140,6 +144,10 @@ impl MainWindow {
         toolbar.add_top_bar(&header.bar);
         toolbar.add_top_bar(&simulator_bar);
         toolbar.add_top_bar(&banner);
+        let sponsor = Sponsor::new(info, &launch.support_path);
+        if let Some(sponsor) = &sponsor {
+            header.after_save.append(&sponsor.button());
+        }
         toolbar.set_content(Some(&paned));
         let toasts = adw::ToastOverlay::new();
         toasts.set_child(Some(&toolbar));
@@ -173,6 +181,7 @@ impl MainWindow {
             toast: RefCell::default(),
             actions: RefCell::default(),
             simulator: RefCell::default(),
+            sponsor,
         });
         main.install_actions(app, info, settings.clone(), log);
         main.watch_for_updates(info, settings);
@@ -258,7 +267,26 @@ impl MainWindow {
         }
         {
             let (window, settings, info) = (self.window.clone(), settings.clone(), info.clone());
-            add("preferences", Box::new(move || preferences_dialog(&settings, &info, &window).present(Some(&window))));
+            let sponsor = self.sponsor.clone();
+            add(
+                "preferences",
+                Box::new(move || {
+                    preferences_dialog(&settings, &info, &window, sponsor.as_deref()).present(Some(&window))
+                }),
+            );
+        }
+        if self.sponsor.is_some() {
+            // Preferences on its Sponsor page — where the ♥ leads (`sponsor.rs`).
+            let (window, settings, info) = (self.window.clone(), settings.clone(), info.clone());
+            let sponsor = self.sponsor.clone();
+            add(
+                "sponsor",
+                Box::new(move || {
+                    let dialog = preferences_dialog(&settings, &info, &window, sponsor.as_deref());
+                    dialog.set_visible_page_name(sponsor::PAGE);
+                    dialog.present(Some(&window));
+                }),
+            );
         }
         {
             let (window, info) = (self.window.clone(), info.clone());

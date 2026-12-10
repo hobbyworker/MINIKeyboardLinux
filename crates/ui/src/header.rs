@@ -27,6 +27,8 @@ pub struct Header {
     updating: Rc<Cell<bool>>,
     read: gtk::Button,
     pub menu: gtk::MenuButton,
+    /// Between Save and the menu: a build's own button, if it has one (`sponsor.rs` — the ♥).
+    pub after_save: gtk::Box,
 }
 
 impl Header {
@@ -87,7 +89,9 @@ impl Header {
             .tooltip_text(t("Read from Keyboard"))
             .action_name("win.read")
             .build();
+        let after_save = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         bar.pack_end(&menu);
+        bar.pack_end(&after_save);
         bar.pack_end(&save);
         bar.pack_end(&read);
 
@@ -142,6 +146,7 @@ impl Header {
             updating,
             read,
             menu,
+            after_save,
         }
     }
 

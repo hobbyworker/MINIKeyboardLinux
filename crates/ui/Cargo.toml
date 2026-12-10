@@ -13,8 +13,13 @@ gtk.workspace = true
 adw.workspace = true
 soup.workspace = true
 gettext-rs.workspace = true
+supportkit = { workspace = true, optional = true }
 serde.workspace = true
 serde_json.workspace = true
+
+[features]
+# Preferences ▸ Sponsor and the ♥ that opens it — the app's own builds turn it on.
+sponsor = ["dep:supportkit"]
 
 [lints]
 workspace = true
