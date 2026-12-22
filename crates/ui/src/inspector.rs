@@ -14,7 +14,10 @@ pub struct Inspector {
     root: gtk::Box,
     editor: Rc<EditorModel>,
     selected: gtk::Box,
-    placeholder: gtk::Label,
+    /// With nothing selected: what to do — or, with several chosen together, how many.
+    placeholder: gtk::Box,
+    placeholder_title: gtk::Label,
+    placeholder_hint: gtk::Label,
     held: gtk::Label,
     clear_key: gtk::Button,
     clear_layer: gtk::Button,
@@ -34,8 +37,11 @@ impl Inspector {
             .margin_end(16)
             .build();
         let selected = gtk::Box::new(gtk::Orientation::Vertical, 10);
-        let placeholder = gtk::Label::builder().label(t("Select a key or knob.")).xalign(0.0).wrap(true).build();
-        placeholder.add_css_class("dim-label");
+        let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        let placeholder_title = gtk::Label::builder().xalign(0.0).wrap(true).build();
+        let placeholder_hint = gtk::Label::builder().xalign(0.0).wrap(true).build();
+        placeholder.append(&placeholder_title);
+        placeholder.append(&placeholder_hint);
         let held = gtk::Label::builder().xalign(0.0).wrap(true).visible(false).build();
         held.add_css_class("caption");
         held.add_css_class("accent");
@@ -61,7 +67,19 @@ impl Inspector {
             let editor = editor.clone();
             clear_layer.connect_clicked(move |_| editor.clear_layer());
         }
-        Self { root, editor, selected, placeholder, held, clear_key, clear_layer, unsaved, shown: RefCell::default() }
+        Self {
+            root,
+            editor,
+            selected,
+            placeholder,
+            placeholder_title,
+            placeholder_hint,
+            held,
+            clear_key,
+            clear_layer,
+            unsaved,
+            shown: RefCell::default(),
+        }
     }
 
     pub fn widget(&self) -> &gtk::Box {
@@ -79,6 +97,19 @@ impl Inspector {
             }
             *self.shown.borrow_mut() = Some(state);
         }
+        let group = editor.group_count();
+        if group > 1 {
+            self.placeholder_title.set_label(&tf("%lld keys and knobs chosen", &[&group]));
+            self.placeholder_title.set_css_classes(&["title-3"]);
+            self.placeholder_hint.set_label(&t("Drag one of them to move them all. Click a key to work on it alone."));
+            self.placeholder_hint.set_css_classes(&["dim-label"]);
+        } else {
+            self.placeholder_title.set_label(&t("Select a key or knob."));
+            self.placeholder_title.set_css_classes(&["dim-label"]);
+            self.placeholder_hint
+                .set_label(&t("Drag a key onto another to swap them. Drag from an empty spot to choose several."));
+            self.placeholder_hint.set_css_classes(&["caption", "dim-label"]);
+        }
         match editor.held_modifier_text() {
             Some(held) => {
                 self.held.set_label(&tf("Next key with %@", &[&held]));
@@ -87,7 +118,7 @@ impl Inspector {
             None => self.held.set_visible(false),
         }
         let ready = editor.is_ready();
-        self.clear_key.set_sensitive(ready && editor.selected_control().is_some());
+        self.clear_key.set_sensitive(ready && (editor.selected_control().is_some() || group > 1));
         self.clear_layer.set_sensitive(ready);
         // They clear what keys and knobs do, not their lights, so the lighting page goes without them.
         let lighting = editor.tab() == EditorTab::Lighting;

@@ -161,6 +161,8 @@ struct KeysPage {
     settings: Rc<Settings>,
     arrangement: adw::ToggleGroup,
     updating: Rc<Cell<bool>>,
+    /// Type on Keyboard: keys pressed on the computer's keyboard go to the selected key (`window.rs`).
+    typing: gtk::ToggleButton,
     modifiers_only: gtk::Button,
     note: gtk::Label,
     stack: gtk::Stack,
@@ -187,11 +189,22 @@ impl KeysPage {
         arrangement.add(adw::Toggle::builder().name("qwerty").label("QWERTY").build());
         arrangement.add(adw::Toggle::builder().name("abc").label("ABC").build());
         arrangement.set_tooltip_text(Some(&t("Key Layout")));
+        let typing = gtk::ToggleButton::builder()
+            .child(
+                &adw::ButtonContent::builder()
+                    .icon_name("input-keyboard-symbolic")
+                    .label(t("Type on Keyboard"))
+                    .can_shrink(true)
+                    .build(),
+            )
+            .tooltip_text(t("Keys you press on your keyboard are added to the selected key."))
+            .build();
         let modifiers_only = keycap(&t("Modifiers Only"));
         modifiers_only.set_tooltip_text(Some(&t("Makes the key hold these modifiers, as a modifier key does.")));
         modifiers_only.set_hexpand(true);
         modifiers_only.set_halign(gtk::Align::End);
         row.append(&arrangement);
+        row.append(&typing);
         row.append(&modifiers_only);
         let note = caption("");
         top.append(&row);
@@ -226,12 +239,21 @@ impl KeysPage {
             let editor = editor.clone();
             modifiers_only.connect_clicked(move |_| editor.assign_held_modifiers());
         }
+        {
+            let (editor, updating) = (editor.clone(), updating.clone());
+            typing.connect_toggled(move |button| {
+                if !updating.get() {
+                    editor.set_typing_keys(button.is_active());
+                }
+            });
+        }
         Self {
             root,
             editor,
             settings,
             arrangement,
             updating,
+            typing,
             modifiers_only,
             note,
             stack,
@@ -254,13 +276,27 @@ impl KeysPage {
         let editor = &self.editor;
         let arrangement = self.arrangement();
         let name = if arrangement == KeyArrangement::Qwerty { "qwerty" } else { "abc" };
+        let typing = editor.is_typing_keys();
         self.updating.set(true);
         self.arrangement.set_active_name(Some(name));
+        self.typing.set_active(typing);
         self.updating.set(false);
         self.stack.set_visible_child_name(name);
+        self.typing.set_sensitive(editor.is_ready());
+        if typing {
+            self.typing.add_css_class("destructive-action");
+            self.note.add_css_class("error");
+            self.note.remove_css_class("dim-label");
+        } else {
+            self.typing.remove_css_class("destructive-action");
+            self.note.remove_css_class("error");
+            self.note.add_css_class("dim-label");
+        }
 
         let limit = editor.press_limit();
-        self.note.set_label(&if limit == 0 {
+        self.note.set_label(&if typing {
+            t("Press keys on your keyboard to add them to the selected key, with any modifiers held. Modifiers pressed alone make it a modifier key. While this is on, your keyboard’s shortcuts don’t reach the app.")
+        } else if limit == 0 {
             t("Modifiers apply to the next key.")
         } else if editor.modifiers_count_as_presses() {
             tf(

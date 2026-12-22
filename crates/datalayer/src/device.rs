@@ -2,7 +2,7 @@ use std::fmt;
 use std::rc::Rc;
 use std::time::Duration;
 
-use domain::ports::{KeyboardDeviceRepository, LayerActions, LayerRead, LocalFuture};
+use domain::ports::{KeyboardDeviceRepository, LayerActions, LayerRead, LocalFuture, ReadAnswer};
 use domain::{
     CommandSet, DeviceLogEvent, KeyAction, KeyboardConfiguration, KeyboardDeviceError, KeyboardIdentity,
     KeyboardLayout, LayerLighting, LogContent, RecordFormat,
@@ -30,9 +30,10 @@ pub struct KeyboardDevice {
 
 impl KeyboardDevice {
     /// The cross-platform app waits 10 ms for the identification answer; here a slow keyboard gets 600 ms,
-    /// and every other answer a second.
+    /// and every other answer two seconds — the vendor tools wait for read answers without a limit. A keyboard
+    /// that answers waits no longer; only one that doesn't answer does.
     pub fn new(channels: Rc<dyn ChannelProvider>, log: DeviceLogStore) -> Self {
-        Self::with_timing(channels, log, Duration::from_millis(600), Duration::from_secs(1), Rc::new(sleep))
+        Self::with_timing(channels, log, Duration::from_millis(600), Duration::from_secs(2), Rc::new(sleep))
     }
 
     pub fn with_timing(
@@ -121,6 +122,21 @@ impl KeyboardDevice {
         Ok(LayerRead { actions, unread })
     }
 
+    /// Every answer is waited for, as a read waits, so none is left to be taken for the next request's.
+    async fn read_answer(&self, format: RecordFormat) -> Result<ReadAnswer, KeyboardDeviceError> {
+        let request = k884x::read_records(0, format).ok_or(KeyboardDeviceError::Unsupported)?;
+        let channel = self.channel()?;
+        channel.discard_pending_replies();
+        self.send(&request, channel.as_ref()).await?;
+        let count = k884x::read_reply_count(format);
+        for received in 0..count {
+            if self.reply(channel.as_ref(), self.reply_timeout).await.is_none() {
+                return Ok(ReadAnswer { records: received, is_whole: false });
+            }
+        }
+        Ok(ReadAnswer { records: count, is_whole: true })
+    }
+
     async fn read_lighting(&self, layer: usize) -> Result<LayerLighting, KeyboardDeviceError> {
         let channel = self.channel()?;
         channel.discard_pending_replies();
@@ -164,6 +180,10 @@ impl KeyboardDeviceRepository for KeyboardDevice {
         layout: &'a KeyboardLayout,
     ) -> LocalFuture<'a, Result<LayerRead, KeyboardDeviceError>> {
         Box::pin(self.read_actions(layer, format, layout))
+    }
+
+    fn read_answer(&self, format: RecordFormat) -> LocalFuture<'_, Result<ReadAnswer, KeyboardDeviceError>> {
+        Box::pin(self.read_answer(format))
     }
 
     fn stored_form(&self, action: &KeyAction, format: RecordFormat) -> Option<KeyAction> {

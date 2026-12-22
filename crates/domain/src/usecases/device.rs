@@ -5,11 +5,15 @@ use std::rc::Rc;
 use crate::capabilities::{KeyboardCapabilities, ReadSupport};
 use crate::configuration::KeyboardConfiguration;
 use crate::connection::{AttachedKeyboards, ConnectedKeyboard, ConnectionState, KeyboardDeviceError};
-use crate::keyboards::{CommandSet, KeyboardFamily, KeyboardIdentification, RecordFormat};
+use crate::keyboards::{
+    CommandSet, FormatSettlement, KeyboardFamily, KeyboardIdentification, KeyboardIdentity, RecordFormat, UsbIdentity,
+};
 use crate::layout::{ControlId, KeyboardLayout};
 use crate::lighting::LightingSupport;
+use crate::options::{KeyboardModel, KeyboardOptions, RecordFormatChoice};
 use crate::ports::{
-    DeviceLogRepository, KeyboardConnectionRepository, KeyboardDeviceRepository, KeyboardSourceRepository, Updates,
+    DeviceLogRepository, KeyboardConnectionRepository, KeyboardDeviceRepository, KeyboardOptionsRepository,
+    KeyboardSourceRepository, ReadAnswer, Updates,
 };
 use crate::support::{DeviceLogEntry, KeyboardSource};
 
@@ -80,9 +84,15 @@ impl RetryConnectionUseCase {
 /// Settles the commands a newly connected keyboard takes. The 8890's report ID is in its descriptor, so it is
 /// asked nothing; a 884x keyboard is asked who it is, up to `attempts` times, and one that never answers is
 /// written in the `FE` form.
+///
+/// One that answers is talked to in the format the user chose for it ([`KeyboardOptions::record_format`]), or by its
+/// type. A type the app hasn't been tried on may not mean what the rule says — a legacy firmware that answers 77 — so
+/// the keyboard is asked for a read in the type's format and, when it doesn't answer, in the other; it is talked to in
+/// the one it answers. When it answers neither, the type's format stands.
 #[derive(Clone)]
 pub struct IdentifyKeyboardUseCase {
     repository: Rc<dyn KeyboardDeviceRepository>,
+    options: Option<Rc<dyn KeyboardOptionsRepository>>,
     attempts: usize,
 }
 
@@ -92,30 +102,123 @@ impl IdentifyKeyboardUseCase {
     }
 
     pub fn with_attempts(repository: Rc<dyn KeyboardDeviceRepository>, attempts: usize) -> Self {
-        Self { repository, attempts: attempts.max(1) }
+        Self { repository, options: None, attempts: attempts.max(1) }
+    }
+
+    /// With the user's choices of format.
+    pub fn with_options(mut self, options: Rc<dyn KeyboardOptionsRepository>) -> Self {
+        self.options = Some(options);
+        self
     }
 
     pub async fn execute(&self, keyboard: &ConnectedKeyboard) -> Result<KeyboardIdentification, KeyboardDeviceError> {
+        self.execute_with(keyboard, None).await
+    }
+
+    /// `options`, when given, says what the user chose in place of the options this was made with — a simulated
+    /// keyboard's, kept apart from a real one's.
+    pub async fn execute_with(
+        &self,
+        keyboard: &ConnectedKeyboard,
+        options: Option<&dyn KeyboardOptionsRepository>,
+    ) -> Result<KeyboardIdentification, KeyboardDeviceError> {
         match keyboard.family {
-            KeyboardFamily::K8890 => Ok(KeyboardIdentification {
-                commands: CommandSet::Packets { report_id: keyboard.report_id },
-                identity: None,
-            }),
+            KeyboardFamily::K8890 => {
+                Ok(KeyboardIdentification::new(CommandSet::Packets { report_id: keyboard.report_id }, None))
+            }
             KeyboardFamily::K884x => {
                 for _ in 0..self.attempts {
                     match self.repository.ask_identity().await {
-                        Ok(Some(identity)) => {
-                            return Ok(KeyboardIdentification {
-                                commands: CommandSet::Records(identity.record_format()),
-                                identity: Some(identity),
-                            });
-                        }
+                        Ok(Some(identity)) => return self.settle_format(identity, keyboard.usb, options).await,
                         Ok(None) | Err(KeyboardDeviceError::InvalidReply) => continue,
                         Err(error) => return Err(error),
                     }
                 }
-                Ok(KeyboardIdentification { commands: CommandSet::Records(RecordFormat::Unidentified), identity: None })
+                Ok(KeyboardIdentification::new(CommandSet::Records(RecordFormat::Unidentified), None))
             }
+        }
+    }
+
+    async fn settle_format(
+        &self,
+        identity: KeyboardIdentity,
+        usb: UsbIdentity,
+        options: Option<&dyn KeyboardOptionsRepository>,
+    ) -> Result<KeyboardIdentification, KeyboardDeviceError> {
+        let model = KeyboardModel::Identified { usb, identity };
+        let choice = options
+            .or(self.options.as_deref())
+            .map_or(RecordFormatChoice::Automatic, |options| options.options(&model).record_format);
+        let settled = |format, settlement| {
+            Ok(KeyboardIdentification::settled(CommandSet::Records(format), Some(identity), settlement))
+        };
+        match choice {
+            RecordFormatChoice::Legacy => settled(RecordFormat::Legacy, FormatSettlement::Chosen),
+            RecordFormatChoice::Standard => settled(RecordFormat::Standard, FormatSettlement::Chosen),
+            RecordFormatChoice::Automatic if identity.is_known_kind() => {
+                settled(identity.record_format(), FormatSettlement::ByType)
+            }
+            RecordFormatChoice::Automatic => {
+                // The 514C:8850 answers part of the legacy read too, though it takes standard records: a part doesn't
+                // settle the format until the other one has been asked.
+                let mut best = (identity.record_format(), 0);
+                for format in [identity.record_format(), identity.other_record_format()] {
+                    let answer = self.answer(format).await?;
+                    if answer.is_whole {
+                        return settled(format, FormatSettlement::Answered);
+                    }
+                    if answer.records > best.1 {
+                        best = (format, answer.records);
+                    }
+                }
+                let answered = if best.1 > 0 { FormatSettlement::Answered } else { FormatSettlement::Unanswered };
+                settled(best.0, answered)
+            }
+        }
+    }
+
+    /// A keyboard that answers nothing, or nothing readable, doesn't take the format; one that can't be written to
+    /// can't be identified either.
+    async fn answer(&self, format: RecordFormat) -> Result<ReadAnswer, KeyboardDeviceError> {
+        match self.repository.read_answer(format).await {
+            Err(KeyboardDeviceError::NoReply | KeyboardDeviceError::InvalidReply) => Ok(ReadAnswer::NOTHING),
+            answer => answer,
+        }
+    }
+}
+
+/// Each keyboard's options, and the keyboards whose options can be set: those connected before.
+#[derive(Clone)]
+pub struct KeyboardOptionsUseCase {
+    repository: Rc<dyn KeyboardOptionsRepository>,
+}
+
+impl KeyboardOptionsUseCase {
+    pub fn new(repository: Rc<dyn KeyboardOptionsRepository>) -> Self {
+        Self { repository }
+    }
+
+    pub fn options(&self, model: &KeyboardModel) -> KeyboardOptions {
+        self.repository.options(model)
+    }
+
+    pub fn save(&self, options: &KeyboardOptions, model: &KeyboardModel) {
+        self.repository.save(options, model);
+    }
+
+    /// The keyboards connected before that have options, in order ([`KeyboardModel`]'s `Ord`).
+    pub fn known_models(&self) -> Vec<KeyboardModel> {
+        let mut models: Vec<_> =
+            self.repository.known_models().into_iter().filter(KeyboardModel::has_options).collect();
+        models.sort();
+        models.dedup();
+        models
+    }
+
+    /// A keyboard on USB has been connected and identified. A simulated one isn't kept.
+    pub fn remember(&self, model: &KeyboardModel) {
+        if model.has_options() {
+            self.repository.remember(model);
         }
     }
 }
@@ -360,6 +463,7 @@ opaque_debug!(
     SelectKeyboardUseCase,
     RetryConnectionUseCase,
     IdentifyKeyboardUseCase,
+    KeyboardOptionsUseCase,
     ReadKeyboardUseCase,
     SaveKeyboardUseCase,
     DeviceLogUseCase,

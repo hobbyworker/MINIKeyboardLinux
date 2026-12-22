@@ -1,3 +1,5 @@
+use std::collections::{HashMap, HashSet};
+
 use crate::actions::{KeyAction, KeyMacro, KeyStroke};
 use crate::capabilities::{DelaySupport, KeyboardCapabilities};
 use crate::configuration::KeyboardConfiguration;
@@ -292,4 +294,45 @@ impl SetLightingUseCase {
 /// The key's presses and wait, or nothing when it has neither.
 fn keys_or_nothing(macro_: KeyMacro) -> KeyAction {
     if macro_.strokes.is_empty() && macro_.delay == 0 { KeyAction::Unassigned } else { KeyAction::Keys(macro_) }
+}
+
+/// Moves actions between controls of the shown layer, as dragging them does: `moves` maps each control to the control
+/// whose action it takes, every control taking one and giving one — two keys swapped, or keys moved together with
+/// those they cover filling the places they left. What the app doesn't know of a control moves as nothing, unless
+/// neither control is known. A control that ends up with the action it had is not changed.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct RearrangeUseCase;
+
+impl RearrangeUseCase {
+    /// `moves` maps a control to the control it takes its action from.
+    pub fn execute(
+        &self,
+        moves: &HashMap<ControlId, ControlId>,
+        configuration: &mut KeyboardConfiguration,
+        layer: usize,
+        capabilities: &KeyboardCapabilities,
+    ) -> EditOutcome {
+        let controls: HashSet<ControlId> = moves.keys().copied().collect();
+        let sources: HashSet<ControlId> = moves.values().copied().collect();
+        if moves.is_empty() || sources != controls || !controls.iter().all(|control| capabilities.can_address(*control))
+        {
+            return EditOutcome::Unsupported;
+        }
+        let before = configuration.clone();
+        for (&control, &source) in moves {
+            if control == source {
+                continue;
+            }
+            let current = before.action(control, layer);
+            let moved = match (before.action(source, layer), current) {
+                (Some(action), _) => action.clone(),
+                (None, Some(_)) => KeyAction::Unassigned,
+                (None, None) => continue,
+            };
+            if Some(&moved) != current {
+                configuration.set(moved, control, layer);
+            }
+        }
+        EditOutcome::Applied
+    }
 }

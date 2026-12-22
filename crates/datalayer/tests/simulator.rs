@@ -8,7 +8,7 @@ use std::time::Duration;
 use futures_executor::block_on;
 
 use datalayer::{ChannelProvider, DeviceLogStore, KeyboardDevice, ReportChannel, ReportFraming, SimulatedKeyboard};
-use domain::ports::{DeviceLogRepository, KeyboardDeviceRepository, LocalFuture};
+use domain::ports::{DeviceLogRepository, KeyboardDeviceRepository, LocalFuture, ReadAnswer};
 use domain::usecases::{SaveCheck, SaveKeyboardUseCase, SaveOutcome};
 use domain::*;
 
@@ -228,7 +228,7 @@ fn a_save_to_a_simulated_keyboard_reads_back_as_written() {
 #[test]
 fn an_unidentified_keyboard_answers_nothing() {
     let log = DeviceLogStore::new();
-    let model = SimulatedModel { usb: UsbIdentity::new(0x1189, 0x8840), kind: SimulatedKind::Unidentified };
+    let model = SimulatedModel::new(UsbIdentity::new(0x1189, 0x8840), SimulatedKind::Unidentified);
     let keyboard = Rc::new(SimulatedKeyboard::new(model));
     let device = device(&keyboard, &log);
     assert_eq!(block_on(device.ask_identity()), Ok(None));
@@ -243,7 +243,7 @@ fn an_unidentified_keyboard_answers_nothing() {
 #[test]
 fn the_8890() {
     let log = DeviceLogStore::new();
-    let model = SimulatedModel { usb: KeyboardFamily::K8890_USB, kind: SimulatedKind::K8890 { report_id: 3 } };
+    let model = SimulatedModel::new(KeyboardFamily::K8890_USB, SimulatedKind::K8890 { report_id: 3 });
     let keyboard = Rc::new(SimulatedKeyboard::new(model));
     let device = device(&keyboard, &log);
     let mut configuration = KeyboardConfiguration::new(3);
@@ -297,4 +297,54 @@ fn the_log_keeps_the_newest_lines() {
     assert_eq!(lines[0].id, 101);
     log.clear();
     assert_eq!(block_on(log.entries().next()), Some(vec![]));
+}
+
+/// The 1189:8840 of three keys and a knob that answers type 77 and takes legacy records: identified, it is asked in
+/// both formats and talked to in the one it answers.
+#[test]
+fn a_keyboard_whose_type_misleads_is_asked_in_both_formats() {
+    let log = DeviceLogStore::new();
+    let model = SimulatedModel::all().into_iter().find(|model| model.firmware == Some(RecordFormat::Legacy)).unwrap();
+    assert_eq!(model.id(), "1189:8840-3-1-77-legacy");
+    let keyboard = Rc::new(SimulatedKeyboard::new(model));
+    let device = Rc::new(device(&keyboard, &log));
+    assert_eq!(block_on(device.read_answer(RecordFormat::Standard)), Ok(ReadAnswer::NOTHING));
+    assert_eq!(block_on(device.read_answer(RecordFormat::Legacy)), Ok(ReadAnswer { records: 24, is_whole: true }));
+    let identification =
+        block_on(domain::usecases::IdentifyKeyboardUseCase::new(device.clone()).execute(&keyboard.keyboard())).unwrap();
+    assert_eq!(identification.commands, CommandSet::Records(RecordFormat::Legacy));
+    assert_eq!(identification.settlement, FormatSettlement::Answered);
+    // The asking left no answer behind for the next read.
+    let layout = KeyboardLayout::named("3add1").unwrap();
+    let read = block_on(device.read_actions(0, RecordFormat::Legacy, layout)).unwrap();
+    assert!(read.unread.is_empty());
+    assert_eq!(read.actions.len(), layout.controls.len());
+}
+
+/// A type below 10 on standard firmware, which answers 15 records of a legacy read as the 514C:8850 does: it is talked to
+/// in standard records, and what is saved reads back.
+#[test]
+fn a_part_of_a_legacy_read_is_not_taken_for_legacy_firmware() {
+    let log = DeviceLogStore::new();
+    let model = SimulatedModel {
+        usb: UsbIdentity::new(0x1189, 0x8840),
+        kind: SimulatedKind::Identified(KeyboardIdentity::new(3, 1, 5)),
+        firmware: Some(RecordFormat::Standard),
+    };
+    let keyboard = Rc::new(SimulatedKeyboard::new(model));
+    let device = Rc::new(device(&keyboard, &log));
+    assert_eq!(block_on(device.read_answer(RecordFormat::Legacy)), Ok(ReadAnswer { records: 15, is_whole: false }));
+    let identification =
+        block_on(domain::usecases::IdentifyKeyboardUseCase::new(device.clone()).execute(&keyboard.keyboard())).unwrap();
+    assert_eq!(identification.commands, CommandSet::Records(RecordFormat::Standard));
+    assert_eq!(identification.settlement, FormatSettlement::Answered);
+
+    let layout = KeyboardLayout::named("3add1").unwrap();
+    let press = ControlId::Knob(1, KnobPart::Press);
+    let mut configuration = KeyboardConfiguration::new(3);
+    configuration.set(KeyAction::Media(MediaKey::MUTE), press, 0);
+    block_on(device.write(&configuration, identification.commands, layout)).unwrap();
+    let read = block_on(device.read_actions(0, RecordFormat::Standard, layout)).unwrap();
+    assert!(read.unread.is_empty());
+    assert_eq!(read.actions.get(&press), Some(&KeyAction::Media(MediaKey::MUTE)));
 }

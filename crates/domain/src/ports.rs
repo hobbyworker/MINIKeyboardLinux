@@ -14,6 +14,7 @@ use crate::connection::{AttachedKeyboards, ConnectionState, KeyboardDeviceError}
 use crate::keyboards::{CommandSet, KeyboardIdentity, RecordFormat, UsbIdentity};
 use crate::layout::{ControlId, KeyboardLayout};
 use crate::lighting::LayerLighting;
+use crate::options::{KeyboardModel, KeyboardOptions};
 use crate::support::{DeviceLogEntry, KeyboardSource, LayoutProfile};
 
 /// A future polled on the main thread.
@@ -72,6 +73,19 @@ pub struct LayerRead {
     pub unread: BTreeSet<ControlId>,
 }
 
+/// How far a keyboard answered a read in one format.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ReadAnswer {
+    /// The records that came.
+    pub records: usize,
+    /// Whether they were all that were asked for.
+    pub is_whole: bool,
+}
+
+impl ReadAnswer {
+    pub const NOTHING: Self = Self { records: 0, is_whole: false };
+}
+
 /// Talking to the open keyboard.
 pub trait KeyboardDeviceRepository {
     /// Asks a 884x keyboard who it is (`FB FB FB`) once. `None` when no answer comes in time.
@@ -85,6 +99,10 @@ pub trait KeyboardDeviceRepository {
         format: RecordFormat,
         layout: &'a KeyboardLayout,
     ) -> LocalFuture<'a, Result<LayerRead, KeyboardDeviceError>>;
+
+    /// Asks for the first layer's records in `format` and waits for the answers as a read does, keeping none: how far
+    /// the keyboard answered. A legacy firmware may answer only its own read, a standard one part of the legacy read.
+    fn read_answer(&self, format: RecordFormat) -> LocalFuture<'_, Result<ReadAnswer, KeyboardDeviceError>>;
 
     /// `action` as a record of `format` holds it — written, then read back — or `None` when the format can't hold
     /// it or doesn't read back. What a read after a save is compared with.
@@ -107,6 +125,16 @@ pub trait KeyboardDeviceRepository {
 pub trait LayoutProfileRepository {
     fn profile(&self, keyboard: UsbIdentity) -> Option<LayoutProfile>;
     fn save(&self, profile: LayoutProfile, keyboard: UsbIdentity);
+}
+
+/// Each keyboard's options ([`KeyboardModel`]), and the keyboards connected before.
+pub trait KeyboardOptionsRepository {
+    /// What is kept for `model`, and for anything not kept what it starts with ([`KeyboardOptions::defaults`]).
+    fn options(&self, model: &KeyboardModel) -> KeyboardOptions;
+    fn save(&self, options: &KeyboardOptions, model: &KeyboardModel);
+    /// The keyboards connected at least once, in no particular order.
+    fn known_models(&self) -> Vec<KeyboardModel>;
+    fn remember(&self, model: &KeyboardModel);
 }
 
 /// The reports exchanged with the keyboard, for the device log.

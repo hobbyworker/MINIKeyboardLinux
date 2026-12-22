@@ -139,12 +139,19 @@ rapport som skrivs och varje svar.
    tillverkarens app, eller för `1189:8890` antal tangenter, tangenter per rad och vred – och hur tangentbordet
    ligger framför dig. Appen kommer ihåg båda för det USB-ID:t. **Form…** och **Rotera** (Ctrl+T) ändrar dem
    senare; ett tangentbord som har angett sin form kan bara roteras.
-3. Välj ett lager och sedan tangenten eller vredets åtgärd på tangentbordet.
+3. Välj ett lager och sedan tangenten eller vredets åtgärd på tangentbordet. Dra en tangent eller en vredåtgärd till
+   en annan för att byta plats på dem. Dra från en tom plats för att markera flera och dra sedan en av dem för att
+   flytta alla.
 4. Ge den en åtgärd:
    - **Tangenter** – håll ned specialtangenter (Ctrl, Alt, Shift, Super och de högra) och klicka sedan på tangenter;
      varje klick lägger till en tangenttryckning. **Endast specialtangenter** gör tangenten till en specialtangent.
      **QWERTY** visar tangenterna som på ett tangentbord i full storlek, **ABC** i grupper; bara de tangenter som
      tangentbordet tar emot går att klicka på.
+   - **Skriv på tangentbordet**, bredvid **QWERTY** och **ABC** – tryck på tangenterna på ditt eget tangentbord i
+     stället för att klicka på dem. Specialtangenter som du håller ned följer med, och enbart specialtangenter gör
+     tangenten till en specialtangent. Medan det är på går kortkommandon till tangenten, inte till appen. I Wayland
+     gäller det även Super, Alt+Tab och skrivbordets andra kortkommandon – GNOME frågar första gången, och Super+Esc
+     lämnar tillbaka dem. I X11 stannar de hos skrivbordet.
    - **Multimedia**, **Mus** – ersätter det som tangenten gjorde tidigare.
    - **LED** – lagrets belysning; med nyare fast programvara markerar du en av tangenterna 1–16 för att ge den en
      färg.
@@ -156,12 +163,23 @@ I **Inställningar** (Ctrl+,) väljer du gränssnittets språk (ett av de 22 ell
 mörkt utseende; i ett bygge med uppdateringsflöde finns den automatiska uppdateringskontrollen på sidan Allmänt.
 **Om MINIKeyboard** visar versionen och licenserna för öppen källkod.
 
-Under **Inställningar ▸ Allmänt ▸ Kringgå fel i fast programvara** finns
-**Förhindra tangentupprepning efter ändrad belysning**, som är på som standard. När belysningen har sparats upprepar
-den fasta programvaran i `1189:8890` en tangents första tecken i all oändlighet – tillverkarens program gör
-likadant – så appen skickar ytterligare en sparning, utan någon tangent, efter belysningen. Om inställningen är av
-skickar appen exakt det som tillverkarens program skickar. Det tangentbordet glömmer dessutom sin belysning när det
-kopplas ur.
+**Inställningar ▸ Tangentbord** har alternativ för varje tangentbord som du har anslutit. Tangentbord som anger
+samma sak delar dem.
+
+Under **Inställningar ▸ Tangentbord ▸ Kringgå fel i fast programvara** finns **Förhindra tangentupprepning efter
+ändrad belysning**, som är på som standard. När belysningen har sparats upprepar den fasta programvaran i
+`1189:8890` en tangents första tecken i all oändlighet – tillverkarens program gör likadant – så appen skickar
+ytterligare en sparning, utan någon tangent, efter belysningen. Om inställningen är av skickar appen exakt det som
+tillverkarens program skickar. Det tangentbordet glömmer dessutom sin belysning när det kopplas ur.
+
+För `1189:8890` lägger **F13–F24** och **Fler multimediatangenter** till tangenter som tillverkarens program inte
+erbjuder. De har testats på ett tangentbord med rapport-ID 3, där de är på från början. Med rapport-ID 0 eller 2 har
+F13–F24 inte testats och är av från början, och de andra multimediatangenterna kan inte läggas till.
+
+För ett tangentbord som anger sin typ bestämmer **Kommunikation** hur appen talar med det. **Automatiskt** följer
+den angivna typen och frågar en typ som inte har testats på båda sätten; **Äldre** och **Standard** låser ett av
+dem. Prova ett annat alternativ om tangenter inte läses eller sparas rätt. Det finns också i
+**Tangentbordsinformation** (ⓘ).
 
 ## Struktur
 
@@ -191,7 +209,7 @@ Noll varningar är ribban. Varningar åtgärdas, de stängs inte av.
   bara det som har ställts in i den.
 - Ett tangentbord i taget är öppet. Om flera är anslutna väljer du vilket med knappen bredvid anslutningsstatusen;
   appen öppnar det som valdes senast, eller annars det första den hittar, med `1189:8890` först.
-- Musrörelser och dragning erbjuds inte.
+- En tangent kan varken flytta musen eller dra.
 
 ## Licens
 

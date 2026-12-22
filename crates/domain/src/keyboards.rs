@@ -109,6 +109,11 @@ impl KeyboardIdentity {
         if self.kind >= 10 { RecordFormat::Standard } else { RecordFormat::Legacy }
     }
 
+    /// The other format that answers identification — asked when the type's doesn't answer.
+    pub const fn other_record_format(&self) -> RecordFormat {
+        if self.kind >= 10 { RecordFormat::Legacy } else { RecordFormat::Standard }
+    }
+
     /// Whether the type is one the app knows: 0 and 1, which the cross-platform app tells two layouts of four keys
     /// and a knob apart by, 10 for its standard firmware, and 11, the 514C:8850 seen to work. Any other is handled by
     /// the same rule — 12 and above as standard — but nothing says it behaves as that rule expects.
@@ -123,4 +128,42 @@ pub struct KeyboardIdentification {
     pub commands: CommandSet,
     /// What a 884x keyboard said about itself; `None` on the 8890 and on a keyboard that did not answer.
     pub identity: Option<KeyboardIdentity>,
+    /// How the record format was settled.
+    pub settlement: FormatSettlement,
+}
+
+impl KeyboardIdentification {
+    /// Settled by the keyboard's type, or with no choice to make.
+    pub const fn new(commands: CommandSet, identity: Option<KeyboardIdentity>) -> Self {
+        Self { commands, identity, settlement: FormatSettlement::ByType }
+    }
+
+    pub const fn settled(
+        commands: CommandSet,
+        identity: Option<KeyboardIdentity>,
+        settlement: FormatSettlement,
+    ) -> Self {
+        Self { commands, identity, settlement }
+    }
+
+    /// Whether the format is one the keyboard might not take — the user's choice, or a guess no read confirmed — so
+    /// a read that fails points at it.
+    pub fn format_may_be_wrong(&self) -> bool {
+        matches!(self.settlement, FormatSettlement::Chosen | FormatSettlement::Unanswered)
+    }
+}
+
+/// How the format a 884x keyboard is talked in was settled.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum FormatSettlement {
+    /// By the keyboard's type, which the app knows — or there was no choice: the 8890, or a keyboard that doesn't
+    /// answer.
+    #[default]
+    ByType,
+    /// The user chose it.
+    Chosen,
+    /// Asked: the keyboard answered a read in it.
+    Answered,
+    /// Asked in both formats, the keyboard answered neither: the format its type suggests stands.
+    Unanswered,
 }

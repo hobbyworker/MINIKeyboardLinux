@@ -1,22 +1,29 @@
 use std::cell::{Ref, RefCell};
+use std::collections::{BTreeSet, HashMap};
 use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
 use std::rc::{Rc, Weak};
 use std::task::Poll;
 
+use domain::ports::KeyboardOptionsRepository;
 use domain::usecases::{
     AppendStrokeUseCase, ChooseLayoutUseCase, ClearUseCase, EditOutcome, EditTarget, IdentifyKeyboardUseCase,
-    KeyboardSourceUseCase, ObserveAttachedKeyboardsUseCase, ObserveConnectionUseCase, ReadKeyboardUseCase,
-    RemoveLastStrokeUseCase, ResolveLayoutUseCase, RetryConnectionUseCase, SaveCheck, SaveKeyboardUseCase, SaveOutcome,
-    SelectKeyboardUseCase, SetActionUseCase, SetKeyDelayUseCase, SetLightingUseCase, SetPressDelayUseCase,
+    KeyboardOptionsUseCase, KeyboardSourceUseCase, ObserveAttachedKeyboardsUseCase, ObserveConnectionUseCase,
+    ReadKeyboardUseCase, RemoveLastStrokeUseCase, ResolveLayoutUseCase, RetryConnectionUseCase, SaveCheck,
+    SaveKeyboardUseCase, SaveOutcome, SelectKeyboardUseCase, SetActionUseCase, SetKeyDelayUseCase, SetLightingUseCase,
+    SetPressDelayUseCase,
 };
 use domain::{
     AttachedKeyboards, ConnectedKeyboard, ConnectionState, ControlId, DelaySupport, GridShape, KeyAction, KeyColor,
     KeyStroke, KeyboardCapabilities, KeyboardConfiguration, KeyboardDeviceError, KeyboardIdentification,
-    KeyboardLayout, KeyboardSource, LayerLighting, LightingSupport, Modifiers, ReadSupport, ResolvedLayout, Rotation,
-    SimulatedModel,
+    KeyboardLayout, KeyboardModel, KeyboardOptions, KeyboardSource, LayerLighting, LightingSupport, Modifiers,
+    ReadSupport, ResolvedLayout, Rotation, SimulatedModel,
 };
+
+use crate::arrange::CanvasDrag;
+use crate::options::SimulatorOptions;
+use crate::typing::Typing;
 
 use crate::choices::{ControlRef, LedColor, MediaChoice, ModifierKey, MouseChoice, Rgb};
 use crate::screen_state::SimulatorChoice;
@@ -37,6 +44,8 @@ pub struct EditorDependencies {
     pub keyboard_source: Option<KeyboardSourceUseCase>,
     /// The keyboards plugged in, and choosing which one is open.
     pub attached_keyboards: Option<(ObserveAttachedKeyboardsUseCase, SelectKeyboardUseCase)>,
+    /// Each keyboard's options, and the keyboards connected before.
+    pub keyboard_options: Option<KeyboardOptionsUseCase>,
 }
 
 /// The main window's state and what the user does in it: the keyboard connected, its layout, the layer, key
@@ -45,7 +54,7 @@ pub struct EditorDependencies {
 /// presentation's own types (see `screen.rs`).
 pub struct EditorModel {
     pub(crate) state: RefCell<State>,
-    deps: EditorDependencies,
+    pub(crate) deps: EditorDependencies,
     listeners: RefCell<Vec<Rc<dyn Fn()>>>,
 }
 
@@ -76,6 +85,19 @@ pub(crate) struct State {
     pub(crate) keyboard_saves: u64,
     /// The simulator's saves count too — a debug build's try (`set_counts_simulator_saves`).
     pub(crate) counts_simulator_saves: bool,
+    /// Controls chosen together by dragging a rectangle over them — dragging one of them moves them all.
+    pub(crate) group: BTreeSet<ControlId>,
+    /// A rectangle being dragged, or controls being moved.
+    pub(crate) drag: Option<CanvasDrag>,
+    /// The keyboards connected before, whose options Preferences lists.
+    pub(crate) known_models: Vec<KeyboardModel>,
+    /// Each keyboard's options as last read or set.
+    pub(crate) model_options: HashMap<KeyboardModel, KeyboardOptions>,
+    /// What was set for simulated keyboards — kept while the app runs, never saved.
+    pub(crate) simulator_options: HashMap<KeyboardModel, KeyboardOptions>,
+    /// Keys typed on the computer's keyboard go to the selected key, as the Keys page's keys do.
+    pub(crate) is_typing_keys: bool,
+    pub(crate) typing: Typing,
 }
 
 impl State {
@@ -84,7 +106,22 @@ impl State {
     }
 
     pub(crate) fn capabilities(&self) -> Option<KeyboardCapabilities> {
-        self.identification.map(|identification| KeyboardCapabilities::new(identification.commands))
+        let options = self.current_options();
+        self.identification
+            .map(|identification| KeyboardCapabilities::with_options(identification.commands, options.as_ref()))
+    }
+
+    /// Which keyboard is connected, as its options know it — once it is identified.
+    pub(crate) fn current_model(&self) -> Option<KeyboardModel> {
+        Some(KeyboardModel::new(self.keyboard()?.usb, self.identification.as_ref()?))
+    }
+
+    /// The connected keyboard's options — a simulated keyboard's own (`simulator_options`). Those of a keyboard on USB
+    /// are read when it is identified.
+    pub(crate) fn current_options(&self) -> Option<KeyboardOptions> {
+        let model = self.current_model()?;
+        let kept = if self.source.is_simulated() { &self.simulator_options } else { &self.model_options };
+        Some(kept.get(&model).copied().unwrap_or_else(|| KeyboardOptions::defaults(&model)))
     }
 
     /// Connected, identified and not busy.
@@ -109,7 +146,7 @@ impl State {
     }
 
     /// Changes not saved that the keyboard open could still take — a switch to another loses them.
-    fn has_changes_to_lose(&self) -> bool {
+    pub(crate) fn has_changes_to_lose(&self) -> bool {
         self.keyboard().is_some() && self.identification.is_some() && self.configuration.has_unsaved_changes()
     }
 
@@ -132,16 +169,16 @@ impl State {
         colors.get(SetLightingUseCase::color_index(control, keys)?).copied()
     }
 
-    fn target(&self) -> Option<EditTarget> {
+    pub(crate) fn target(&self) -> Option<EditTarget> {
         Some(EditTarget { capabilities: self.capabilities()?, layer: self.layer, control: self.selection })
     }
 
-    fn show(&mut self, notice: Notice) {
+    pub(crate) fn show(&mut self, notice: Notice) {
         self.notice = Some(notice);
         self.notice_serial += 1;
     }
 
-    fn report(&mut self, outcome: EditOutcome) {
+    pub(crate) fn report(&mut self, outcome: EditOutcome) {
         match outcome {
             EditOutcome::Applied => {}
             EditOutcome::NeedsSelection => self.show(Notice::SelectControlFirst),
@@ -155,6 +192,7 @@ impl State {
 
 impl EditorModel {
     pub fn new(deps: EditorDependencies) -> Rc<Self> {
+        let known_models = deps.keyboard_options.as_ref().map(KeyboardOptionsUseCase::known_models).unwrap_or_default();
         Rc::new(Self {
             state: RefCell::new(State {
                 activity: None,
@@ -175,6 +213,13 @@ impl EditorModel {
                 pending_switch: None,
                 keyboard_saves: 0,
                 counts_simulator_saves: false,
+                group: BTreeSet::new(),
+                drag: None,
+                known_models,
+                model_options: HashMap::new(),
+                simulator_options: HashMap::new(),
+                is_typing_keys: false,
+                typing: Typing::default(),
             }),
             deps,
             listeners: RefCell::default(),
@@ -191,7 +236,7 @@ impl EditorModel {
     }
 
     /// Changes the state, then tells the listeners — after the change is done, so they can read it.
-    fn update<R>(&self, change: impl FnOnce(&mut State) -> R) -> R {
+    pub(crate) fn update<R>(&self, change: impl FnOnce(&mut State) -> R) -> R {
         let result = change(&mut self.state.borrow_mut());
         let listeners = self.listeners.borrow().clone();
         for listener in listeners {
@@ -272,8 +317,15 @@ impl EditorModel {
         self.state().tab
     }
 
+    /// Typing on the computer's keyboard stops with the Keys page.
     pub fn set_tab(&self, tab: EditorTab) {
-        self.update(|state| state.tab = tab);
+        self.update(|state| {
+            state.tab = tab;
+            if tab != EditorTab::Keys {
+                state.is_typing_keys = false;
+                state.typing = Typing::default();
+            }
+        });
     }
 
     pub fn layer(&self) -> usize {
@@ -323,7 +375,11 @@ impl EditorModel {
             state.pending_switch = None;
             state.identification = None;
             state.selection = None;
+            state.group.clear();
+            state.drag = None;
             state.held = Modifiers::NONE;
+            state.is_typing_keys = false;
+            state.typing = Typing::default();
             // A sheet for the keyboard that went goes with it; the next one asks again if it needs to.
             state.is_choosing_layout = false;
             let Some(keyboard) = state.keyboard() else { return false };
@@ -362,12 +418,17 @@ impl EditorModel {
         self.state().pending_switch.clone()
     }
 
-    /// Makes the switch the user was asked about, dropping the changes not saved.
-    pub fn confirm_switch(&self) {
+    /// Makes the switch the user was asked about, dropping the changes not saved — to another way of talking to the
+    /// keyboard, reading it again.
+    pub async fn confirm_switch(&self) {
         let Some(switch) = self.state().pending_switch.clone() else { return };
         self.update(|state| state.pending_switch = None);
-        if self.can_switch_keyboard() {
-            self.switch(switch);
+        if !self.can_switch_keyboard() {
+            return;
+        }
+        match switch {
+            PendingSwitch::Communication(choice) => self.apply_communication(choice).await,
+            switch => self.switch(switch),
         }
     }
 
@@ -406,6 +467,8 @@ impl EditorModel {
                 keyboard_source.select(new.clone());
                 self.update(|state| state.source = new);
             }
+            // Asked for by `set_communication`, made by `confirm_switch`.
+            PendingSwitch::Communication(_) => {}
         }
     }
 
@@ -419,8 +482,16 @@ impl EditorModel {
                 _ => return,
             }
         };
+        let simulator = {
+            let state = self.state();
+            state.source.is_simulated().then(|| SimulatorOptions(state.simulator_options.clone()))
+        };
         self.update(|state| state.activity = Some(Activity::Identifying));
-        let identified = self.deps.identify_keyboard.execute(&keyboard).await;
+        let identified = self
+            .deps
+            .identify_keyboard
+            .execute_with(&keyboard, simulator.as_ref().map(|options| options as &dyn KeyboardOptionsRepository))
+            .await;
         if self.keyboard_changed_since(serial).await {
             return;
         }
@@ -435,10 +506,24 @@ impl EditorModel {
             }
         };
         let resolve_layout = &self.deps.resolve_layout;
+        let keyboard_options = self.deps.keyboard_options.as_ref();
         let read_now = self.update(|state| {
             state.activity = None;
             state.identification = Some(identified);
-            let capabilities = KeyboardCapabilities::new(identified.commands);
+            if let Some(model) = state.current_model() {
+                let options =
+                    keyboard_options.map_or_else(|| KeyboardOptions::defaults(&model), |kept| kept.options(&model));
+                state.model_options.insert(model, options);
+                if let Some(kept) = keyboard_options
+                    && !state.source.is_simulated()
+                    && model.has_options()
+                    && !state.known_models.contains(&model)
+                {
+                    kept.remember(&model);
+                    state.known_models = kept.known_models();
+                }
+            }
+            let Some(capabilities) = state.capabilities() else { return false };
             let resolved = resolve_layout.execute(&keyboard, &identified);
             state.is_choosing_layout = resolved.needs_choice();
             state.resolved_layout = Some(resolved);
@@ -449,11 +534,11 @@ impl EditorModel {
             }
             capabilities.reading() == ReadSupport::OnConnect
         });
-        if read_now {
-            self.read_with(false).await;
-        }
+        let read_failed = read_now && self.read_with(false).await == Some(false);
+        // A read that failed in a format that may be wrong says where to change it, in place of this.
         if let Some(identity) = identified.identity.filter(|identity| !identity.is_known_kind())
             && self.state().connection_serial == serial
+            && !(read_failed && identified.format_may_be_wrong())
         {
             self.update(|state| state.show(Notice::UntestedFirmware(identity.kind)));
         }
@@ -480,31 +565,41 @@ impl EditorModel {
         self.read_with(true).await;
     }
 
-    async fn read_with(&self, announce: bool) {
+    /// Whether the read went through — `None` when there was nothing to read or the keyboard changed. A read that came
+    /// back short in a format that may be wrong didn't: what did come may be another format's records (a standard
+    /// keyboard answers a legacy read with fewer records), so it says where to change the format.
+    async fn read_with(&self, announce: bool) -> Option<bool> {
         let (configuration, capabilities, layout, serial) = {
             let state = self.state();
-            let (Some(capabilities), Some(resolved)) = (state.capabilities(), &state.resolved_layout) else { return };
+            let (Some(capabilities), Some(resolved)) = (state.capabilities(), &state.resolved_layout) else {
+                return None;
+            };
             if !(state.is_ready() && state.reads_back()) {
-                return;
+                return None;
             }
             (state.configuration.clone(), capabilities, resolved.layout.clone(), state.connection_serial)
         };
         self.update(|state| state.activity = Some(Activity::Reading));
         let outcome = self.deps.read_keyboard.execute(configuration, capabilities, &layout).await;
         if self.keyboard_changed_since(serial).await {
-            return;
+            return None;
         }
-        self.update(|state| {
+        Some(self.update(|state| {
             state.activity = None;
             state.configuration = outcome.configuration;
-            if outcome.error.is_some() {
-                state.show(Notice::ReadFailed);
-            } else if !outcome.unread.is_empty() {
+            let format_may_be_wrong =
+                state.identification.is_some_and(|identification| identification.format_may_be_wrong());
+            if outcome.error.is_some() || (!outcome.unread.is_empty() && format_may_be_wrong) {
+                state.show(if format_may_be_wrong { Notice::ReadFailedTryOtherFormat } else { Notice::ReadFailed });
+                return false;
+            }
+            if !outcome.unread.is_empty() {
                 state.show(Notice::ReadIncomplete);
             } else if announce {
                 state.show(Notice::ReadComplete);
             }
-        });
+            true
+        }))
     }
 
     pub async fn save(&self) {
@@ -562,6 +657,8 @@ impl EditorModel {
             {
                 state.selection = None;
             }
+            state.group.retain(|control| chosen.layout.has(*control));
+            state.drag = None;
             state.resolved_layout = Some(chosen);
             state.is_choosing_layout = false;
         });
@@ -607,6 +704,7 @@ impl EditorModel {
         self.update(|state| {
             if state.is_ready() {
                 state.selection = Some(control.0);
+                state.group.clear();
             }
         });
     }
@@ -674,8 +772,20 @@ impl EditorModel {
         self.edit(|configuration, target| SetKeyDelayUseCase.execute(milliseconds, configuration, target));
     }
 
+    /// The selected key — or the keys chosen together.
     pub fn clear_selected(&self) {
-        self.edit(|configuration, target| ClearUseCase.execute(configuration, target));
+        if self.state().group.is_empty() {
+            self.edit(|configuration, target| ClearUseCase.execute(configuration, target));
+            return;
+        }
+        self.update(|state| {
+            let (true, Some(capabilities)) = (state.is_ready(), state.capabilities()) else { return };
+            for control in state.group.clone() {
+                let target = EditTarget { capabilities, layer: state.layer, control: Some(control) };
+                let outcome = ClearUseCase.execute(&mut state.configuration, &target);
+                state.report(outcome);
+            }
+        });
     }
 
     pub fn clear_layer(&self) {

@@ -90,6 +90,7 @@ impl SimulatedKeyboard {
             }
             SimulatedKind::K8890 { .. } => return,
         };
+        let format = self.model.record_format().unwrap_or(identity.record_format());
         let byte = |index: usize| payload.get(index).copied().unwrap_or(0);
         match (byte(0), byte(1)) {
             (0xFB, _) => self.reply(&mut state, &[0xFB, identity.key_count, identity.knob_count, identity.kind]),
@@ -98,8 +99,19 @@ impl SimulatedKeyboard {
                 self.reply(&mut state, &[&[0xB0][..], &lighting].concat());
             }
             (0xFA, _) => {
+                // A standard firmware answers as many records as the request's first number, whatever the second — the
+                // 514C:8850 does — and so part of a legacy read; a legacy one only its own read.
                 let layer = byte(3);
-                for id in 1..=k884x::read_reply_count(identity.record_format()) as u8 {
+                let Some(own) = k884x::read_records(usize::from(layer.max(1)) - 1, format) else { return };
+                let whole = k884x::read_reply_count(format) as u8;
+                let count = if payload.get(..3) == own.get(..3) {
+                    whole
+                } else if format == RecordFormat::Standard {
+                    byte(1).min(whole)
+                } else {
+                    0
+                };
+                for id in 1..=count {
                     let record = state.records.get(&layer).and_then(|records| records.get(&id)).cloned();
                     let record = record.unwrap_or_else(|| Self::initial_record(id, layer));
                     self.reply(&mut state, &record);
@@ -108,7 +120,7 @@ impl SimulatedKeyboard {
             (0xFD, record) if record != 0xFE => {
                 state.records.entry(byte(2)).or_default().insert(record, payload.to_vec());
             }
-            (0xFE, 0xB0) if identity.record_format() == RecordFormat::Standard => {
+            (0xFE, 0xB0) if format == RecordFormat::Standard => {
                 let end = 4 + 3 * LightingSupport::COLOR_KEY_COUNT;
                 state.lighting.insert(byte(2), payload.get(3..end).unwrap_or_default().to_vec());
             }

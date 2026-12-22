@@ -6,6 +6,7 @@ mod dialogs;
 mod header;
 pub mod i18n;
 mod inspector;
+mod keyboards_page;
 mod log_window;
 mod names;
 mod pages;

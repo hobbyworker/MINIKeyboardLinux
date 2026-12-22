@@ -5,10 +5,14 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use presentation::{Activity, ConnectionStatus, EditorModel, Firmware, KeyboardInfo};
+use presentation::{
+    Activity, CommunicationChoice, CommunicationState, ConnectionStatus, EditorModel, Firmware, KeyboardInfo,
+};
 
 use crate::i18n::{t, tf};
-use crate::names::{channel_text, commands_text, error_code, interface_role_title};
+use crate::names::{
+    channel_text, commands_text, communication_status, communication_title, error_code, interface_role_title,
+};
 
 pub struct Header {
     pub bar: adw::HeaderBar,
@@ -100,7 +104,7 @@ impl Header {
         {
             let editor = editor.clone();
             popover.connect_show(move |popover| {
-                popover.set_child(editor.keyboard_info().map(|info| info_view(&info)).as_ref());
+                popover.set_child(editor.keyboard_info().map(|info| info_view(&info, &editor, popover)).as_ref());
             });
         }
         let popover = gtk::Popover::new();
@@ -250,7 +254,7 @@ fn keyboard_list(editor: &Rc<EditorModel>, popover: &gtk::Popover) -> gtk::Box {
 
 /// What is known about the keyboard plugged in. Nothing is guessed: what the keyboard doesn't say shows as not
 /// provided.
-fn info_view(info: &KeyboardInfo) -> gtk::Box {
+fn info_view(info: &KeyboardInfo, editor: &Rc<EditorModel>, popover: &gtk::Popover) -> gtk::Box {
     let root = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(12)
@@ -339,6 +343,43 @@ fn info_view(info: &KeyboardInfo) -> gtk::Box {
     }
     add(&t("Configuration Channel"), text(&channel_text(&info.channel)));
     add(&t("Commands"), text(&commands_text(info.commands)));
+    if let Some(communication) = &info.communication {
+        add(&t("Communication"), communication_picker(communication, editor, popover).upcast());
+    }
     root.append(&grid);
     root
+}
+
+/// Automatic, legacy or standard — the same choice as Preferences ▸ Keyboards. Changing it reads the keyboard again,
+/// so the popover closes.
+fn communication_picker(
+    communication: &CommunicationState,
+    editor: &Rc<EditorModel>,
+    popover: &gtk::Popover,
+) -> gtk::Box {
+    let column = gtk::Box::new(gtk::Orientation::Vertical, 3);
+    let titles: Vec<String> = CommunicationChoice::ALL.into_iter().map(communication_title).collect();
+    let picker = gtk::DropDown::from_strings(&titles.iter().map(String::as_str).collect::<Vec<_>>());
+    picker.set_halign(gtk::Align::Start);
+    picker.set_tooltip_text(Some(&t("Communication")));
+    let selected = CommunicationChoice::ALL.iter().position(|choice| *choice == communication.choice).unwrap_or(0);
+    picker.set_selected(selected as u32);
+    picker.set_sensitive(editor.can_change_communication());
+    {
+        let (editor, popover) = (editor.clone(), popover.clone());
+        picker.connect_selected_notify(move |picker| {
+            let Some(choice) = CommunicationChoice::ALL.get(picker.selected() as usize).copied() else { return };
+            popover.popdown();
+            let editor = editor.clone();
+            gtk::glib::spawn_future_local(async move { editor.set_current_communication(choice).await });
+        });
+    }
+    column.append(&picker);
+    if let Some((status, is_guess)) = communication_status(communication) {
+        let label = gtk::Label::builder().label(status).xalign(0.0).wrap(true).build();
+        label.add_css_class("caption");
+        label.add_css_class(if is_guess { "warning" } else { "dim-label" });
+        column.append(&label);
+    }
+    column
 }

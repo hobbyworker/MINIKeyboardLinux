@@ -4,7 +4,7 @@ use std::rc::Rc;
 
 use futures_executor::block_on;
 
-use domain::ports::{KeyboardDeviceRepository, LayerActions, LayerRead, LocalFuture};
+use domain::ports::{KeyboardDeviceRepository, LayerActions, LayerRead, LocalFuture, ReadAnswer};
 use domain::usecases::*;
 use domain::*;
 
@@ -223,6 +223,11 @@ struct FakeDevice {
     /// The layers asked for their actions, and for their lights, in order.
     action_reads: RefCell<Vec<usize>>,
     lighting_reads: RefCell<Vec<usize>>,
+    /// The formats it answers no read in, and the formats it was asked whether it answers, in order.
+    silent_formats: RefCell<Vec<RecordFormat>>,
+    format_asks: RefCell<Vec<RecordFormat>>,
+    /// The records that come where only part of a read is answered.
+    partial_answers: RefCell<HashMap<RecordFormat, usize>>,
 }
 
 impl FakeDevice {
@@ -254,6 +259,18 @@ impl KeyboardDeviceRepository for FakeDevice {
             .cloned()
             .unwrap_or_else(|| Ok(LayerRead { actions: self.actions.borrow().clone(), unread: BTreeSet::new() }));
         Box::pin(async move { read })
+    }
+
+    fn read_answer(&self, format: RecordFormat) -> LocalFuture<'_, Result<ReadAnswer, KeyboardDeviceError>> {
+        self.format_asks.borrow_mut().push(format);
+        let answer = if let Some(records) = self.partial_answers.borrow().get(&format) {
+            ReadAnswer { records: *records, is_whole: false }
+        } else if self.silent_formats.borrow().contains(&format) {
+            ReadAnswer::NOTHING
+        } else {
+            ReadAnswer { records: 24, is_whole: true }
+        };
+        Box::pin(async move { Ok(answer) })
     }
 
     /// As written: the fake's records hold every action as it is, but those it can't hold.
@@ -322,7 +339,7 @@ fn a_884x_keyboard_is_asked_until_it_answers() {
     *device.identities.borrow_mut() =
         VecDeque::from([Err(KeyboardDeviceError::InvalidReply), Ok(None), Ok(Some(identity))]);
     let identification = block_on(IdentifyKeyboardUseCase::new(device.clone()).execute(&k884x())).unwrap();
-    assert_eq!(identification, KeyboardIdentification { commands: STANDARD, identity: Some(identity) });
+    assert_eq!(identification, KeyboardIdentification::new(STANDARD, Some(identity)));
     assert_eq!(device.asked.get(), 3);
 }
 
@@ -330,10 +347,7 @@ fn a_884x_keyboard_is_asked_until_it_answers() {
 fn a_keyboard_that_never_answers_takes_fe_records() {
     let device = Rc::new(FakeDevice::default());
     let identification = block_on(IdentifyKeyboardUseCase::new(device.clone()).execute(&k884x())).unwrap();
-    assert_eq!(
-        identification,
-        KeyboardIdentification { commands: CommandSet::Records(RecordFormat::Unidentified), identity: None }
-    );
+    assert_eq!(identification, KeyboardIdentification::new(CommandSet::Records(RecordFormat::Unidentified), None));
     assert_eq!(device.asked.get(), 3);
 }
 
@@ -575,4 +589,309 @@ fn per_key_lights_that_read_back_otherwise_differ() {
     assert!(device.action_reads.borrow().is_empty());
     assert!(!saved.layers()[0].lighting_changed());
     assert!(saved.layers()[2].lighting_changed());
+}
+
+// The record format
+
+#[derive(Default)]
+struct FakeOptions {
+    kept: RefCell<HashMap<KeyboardModel, KeyboardOptions>>,
+    known: RefCell<Vec<KeyboardModel>>,
+}
+
+impl ports::KeyboardOptionsRepository for FakeOptions {
+    fn options(&self, model: &KeyboardModel) -> KeyboardOptions {
+        self.kept.borrow().get(model).copied().unwrap_or_else(|| KeyboardOptions::defaults(model))
+    }
+
+    fn save(&self, options: &KeyboardOptions, model: &KeyboardModel) {
+        self.kept.borrow_mut().insert(*model, *options);
+    }
+
+    fn known_models(&self) -> Vec<KeyboardModel> {
+        self.known.borrow().clone()
+    }
+
+    fn remember(&self, model: &KeyboardModel) {
+        if !self.known.borrow().contains(model) {
+            self.known.borrow_mut().push(*model);
+        }
+    }
+}
+
+fn identify(
+    identity: KeyboardIdentity,
+    answering: &[RecordFormat],
+    chosen: RecordFormatChoice,
+) -> (KeyboardIdentification, Vec<RecordFormat>) {
+    identify_partly(identity, answering, &[], chosen)
+}
+
+/// `partly`: the formats part of a read is answered in, and the records that come.
+fn identify_partly(
+    identity: KeyboardIdentity,
+    answering: &[RecordFormat],
+    partly: &[(RecordFormat, usize)],
+    chosen: RecordFormatChoice,
+) -> (KeyboardIdentification, Vec<RecordFormat>) {
+    let device = Rc::new(FakeDevice::default());
+    *device.partial_answers.borrow_mut() = partly.iter().copied().collect();
+    *device.identities.borrow_mut() = VecDeque::from([Ok(Some(identity))]);
+    *device.silent_formats.borrow_mut() = [RecordFormat::Standard, RecordFormat::Legacy]
+        .into_iter()
+        .filter(|format| !answering.contains(format))
+        .collect();
+    let options = Rc::new(FakeOptions::default());
+    let model = KeyboardModel::Identified { usb: k884x().usb, identity };
+    let mut kept = KeyboardOptions::defaults(&model);
+    kept.record_format = chosen;
+    ports::KeyboardOptionsRepository::save(options.as_ref(), &kept, &model);
+    let identification =
+        block_on(IdentifyKeyboardUseCase::new(device.clone()).with_options(options).execute(&k884x())).unwrap();
+    let asks = device.format_asks.borrow().clone();
+    (identification, asks)
+}
+
+#[test]
+fn a_known_type_is_talked_to_by_its_type() {
+    let (identification, asks) = identify(KeyboardIdentity::new(6, 1, 10), &[], RecordFormatChoice::Automatic);
+    assert_eq!(identification.commands, STANDARD);
+    assert_eq!(identification.settlement, FormatSettlement::ByType);
+    assert!(asks.is_empty());
+}
+
+/// The 1189:8840 that answers 77 but reads and writes legacy records.
+#[test]
+fn an_untried_type_is_asked_in_the_other_format_too() {
+    let (identification, asks) =
+        identify(KeyboardIdentity::new(3, 1, 77), &[RecordFormat::Legacy], RecordFormatChoice::Automatic);
+    assert_eq!(identification.commands, LEGACY);
+    assert_eq!(identification.settlement, FormatSettlement::Answered);
+    assert_eq!(asks, [RecordFormat::Standard, RecordFormat::Legacy]);
+    assert!(!identification.format_may_be_wrong());
+}
+
+#[test]
+fn an_untried_type_below_ten_is_asked_the_other_way() {
+    let (identification, asks) =
+        identify(KeyboardIdentity::new(3, 1, 5), &[RecordFormat::Standard], RecordFormatChoice::Automatic);
+    assert_eq!(identification.commands, STANDARD);
+    assert_eq!(asks, [RecordFormat::Legacy, RecordFormat::Standard]);
+}
+
+/// A standard firmware answers 15 of the 24 records of a legacy read: asked that first, it is asked the other way too.
+#[test]
+fn a_part_answer_does_not_settle_the_format() {
+    let (identification, asks) = identify_partly(
+        KeyboardIdentity::new(3, 1, 5),
+        &[RecordFormat::Standard],
+        &[(RecordFormat::Legacy, 15)],
+        RecordFormatChoice::Automatic,
+    );
+    assert_eq!(identification.commands, STANDARD);
+    assert_eq!(identification.settlement, FormatSettlement::Answered);
+    assert_eq!(asks, [RecordFormat::Legacy, RecordFormat::Standard]);
+}
+
+/// Answered in full, a format is settled without asking the other.
+#[test]
+fn a_whole_answer_settles_the_format() {
+    let both = [RecordFormat::Standard, RecordFormat::Legacy];
+    let (identification, asks) = identify(KeyboardIdentity::new(3, 1, 5), &both, RecordFormatChoice::Automatic);
+    assert_eq!(identification.commands, LEGACY);
+    assert_eq!(asks, [RecordFormat::Legacy]);
+}
+
+/// Answered in part both ways, the longer answer is taken, and the type's format when they are as long.
+#[test]
+fn the_longer_of_two_part_answers_is_taken() {
+    let part = |partly: &[(RecordFormat, usize)]| {
+        identify_partly(KeyboardIdentity::new(3, 1, 5), &[], partly, RecordFormatChoice::Automatic)
+    };
+    let (longer, asks) = part(&[(RecordFormat::Legacy, 15), (RecordFormat::Standard, 18)]);
+    assert_eq!(longer.commands, STANDARD);
+    assert_eq!(longer.settlement, FormatSettlement::Answered);
+    assert_eq!(asks, [RecordFormat::Legacy, RecordFormat::Standard]);
+    assert_eq!(part(&[(RecordFormat::Legacy, 18), (RecordFormat::Standard, 18)]).0.commands, LEGACY);
+    let (alone, _) = part(&[(RecordFormat::Legacy, 18)]);
+    assert_eq!(alone.commands, LEGACY);
+    assert_eq!(alone.settlement, FormatSettlement::Answered);
+}
+
+#[test]
+fn an_untried_type_that_answers_neither_keeps_its_types_format() {
+    let (identification, asks) = identify(KeyboardIdentity::new(3, 1, 77), &[], RecordFormatChoice::Automatic);
+    assert_eq!(identification.commands, STANDARD);
+    assert_eq!(identification.settlement, FormatSettlement::Unanswered);
+    assert!(identification.format_may_be_wrong());
+    assert_eq!(asks, [RecordFormat::Standard, RecordFormat::Legacy]);
+}
+
+#[test]
+fn the_users_choice_is_taken() {
+    let (identification, asks) =
+        identify(KeyboardIdentity::new(6, 1, 10), &[RecordFormat::Standard], RecordFormatChoice::Legacy);
+    assert_eq!(identification.commands, LEGACY);
+    assert_eq!(identification.settlement, FormatSettlement::Chosen);
+    assert!(identification.format_may_be_wrong());
+    assert!(asks.is_empty());
+}
+
+#[test]
+fn a_choice_given_for_the_call_comes_before_the_kept_one() {
+    let device = Rc::new(FakeDevice::default());
+    *device.identities.borrow_mut() = VecDeque::from([Ok(Some(KeyboardIdentity::new(6, 1, 10)))]);
+    let given = FakeOptions::default();
+    let model = KeyboardModel::Identified { usb: k884x().usb, identity: KeyboardIdentity::new(6, 1, 10) };
+    let kept = KeyboardOptions { record_format: RecordFormatChoice::Legacy, ..KeyboardOptions::defaults(&model) };
+    ports::KeyboardOptionsRepository::save(&given, &kept, &model);
+    let use_case = IdentifyKeyboardUseCase::new(device).with_options(Rc::new(FakeOptions::default()));
+    let identification = block_on(use_case.execute_with(&k884x(), Some(&given))).unwrap();
+    assert_eq!(identification.commands, LEGACY);
+    assert_eq!(identification.settlement, FormatSettlement::Chosen);
+}
+
+// Rearranging
+
+fn rearrange(
+    moves: &[(ControlId, ControlId)],
+    configuration: &mut KeyboardConfiguration,
+    layer: usize,
+    commands: CommandSet,
+) -> EditOutcome {
+    let moves = moves.iter().copied().collect();
+    RearrangeUseCase.execute(&moves, configuration, layer, &KeyboardCapabilities::new(commands))
+}
+
+#[test]
+fn two_keys_trade_actions() {
+    let (key1, key2) = (ControlId::Key(1), ControlId::Key(2));
+    let mut configuration = KeyboardConfiguration::new(3);
+    configuration.apply_read(
+        HashMap::from([(key1, KeyAction::Media(MediaKey::MUTE)), (key2, KeyAction::Media(MediaKey::PLAY_PAUSE))]),
+        1,
+    );
+    assert_eq!(rearrange(&[(key1, key2), (key2, key1)], &mut configuration, 1, STANDARD), EditOutcome::Applied);
+    assert_eq!(configuration.action(key1, 1), Some(&KeyAction::Media(MediaKey::PLAY_PAUSE)));
+    assert_eq!(configuration.action(key2, 1), Some(&KeyAction::Media(MediaKey::MUTE)));
+    assert!(configuration.is_changed(key1, 1) && configuration.is_changed(key2, 1));
+}
+
+#[test]
+fn what_isnt_known_moves_as_nothing() {
+    let (key1, key2, key3, key4) = (ControlId::Key(1), ControlId::Key(2), ControlId::Key(3), ControlId::Key(4));
+    let mut configuration = KeyboardConfiguration::new(1);
+    configuration.set(KeyAction::Media(MediaKey::MUTE), key1, 0);
+    rearrange(&[(key1, key2), (key2, key1)], &mut configuration, 0, STANDARD);
+    assert_eq!(configuration.action(key1, 0), Some(&KeyAction::Unassigned));
+    assert_eq!(configuration.action(key2, 0), Some(&KeyAction::Media(MediaKey::MUTE)));
+    // Two keys the app knows nothing of stay as they are.
+    rearrange(&[(key3, key4), (key4, key3)], &mut configuration, 0, STANDARD);
+    assert_eq!(configuration.action(key3, 0), None);
+    assert!(!configuration.is_changed(key3, 0));
+}
+
+#[test]
+fn moves_must_give_every_control_one_action() {
+    let mut configuration = KeyboardConfiguration::new(1);
+    assert_eq!(
+        rearrange(&[(ControlId::Key(1), ControlId::Key(2))], &mut configuration, 0, STANDARD),
+        EditOutcome::Unsupported
+    );
+    // The 8890 has no knob press-and-turn.
+    let knob = ControlId::Knob(1, KnobPart::PressRotateLeft);
+    assert_eq!(
+        rearrange(&[(ControlId::Key(1), knob), (knob, ControlId::Key(1))], &mut configuration, 0, K8890),
+        EditOutcome::Unsupported
+    );
+}
+
+// Options
+
+#[test]
+fn models_are_kept_by_what_the_keyboard_tells() {
+    let usb = UsbIdentity::new(0x1189, 0x8840);
+    let models = [
+        KeyboardModel::K8890 { usb: KeyboardFamily::K8890_USB, report_id: 0 },
+        KeyboardModel::Identified { usb, identity: KeyboardIdentity::new(3, 1, 77) },
+        KeyboardModel::Unidentified { usb },
+    ];
+    let keys: Vec<String> = models.iter().map(KeyboardModel::storage_key).collect();
+    assert_eq!(keys, ["1189:8890/r0", "1189:8840/3-1-77", "1189:8840"]);
+    let parsed: Vec<_> = keys.iter().map(|key| KeyboardModel::from_storage_key(key)).collect();
+    assert_eq!(parsed, models.map(Some));
+    assert_eq!(KeyboardModel::from_storage_key("nonsense"), None);
+    assert_eq!(KeyboardModel::from_storage_key("1189:8840/3-1"), None);
+    assert_eq!(
+        KeyboardModel::new(usb, &KeyboardIdentification::new(CommandSet::Records(RecordFormat::Unidentified), None)),
+        KeyboardModel::Unidentified { usb }
+    );
+}
+
+#[test]
+fn models_are_listed_by_usb_id_then_report_ids_three_zero_two() {
+    let usb = KeyboardFamily::K8890_USB;
+    let identified =
+        KeyboardModel::Identified { usb: UsbIdentity::new(0x1189, 0x8840), identity: KeyboardIdentity::new(3, 1, 77) };
+    let mut models = vec![
+        KeyboardModel::K8890 { usb, report_id: 2 },
+        KeyboardModel::K8890 { usb, report_id: 0 },
+        KeyboardModel::K8890 { usb, report_id: 3 },
+        identified,
+    ];
+    models.sort();
+    assert_eq!(
+        models,
+        [
+            identified,
+            KeyboardModel::K8890 { usb, report_id: 3 },
+            KeyboardModel::K8890 { usb, report_id: 0 },
+            KeyboardModel::K8890 { usb, report_id: 2 },
+        ]
+    );
+}
+
+#[test]
+fn the_8890_starts_with_what_was_seen_to_work() {
+    let usb = KeyboardFamily::K8890_USB;
+    let defaults = |report_id| KeyboardOptions::defaults(&KeyboardModel::K8890 { usb, report_id });
+    assert!(defaults(3).is_on(K8890Extension::FunctionKeys));
+    assert!(!defaults(0).is_on(K8890Extension::FunctionKeys));
+    assert!(defaults(3).is_on(K8890Extension::MediaKeys));
+    assert!(!defaults(2).is_on(K8890Extension::MediaKeys));
+    assert!(defaults(2).prevents_lighting_key_repeat);
+}
+
+#[test]
+fn the_8890s_extensions_open_keys() {
+    let plain = KeyboardCapabilities::new(K8890);
+    assert!(!plain.takes(0x68));
+    assert_eq!(plain.media_keys(), &MediaKey::BASIC);
+    let all = K8890Extensions { function_keys: true, media_keys: true };
+    let opened = KeyboardCapabilities::with_extensions(K8890, all);
+    assert!(opened.takes(0x68) && opened.takes(0x73) && !opened.takes(0x74));
+    assert_eq!(opened.media_keys(), &MediaKey::ALL);
+    // Report ID 0 has codes for six media keys only; a 884x keyboard takes no extension.
+    let zero = KeyboardCapabilities::with_extensions(CommandSet::Packets { report_id: 0 }, all);
+    assert!(zero.takes(0x68));
+    assert_eq!(zero.media_keys(), &MediaKey::BASIC);
+    assert_eq!(KeyboardCapabilities::with_extensions(LEGACY, all).extensions, K8890Extensions::NONE);
+}
+
+#[test]
+fn only_keyboards_with_options_are_remembered_and_listed_in_order() {
+    let repository = Rc::new(FakeOptions::default());
+    let use_case = KeyboardOptionsUseCase::new(repository.clone());
+    let usb = UsbIdentity::new(0x1189, 0x8840);
+    use_case.remember(&KeyboardModel::Unidentified { usb });
+    use_case.remember(&KeyboardModel::K8890 { usb: KeyboardFamily::K8890_USB, report_id: 0 });
+    use_case.remember(&KeyboardModel::Identified { usb, identity: KeyboardIdentity::new(3, 1, 77) });
+    assert_eq!(repository.known.borrow().len(), 2);
+    assert_eq!(
+        use_case.known_models(),
+        [
+            KeyboardModel::Identified { usb, identity: KeyboardIdentity::new(3, 1, 77) },
+            KeyboardModel::K8890 { usb: KeyboardFamily::K8890_USB, report_id: 0 },
+        ]
+    );
 }

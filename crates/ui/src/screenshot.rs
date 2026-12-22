@@ -8,8 +8,9 @@
 //! `arrangement:6,3,1`, `layout:9add2`, `select:key:3`, `select:knob:1:press`, `modifier:super`, `press:0x06`,
 //! `tab:media`, `keys:qwerty`, `media:8`, `mouse:3`, `mode:2`, `color:255,0,0`, `layer:2`, `info`, and
 //! `action:<name>` for any of the window's actions (`device-log`, `preferences`, `about`, `allow`, `shape`, `sponsor` …),
-//! `update:<version>` for the banner of a newer version, and `wait:<ms>` for what a step started (a save) to finish
-//! before the next.
+//! `update:<version>` for the banner of a newer version, `page:<name>` for a page of the preferences shown,
+//! `choose:<key>,<key>` for the keys between two chosen with a rectangle, `typing` for typing on the keyboard, and
+//! `wait:<ms>` for what a step started (a save) to finish before the next.
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -17,7 +18,9 @@ use std::time::Duration;
 
 use adw::prelude::*;
 use gtk::glib;
-use presentation::{ControlRef, EditorTab, KeyUsage, KnobAction, MediaChoice, ModifierKey, MouseChoice, Rgb};
+use presentation::{
+    ControlRef, EditorModel, EditorTab, KeyUsage, KnobAction, LayoutPoint, MediaChoice, ModifierKey, MouseChoice, Rgb,
+};
 
 use crate::settings::Settings;
 use crate::updates::Release;
@@ -136,6 +139,17 @@ fn take(main: &MainWindow, settings: &Settings, step: &str) -> bool {
             _ => return false,
         },
         "info" => main.header.info.popup(),
+        "page" => {
+            let Some(dialog) = main.window.visible_dialog().and_downcast::<adw::PreferencesDialog>() else {
+                return false;
+            };
+            dialog.set_visible_page_name(argument);
+        }
+        "choose" => match numbers()[..] {
+            [first, last] => return choose(editor, first, last).is_some(),
+            _ => return false,
+        },
+        "typing" => editor.set_typing_keys(true),
         "update" => {
             main.show_release(&Release { version: argument.to_owned(), link: "https://example.com/".to_owned() })
         }
@@ -145,6 +159,18 @@ fn take(main: &MainWindow, settings: &Settings, step: &str) -> bool {
         _ => return false,
     }
     true
+}
+
+/// A rectangle drawn from beside the first key's top left corner to the middle of the last.
+fn choose(editor: &EditorModel, first: u8, last: u8) -> Option<()> {
+    let drawing = editor.drawing()?;
+    let rect = |number| Some(drawing.controls.iter().find(|drawn| drawn.control == ControlRef::key(number))?.rect);
+    let (start, end) = (rect(first)?, rect(last)?);
+    let end = LayoutPoint::new(end.mid_x(), end.mid_y());
+    editor.drag_began(LayoutPoint::new(start.x - start.width * 0.3, start.y - start.height * 0.3));
+    editor.drag_moved(end);
+    editor.drag_ended(end);
+    Some(())
 }
 
 fn knob_action(name: &str) -> Option<KnobAction> {

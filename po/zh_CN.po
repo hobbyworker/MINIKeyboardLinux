@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: zh_CN\n"
 
-#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+#: crates/ui/src/canvas.rs:314 crates/ui/src/names.rs:326 crates/ui/src/window.rs:464
 msgid "Simulator"
 msgstr "模拟器"
 
@@ -14,7 +14,7 @@ msgstr "模拟器"
 msgid "The keyboard reports its keys and knobs: %@"
 msgstr "键盘告知的按键和旋钮：%@"
 
-#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:187 crates/ui/src/header.rs:308
 msgid "Keys: %lld · Knobs: %lld"
 msgstr "按键 %1$lld 个 · 旋钮 %2$lld 个"
 
@@ -30,11 +30,11 @@ msgstr "实际形状也无法得知。请设置按键和旋钮的数量以及每
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "请选择与键盘相同的形状，再将其旋转到与摆放方向一致。"
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:91 crates/ui/src/window.rs:339
 msgid "Rotate"
 msgstr "旋转"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:624
 msgid "Cancel"
 msgstr "取消"
 
@@ -46,7 +46,7 @@ msgstr "完成"
 msgid "Choose the Keyboard’s Shape"
 msgstr "选择键盘形状"
 
-#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:199
 msgid "Keys"
 msgstr "按键"
 
@@ -70,177 +70,265 @@ msgstr "拷贝"
 msgid "Allow Access to the Keyboard"
 msgstr "允许访问键盘"
 
-#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+#: crates/ui/src/header.rs:54 crates/ui/src/header.rs:58 crates/ui/src/header.rs:234
 msgid "Choose a Keyboard"
 msgstr "选择键盘"
 
-#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+#: crates/ui/src/header.rs:61 crates/ui/src/header.rs:65 crates/ui/src/header.rs:267
 msgid "Keyboard Information"
 msgstr "键盘信息"
 
-#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+#: crates/ui/src/header.rs:66 crates/ui/src/header.rs:67
 msgid "Retry"
 msgstr "重试"
 
-#: crates/ui/src/header.rs:62
+#: crates/ui/src/header.rs:68
 msgid "How to Allow…"
 msgstr "如何允许…"
 
-#: crates/ui/src/header.rs:79
+#: crates/ui/src/header.rs:85
 msgid "Main Menu"
 msgstr "主菜单"
 
-#: crates/ui/src/header.rs:83
+#: crates/ui/src/header.rs:89
 msgid "Save"
 msgstr "保存"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+#: crates/ui/src/header.rs:89 crates/ui/src/window.rs:333
 msgid "Save to Keyboard"
 msgstr "保存到键盘"
 
-#: crates/ui/src/header.rs:86
+#: crates/ui/src/header.rs:92
 msgid "Read"
 msgstr "读取"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+#: crates/ui/src/header.rs:93 crates/ui/src/window.rs:333
 msgid "Read from Keyboard"
 msgstr "从键盘读取"
 
-#: crates/ui/src/header.rs:163
+#: crates/ui/src/header.rs:172
 msgid "Not Connected"
 msgstr "未连接"
 
-#: crates/ui/src/header.rs:163
+#: crates/ui/src/header.rs:172
 msgid "Connect the keyboard via USB."
 msgstr "请通过 USB 连接键盘。"
 
-#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+#: crates/ui/src/header.rs:174 crates/ui/src/names.rs:295
 msgid "Access to the keyboard is needed"
 msgstr "需要访问键盘的权限"
 
-#: crates/ui/src/header.rs:166
+#: crates/ui/src/header.rs:175
 msgid "Add the udev rule for this keyboard, then plug it in again."
 msgstr "请为此键盘添加 udev 规则，然后重新插入。"
 
-#: crates/ui/src/header.rs:168
+#: crates/ui/src/header.rs:177
 msgid "The keyboard couldn’t be opened"
 msgstr "无法打开键盘"
 
-#: crates/ui/src/header.rs:171
+#: crates/ui/src/header.rs:180
 msgid "Asking the keyboard what it is…"
 msgstr "正在询问键盘类型…"
 
-#: crates/ui/src/header.rs:172
+#: crates/ui/src/header.rs:181
 msgid "Reading…"
 msgstr "正在读取…"
 
-#: crates/ui/src/header.rs:173
+#: crates/ui/src/header.rs:182
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: crates/ui/src/header.rs:174
+#: crates/ui/src/header.rs:183
 msgid "Simulated Keyboard"
 msgstr "模拟键盘"
 
-#: crates/ui/src/header.rs:175
+#: crates/ui/src/header.rs:184
 msgid "Connected"
 msgstr "已连接"
 
-#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+#: crates/ui/src/header.rs:187 crates/ui/src/keyboards_page.rs:263 crates/ui/src/names.rs:315 crates/ui/src/names.rs:317
 msgid "%@ · %@"
 msgstr "%@ · %@"
 
-#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+#: crates/ui/src/header.rs:212 crates/ui/src/inspector.rs:147
 msgid "Layer %lld"
 msgstr "第 %lld 层"
 
-#: crates/ui/src/header.rs:278
+#: crates/ui/src/header.rs:287
 msgid "Not provided by the keyboard"
 msgstr "键盘未提供"
 
-#: crates/ui/src/header.rs:287
+#: crates/ui/src/header.rs:296
 msgid "Name"
 msgstr "名称"
 
-#: crates/ui/src/header.rs:288
+#: crates/ui/src/header.rs:297
 msgid "Manufacturer"
 msgstr "生产企业"
 
-#: crates/ui/src/header.rs:289
+#: crates/ui/src/header.rs:298
 msgid "Serial Number"
 msgstr "序列号"
 
-#: crates/ui/src/header.rs:291
+#: crates/ui/src/header.rs:300
 msgid "Chip"
 msgstr "芯片"
 
-#: crates/ui/src/header.rs:293
+#: crates/ui/src/header.rs:302
 msgid "Firmware"
 msgstr "固件"
 
-#: crates/ui/src/header.rs:304
+#: crates/ui/src/header.rs:313
 msgid "Not tested yet"
 msgstr "尚未测试"
 
-#: crates/ui/src/header.rs:319
+#: crates/ui/src/header.rs:328
 msgid "Power"
 msgstr "电源"
 
-#: crates/ui/src/header.rs:333
+#: crates/ui/src/header.rs:342
 msgid "Interfaces"
 msgstr "接口"
 
-#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:344 crates/ui/src/names.rs:153
 msgid "Configuration Channel"
 msgstr "配置通道"
 
-#: crates/ui/src/header.rs:336
+#: crates/ui/src/header.rs:345
 msgid "Commands"
 msgstr "命令集"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
-msgid "Select a key or knob."
-msgstr "请选择按键或旋钮。"
+#: crates/ui/src/header.rs:347 crates/ui/src/header.rs:364 crates/ui/src/keyboards_page.rs:213
+msgid "Communication"
+msgstr "通信方式"
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+#: crates/ui/src/inspector.rs:50 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "清除"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+#: crates/ui/src/inspector.rs:51 crates/ui/src/window.rs:337
 msgid "Clear Layer"
 msgstr "清除层"
 
-#: crates/ui/src/inspector.rs:84
+#: crates/ui/src/inspector.rs:102
+msgid "%lld keys and knobs chosen"
+msgstr "已选择 %lld 个按键和旋钮"
+
+#: crates/ui/src/inspector.rs:104
+msgid "Drag one of them to move them all. Click a key to work on it alone."
+msgstr "拖动其中一个即可全部移动。点按一个按键可单独设置它。"
+
+#: crates/ui/src/inspector.rs:107 crates/ui/src/names.rs:228 crates/ui/src/pages.rs:743
+msgid "Select a key or knob."
+msgstr "请选择按键或旋钮。"
+
+#: crates/ui/src/inspector.rs:110
+msgid "Drag a key onto another to swap them. Drag from an empty spot to choose several."
+msgstr "将一个按键拖到另一个按键上即可互换。从空白处拖动可选择多个。"
+
+#: crates/ui/src/inspector.rs:115
 msgid "Next key with %@"
 msgstr "下一个键加 %@"
 
-#: crates/ui/src/inspector.rs:97
+#: crates/ui/src/inspector.rs:128
 msgid "Unsaved changes"
 msgstr "未保存的更改"
 
-#: crates/ui/src/inspector.rs:102
+#: crates/ui/src/inspector.rs:133
 msgid "No unsaved changes"
 msgstr "没有未保存的更改"
 
-#: crates/ui/src/inspector.rs:124
+#: crates/ui/src/inspector.rs:155
 msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
 msgstr "未知 — 此键盘不会告知按键的功能。在此设置的内容会在保存时写入。"
 
-#: crates/ui/src/inspector.rs:132
+#: crates/ui/src/inspector.rs:163
 msgid "Nothing"
 msgstr "无"
 
-#: crates/ui/src/inspector.rs:163
+#: crates/ui/src/inspector.rs:194
 msgid "Waits %lld ms"
 msgstr "等待 %lld 毫秒"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:196
 msgid "%lld of %lld presses"
 msgstr "已用 %1$lld 个输入，最多 %2$lld 个"
 
-#: crates/ui/src/inspector.rs:168
+#: crates/ui/src/inspector.rs:199
 msgid "Remove Last Press"
 msgstr "删除最后一个输入"
+
+#: crates/ui/src/keyboards_page.rs:33
+msgid "Keyboards"
+msgstr "键盘"
+
+#: crates/ui/src/keyboards_page.rs:98
+msgid "Keyboards appear here once they have been connected."
+msgstr "键盘连接过一次后会显示在这里。"
+
+#: crates/ui/src/keyboards_page.rs:125
+msgid "Keyboards appear here once they have been connected. Keyboards that report the same share their options."
+msgstr "键盘连接过一次后会显示在这里。报告相同信息的键盘共用设置。"
+
+#: crates/ui/src/keyboards_page.rs:132 crates/ui/src/names.rs:150
+msgid "Keyboard"
+msgstr "键盘"
+
+#: crates/ui/src/keyboards_page.rs:151
+msgid "Firmware Workarounds"
+msgstr "固件问题规避"
+
+#: crates/ui/src/keyboards_page.rs:152
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "1189:8890 键盘在保存灯光后，按下按键时第一个字符会不停地重复（厂商软件也是如此）。开启后，应用会在保存灯光后再发送一次保存命令来防止这种情况，按键设置不会改变。关闭后，应用只发送与厂商软件相同的内容。"
+
+#: crates/ui/src/keyboards_page.rs:155
+msgid "Prevent key repeat after changing the lighting"
+msgstr "更改灯光后防止按键重复"
+
+#: crates/ui/src/keyboards_page.rs:166
+msgid "Beyond the Maker’s Software"
+msgstr "厂商软件之外的功能"
+
+#: crates/ui/src/keyboards_page.rs:167
+msgid "The maker’s software doesn’t offer these. The app sends them in the keyboard’s own form; whether the keyboard acts on them is up to its firmware."
+msgstr "厂商软件不提供这些功能。应用会按键盘的格式发送，但键盘是否执行取决于其固件。"
+
+#: crates/ui/src/keyboards_page.rs:173
+msgid "More media keys"
+msgstr "更多多媒体键"
+
+#: crates/ui/src/keyboards_page.rs:177
+msgid "Tested with report ID %lld."
+msgstr "已在报告 ID %lld 上测试。"
+
+#: crates/ui/src/keyboards_page.rs:180
+msgid "Not tested with report ID %lld — it may not work."
+msgstr "未在报告 ID %lld 上测试，不保证能正常使用。"
+
+#: crates/ui/src/keyboards_page.rs:185
+msgid "Report ID %lld: what to send for these keys isn’t known, so they can’t be added."
+msgstr "报告 ID %lld：不知道这些键要发送什么值，因此无法添加。"
+
+#: crates/ui/src/keyboards_page.rs:214
+msgid "If keys don’t read or save right, try another. While the keyboard is connected, changing this reads it again."
+msgstr "如果按键读取或保存不正确，请尝试另一种方式。键盘已连接时，更改后会立即重新读取。"
+
+#: crates/ui/src/keyboards_page.rs:258 crates/ui/src/names.rs:313 crates/ui/src/names.rs:333 crates/ui/src/names.rs:341
+msgid "Report ID %lld"
+msgstr "报告 ID %lld"
+
+#: crates/ui/src/keyboards_page.rs:260 crates/ui/src/names.rs:315
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "按键 %1$lld 个 · 旋钮 %2$lld 个 · 类型 %3$lld"
+
+#: crates/ui/src/keyboards_page.rs:265
+msgid "%@ (Simulator)"
+msgstr "%@（模拟器）"
+
+#: crates/ui/src/keyboards_page.rs:267
+msgid "%@ (Connected)"
+msgstr "%@（已连接）"
 
 #: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
@@ -250,7 +338,7 @@ msgstr "全部展开"
 msgid "No packets yet."
 msgstr "暂无数据包。"
 
-#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:340
 msgid "Device Log"
 msgstr "设备日志"
 
@@ -262,7 +350,7 @@ msgstr "数据包：%lld"
 msgid "Expand"
 msgstr "展开"
 
-#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:334
 msgid "%lld bytes"
 msgstr "%lld 字节"
 
@@ -274,497 +362,537 @@ msgstr "全部折叠"
 msgid "Collapse"
 msgstr "折叠"
 
-#: crates/ui/src/names.rs:12
+#: crates/ui/src/names.rs:13
 msgid "Key %lld"
 msgstr "按键 %lld"
 
-#: crates/ui/src/names.rs:13
+#: crates/ui/src/names.rs:14
 msgid "Knob %lld · Rotate left"
 msgstr "旋钮 %lld · 向左旋转"
 
-#: crates/ui/src/names.rs:14
+#: crates/ui/src/names.rs:15
 msgid "Knob %lld · Press"
 msgstr "旋钮 %lld · 按下"
 
-#: crates/ui/src/names.rs:15
+#: crates/ui/src/names.rs:16
 msgid "Knob %lld · Rotate right"
 msgstr "旋钮 %lld · 向右旋转"
 
-#: crates/ui/src/names.rs:16
+#: crates/ui/src/names.rs:17
 msgid "Knob %lld · Press and rotate left"
 msgstr "旋钮 %lld · 按下并向左旋转"
 
-#: crates/ui/src/names.rs:18
+#: crates/ui/src/names.rs:19
 msgid "Knob %lld · Press and rotate right"
 msgstr "旋钮 %lld · 按下并向右旋转"
 
-#: crates/ui/src/names.rs:25
+#: crates/ui/src/names.rs:26
 msgid "Play/Pause"
 msgstr "播放/暂停"
 
-#: crates/ui/src/names.rs:26
+#: crates/ui/src/names.rs:27
 msgid "Stop"
 msgstr "停止"
 
-#: crates/ui/src/names.rs:27
+#: crates/ui/src/names.rs:28
 msgid "Prev Song"
 msgstr "上一曲"
 
-#: crates/ui/src/names.rs:28
+#: crates/ui/src/names.rs:29
 msgid "Next Song"
 msgstr "下一曲"
 
-#: crates/ui/src/names.rs:29
+#: crates/ui/src/names.rs:30
 msgid "Mute"
 msgstr "静音"
 
-#: crates/ui/src/names.rs:30
+#: crates/ui/src/names.rs:31
 msgid "Volume+"
 msgstr "音量 +"
 
-#: crates/ui/src/names.rs:31
+#: crates/ui/src/names.rs:32
 msgid "Volume-"
 msgstr "音量 -"
 
-#: crates/ui/src/names.rs:32
+#: crates/ui/src/names.rs:33
 msgid "Brightness+"
 msgstr "亮度 +"
 
-#: crates/ui/src/names.rs:33
+#: crates/ui/src/names.rs:34
 msgid "Brightness-"
 msgstr "亮度 -"
 
-#: crates/ui/src/names.rs:34
+#: crates/ui/src/names.rs:35
 msgid "Bass+"
 msgstr "低音 +"
 
-#: crates/ui/src/names.rs:35
+#: crates/ui/src/names.rs:36
 msgid "Bass-"
 msgstr "低音 -"
 
-#: crates/ui/src/names.rs:36
+#: crates/ui/src/names.rs:37
 msgid "Treble+"
 msgstr "高音 +"
 
-#: crates/ui/src/names.rs:37
+#: crates/ui/src/names.rs:38
 msgid "Treble-"
 msgstr "高音 -"
 
-#: crates/ui/src/names.rs:38
+#: crates/ui/src/names.rs:39
 msgid "Media Player"
 msgstr "媒体播放器"
 
-#: crates/ui/src/names.rs:39
+#: crates/ui/src/names.rs:40
 msgid "Email"
 msgstr "电子邮件"
 
-#: crates/ui/src/names.rs:40
+#: crates/ui/src/names.rs:41
 msgid "Calculator"
 msgstr "计算器"
 
-#: crates/ui/src/names.rs:41
+#: crates/ui/src/names.rs:42
 msgid "My Computer"
 msgstr "我的电脑"
 
-#: crates/ui/src/names.rs:42
+#: crates/ui/src/names.rs:43
 msgid "Web Home"
 msgstr "网页：主页"
 
-#: crates/ui/src/names.rs:43
+#: crates/ui/src/names.rs:44
 msgid "Web Back"
 msgstr "网页：后退"
 
-#: crates/ui/src/names.rs:44
+#: crates/ui/src/names.rs:45
 msgid "Web Forward"
 msgstr "网页：前进"
 
-#: crates/ui/src/names.rs:45
+#: crates/ui/src/names.rs:46
 msgid "Web Refresh"
 msgstr "网页：刷新"
 
-#: crates/ui/src/names.rs:82
+#: crates/ui/src/names.rs:83
 msgid "Mouse Left"
 msgstr "鼠标左键"
 
-#: crates/ui/src/names.rs:83
+#: crates/ui/src/names.rs:84
 msgid "Mouse Centre"
 msgstr "鼠标中键"
 
-#: crates/ui/src/names.rs:84
+#: crates/ui/src/names.rs:85
 msgid "Mouse Right"
 msgstr "鼠标右键"
 
-#: crates/ui/src/names.rs:85
+#: crates/ui/src/names.rs:86
 msgid "Mouse wheel Up"
 msgstr "鼠标滚轮向上"
 
-#: crates/ui/src/names.rs:86
+#: crates/ui/src/names.rs:87
 msgid "Mouse wheel Down"
 msgstr "鼠标滚轮向下"
 
-#: crates/ui/src/names.rs:87
+#: crates/ui/src/names.rs:88
 msgid "Ctrl + Mouse wheel Up"
 msgstr "Ctrl + 鼠标滚轮向上"
 
-#: crates/ui/src/names.rs:88
+#: crates/ui/src/names.rs:89
 msgid "Ctrl + Mouse wheel Down"
 msgstr "Ctrl + 鼠标滚轮向下"
 
-#: crates/ui/src/names.rs:89
+#: crates/ui/src/names.rs:90
 msgid "Shift + Mouse wheel Up"
 msgstr "Shift + 鼠标滚轮向上"
 
-#: crates/ui/src/names.rs:90
+#: crates/ui/src/names.rs:91
 msgid "Shift + Mouse wheel Down"
 msgstr "Shift + 鼠标滚轮向下"
 
-#: crates/ui/src/names.rs:91
+#: crates/ui/src/names.rs:92
 msgid "Alt + Mouse wheel Up"
 msgstr "Alt + 鼠标滚轮向上"
 
-#: crates/ui/src/names.rs:92
+#: crates/ui/src/names.rs:93
 msgid "Alt + Mouse wheel Down"
 msgstr "Alt + 鼠标滚轮向下"
 
-#: crates/ui/src/names.rs:111
+#: crates/ui/src/names.rs:112
 msgid "Control"
 msgstr "Control"
 
-#: crates/ui/src/names.rs:112
+#: crates/ui/src/names.rs:113
 msgid "Alt"
 msgstr "Alt"
 
-#: crates/ui/src/names.rs:113
+#: crates/ui/src/names.rs:114
 msgid "Shift"
 msgstr "Shift"
 
-#: crates/ui/src/names.rs:114
+#: crates/ui/src/names.rs:115
 msgid "Super"
 msgstr "Super"
 
-#: crates/ui/src/names.rs:115
+#: crates/ui/src/names.rs:116
 msgid "Right Control"
 msgstr "右Control键"
 
-#: crates/ui/src/names.rs:116
+#: crates/ui/src/names.rs:117
 msgid "Right Alt"
 msgstr "右Alt键"
 
-#: crates/ui/src/names.rs:117
+#: crates/ui/src/names.rs:118
 msgid "Right Shift"
 msgstr "右Shift键"
 
-#: crates/ui/src/names.rs:118
+#: crates/ui/src/names.rs:119
 msgid "Right Super"
 msgstr "右Super键"
 
-#: crates/ui/src/names.rs:124
+#: crates/ui/src/names.rs:125
 msgid "Red"
 msgstr "红色"
 
-#: crates/ui/src/names.rs:125
+#: crates/ui/src/names.rs:126
 msgid "Orange"
 msgstr "橙色"
 
-#: crates/ui/src/names.rs:126
+#: crates/ui/src/names.rs:127
 msgid "Yellow"
 msgstr "黄色"
 
-#: crates/ui/src/names.rs:127
+#: crates/ui/src/names.rs:128
 msgid "Green"
 msgstr "绿色"
 
-#: crates/ui/src/names.rs:128
+#: crates/ui/src/names.rs:129
 msgid "Cyan"
 msgstr "青色"
 
-#: crates/ui/src/names.rs:129
+#: crates/ui/src/names.rs:130
 msgid "Blue"
 msgstr "蓝色"
 
-#: crates/ui/src/names.rs:130
+#: crates/ui/src/names.rs:131
 msgid "Purple"
 msgstr "紫色"
 
-#: crates/ui/src/names.rs:149
-msgid "Keyboard"
-msgstr "键盘"
-
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:201 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "鼠标"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+#: crates/ui/src/names.rs:152 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "多媒体"
 
-#: crates/ui/src/names.rs:153
+#: crates/ui/src/names.rs:154
 msgid "Other"
 msgstr "其他"
 
-#: crates/ui/src/names.rs:161
+#: crates/ui/src/names.rs:162
 msgid "Off"
 msgstr "关闭"
 
-#: crates/ui/src/names.rs:162
+#: crates/ui/src/names.rs:163
 msgid "Blink Last Key"
 msgstr "最后按键闪烁"
 
-#: crates/ui/src/names.rs:163
+#: crates/ui/src/names.rs:164
 msgid "Running Light"
 msgstr "流水灯"
 
-#: crates/ui/src/names.rs:164
+#: crates/ui/src/names.rs:165
 msgid "Mode %lld"
 msgstr "模式 %lld"
 
-#: crates/ui/src/names.rs:170
+#: crates/ui/src/names.rs:171
 msgid "The last key pressed keeps blinking, in a new color with each press."
 msgstr "最后按下的键持续闪烁，每按一次换一种颜色。"
 
-#: crates/ui/src/names.rs:171
+#: crates/ui/src/names.rs:172
 msgid "A light runs across the keys in order, in a new color each round."
 msgstr "灯光依次流过各键，每转一圈换一种颜色。"
 
-#: crates/ui/src/names.rs:186
+#: crates/ui/src/names.rs:187
 msgid "Letters"
 msgstr "字母"
 
-#: crates/ui/src/names.rs:187
+#: crates/ui/src/names.rs:188
 msgid "Numbers"
 msgstr "数字"
 
-#: crates/ui/src/names.rs:188
+#: crates/ui/src/names.rs:189
 msgid "Editing"
 msgstr "编辑"
 
-#: crates/ui/src/names.rs:189
+#: crates/ui/src/names.rs:190
 msgid "Symbols"
 msgstr "符号"
 
-#: crates/ui/src/names.rs:190
+#: crates/ui/src/names.rs:191
 msgid "Function Keys"
 msgstr "功能键"
 
-#: crates/ui/src/names.rs:191
+#: crates/ui/src/names.rs:192
 msgid "Navigation"
 msgstr "导航"
 
-#: crates/ui/src/names.rs:192
+#: crates/ui/src/names.rs:193
 msgid "Numpad"
 msgstr "小键盘"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:617
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+#: crates/ui/src/names.rs:203 crates/ui/src/pages.rs:734 crates/ui/src/pages.rs:746
 msgid "Delay"
 msgstr "延迟"
 
-#: crates/ui/src/names.rs:208
+#: crates/ui/src/names.rs:209
 msgid "Saved to the simulator — nothing was written to a keyboard."
 msgstr "已保存到模拟器 — 没有写入任何键盘。"
 
-#: crates/ui/src/names.rs:209
+#: crates/ui/src/names.rs:210
 msgid "Saved to the keyboard."
 msgstr "已保存到键盘。"
 
-#: crates/ui/src/names.rs:210
+#: crates/ui/src/names.rs:211
 msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
 msgstr "已保存，但重新读取后部分按键或旋钮不一致。这些更改仍保留为未保存。"
 
-#: crates/ui/src/names.rs:211
+#: crates/ui/src/names.rs:212
 msgid "Saved, but the keyboard couldn’t be read back to check."
 msgstr "已保存，但无法重新读取键盘进行核对。"
 
-#: crates/ui/src/names.rs:212
+#: crates/ui/src/names.rs:213
 msgid "Read from the keyboard."
 msgstr "已从键盘读取。"
 
-#: crates/ui/src/names.rs:213
+#: crates/ui/src/names.rs:214
 msgid "Nothing to save — no key has changed."
 msgstr "没有需要保存的内容 — 没有按键被更改。"
 
-#: crates/ui/src/names.rs:214
+#: crates/ui/src/names.rs:215
 msgid "The keyboard couldn’t be asked what it is."
 msgstr "无法询问键盘类型。"
 
-#: crates/ui/src/names.rs:215
+#: crates/ui/src/names.rs:216
 msgid "Reading from the keyboard failed."
 msgstr "从键盘读取失败。"
 
-#: crates/ui/src/names.rs:216
+#: crates/ui/src/names.rs:218
+msgid "Reading from the keyboard failed. Try changing Communication in Keyboard Information (ⓘ)."
+msgstr "从键盘读取失败。请尝试在键盘信息（ⓘ）中更改通信方式。"
+
+#: crates/ui/src/names.rs:220
 msgid "Some keys or knobs couldn’t be read. They’re shown as before."
 msgstr "部分按键或旋钮未能读取，仍按之前的内容显示。"
 
-#: crates/ui/src/names.rs:217
+#: crates/ui/src/names.rs:221
 msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
 msgstr "此键盘的固件（类型 %lld）尚未经过测试。如果按键读取或保存有误，请附上设备日志告诉我们。"
 
-#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+#: crates/ui/src/names.rs:225 crates/ui/src/names.rs:297
 msgid "Writing to the keyboard failed (%@)."
 msgstr "写入键盘失败（%@）。"
 
-#: crates/ui/src/names.rs:222
+#: crates/ui/src/names.rs:226
 msgid "The keyboard is no longer connected."
 msgstr "键盘已断开连接。"
 
-#: crates/ui/src/names.rs:223
+#: crates/ui/src/names.rs:227
 msgid "A key holds up to %lld presses."
 msgstr "每个按键最多可添加 %lld 个输入。"
 
-#: crates/ui/src/names.rs:226
+#: crates/ui/src/names.rs:229
+msgid "They can’t all be moved there."
+msgstr "无法将它们全部移到那里。"
+
+#: crates/ui/src/names.rs:230 crates/ui/src/pages.rs:371
+msgid "This keyboard doesn’t take this key."
+msgstr "此键盘无法设置该按键。"
+
+#: crates/ui/src/names.rs:232
 msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
 msgstr "仅修饰键会使该按键成为修饰键，因此不能与其他输入一起添加。"
 
-#: crates/ui/src/names.rs:228
+#: crates/ui/src/names.rs:234
 msgid "Only keys 1–%lld have a color. Select one of them."
 msgstr "只有按键 1–%lld 有颜色。请选择其中一个。"
 
-#: crates/ui/src/names.rs:229
+#: crates/ui/src/names.rs:235
 msgid "This keyboard can’t do that."
 msgstr "此键盘不支持该功能。"
 
-#: crates/ui/src/names.rs:239
+#: crates/ui/src/names.rs:245
 msgid "Media Key %@"
 msgstr "媒体键 %@"
 
-#: crates/ui/src/names.rs:248
+#: crates/ui/src/names.rs:254
 msgid "Enter"
 msgstr "Enter键"
 
-#: crates/ui/src/names.rs:249
+#: crates/ui/src/names.rs:255
 msgid "Escape"
 msgstr "Escape"
 
-#: crates/ui/src/names.rs:250
+#: crates/ui/src/names.rs:256
 msgid "Backspace"
 msgstr "退格键"
 
-#: crates/ui/src/names.rs:251
+#: crates/ui/src/names.rs:257
 msgid "Tab"
 msgstr "Tab键"
 
-#: crates/ui/src/names.rs:252
+#: crates/ui/src/names.rs:258
 msgid "Space"
 msgstr "空格键"
 
-#: crates/ui/src/names.rs:253
+#: crates/ui/src/names.rs:259
 msgid "Caps Lock"
 msgstr "大写锁定键"
 
-#: crates/ui/src/names.rs:254
+#: crates/ui/src/names.rs:260
 msgid "Menu Key"
 msgstr "菜单键"
 
-#: crates/ui/src/names.rs:255
+#: crates/ui/src/names.rs:261
 msgid "Print Screen"
 msgstr "打印屏幕"
 
-#: crates/ui/src/names.rs:256
+#: crates/ui/src/names.rs:262
 msgid "Scroll Lock"
 msgstr "Scroll Lock"
 
-#: crates/ui/src/names.rs:257
+#: crates/ui/src/names.rs:263
 msgid "Insert"
 msgstr "Insert键"
 
-#: crates/ui/src/names.rs:258
+#: crates/ui/src/names.rs:264
 msgid "Home"
 msgstr "Home键"
 
-#: crates/ui/src/names.rs:259
+#: crates/ui/src/names.rs:265
 msgid "Page Up"
 msgstr "Page Up键"
 
-#: crates/ui/src/names.rs:260
+#: crates/ui/src/names.rs:266
 msgid "Delete"
 msgstr "Delete键"
 
-#: crates/ui/src/names.rs:261
+#: crates/ui/src/names.rs:267
 msgid "End"
 msgstr "End键"
 
-#: crates/ui/src/names.rs:262
+#: crates/ui/src/names.rs:268
 msgid "Page Down"
 msgstr "Page Down键"
 
-#: crates/ui/src/names.rs:263
+#: crates/ui/src/names.rs:269
 msgid "Right Arrow"
 msgstr "右箭头"
 
-#: crates/ui/src/names.rs:264
+#: crates/ui/src/names.rs:270
 msgid "Left Arrow"
 msgstr "左箭头"
 
-#: crates/ui/src/names.rs:265
+#: crates/ui/src/names.rs:271
 msgid "Down Arrow"
 msgstr "下箭头"
 
-#: crates/ui/src/names.rs:266
+#: crates/ui/src/names.rs:272
 msgid "Up Arrow"
 msgstr "上箭头"
 
-#: crates/ui/src/names.rs:267
+#: crates/ui/src/names.rs:273
 msgid "Num Lock"
 msgstr "数字锁定键"
 
-#: crates/ui/src/names.rs:268
+#: crates/ui/src/names.rs:274
 msgid "Keypad Enter"
 msgstr "数字键盘 Enter键"
 
-#: crates/ui/src/names.rs:278
+#: crates/ui/src/names.rs:284
 msgid "Keypad %@"
 msgstr "数字键盘 %@"
 
-#: crates/ui/src/names.rs:280
+#: crates/ui/src/names.rs:286
 msgid "Non-US Key %@ %@"
 msgstr "非美式键 %1$@ %2$@"
 
-#: crates/ui/src/names.rs:287
+#: crates/ui/src/names.rs:293
 msgid "Looking for the keyboard"
 msgstr "正在查找键盘"
 
-#: crates/ui/src/names.rs:288
+#: crates/ui/src/names.rs:294
 msgid "Connected to %@, interface %lld"
 msgstr "已连接到 %1$@，接口 %2$lld"
 
-#: crates/ui/src/names.rs:290
+#: crates/ui/src/names.rs:296
 msgid "The keyboard couldn’t be opened (%@)."
 msgstr "无法打开键盘（%@）。"
 
-#: crates/ui/src/names.rs:292
+#: crates/ui/src/names.rs:298
 msgid "Simulated keyboard: %@"
 msgstr "模拟键盘：%@"
 
-#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
-msgid "Report ID %lld"
-msgstr "报告 ID %lld"
-
-#: crates/ui/src/names.rs:309
-msgid "Keys: %lld · Knobs: %lld · Type %lld"
-msgstr "按键 %1$lld 个 · 旋钮 %2$lld 个 · 类型 %3$lld"
-
-#: crates/ui/src/names.rs:322
+#: crates/ui/src/names.rs:328
 msgid "Interface %lld · %@ · %@ · %@"
 msgstr "接口 %1$lld · %2$@ · %3$@ · %4$@"
 
-#: crates/ui/src/names.rs:335
+#: crates/ui/src/names.rs:341
 msgid "8890 Packets · %@"
 msgstr "8890 数据包 · %@"
 
-#: crates/ui/src/names.rs:336
+#: crates/ui/src/names.rs:342
 msgid "884x · Standard Firmware"
 msgstr "884x · 标准固件"
 
-#: crates/ui/src/names.rs:337
+#: crates/ui/src/names.rs:343
 msgid "884x · Legacy Firmware"
 msgstr "884x · 旧版固件"
 
-#: crates/ui/src/names.rs:338
+#: crates/ui/src/names.rs:344
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · 不回应类型询问"
+
+#: crates/ui/src/names.rs:351
+msgid "Automatic"
+msgstr "自动"
+
+#: crates/ui/src/names.rs:352 crates/ui/src/names.rs:372
+msgid "Legacy"
+msgstr "旧版"
+
+#: crates/ui/src/names.rs:353 crates/ui/src/names.rs:371
+msgid "Standard"
+msgstr "标准"
+
+#: crates/ui/src/names.rs:359
+msgid "By the type the keyboard reports. A type not tested yet is asked both ways, and talked to the way it answers."
+msgstr "按照键盘报告的类型。尚未测试的类型会用两种方式询问，并使用它回应的方式通信。"
+
+#: crates/ui/src/names.rs:362
+msgid "The older format, used by keyboards that report a type below 10."
+msgstr "较旧的格式，报告类型低于 10 的键盘使用。"
+
+#: crates/ui/src/names.rs:363
+msgid "The newer format, used by keyboards that report type 10 or above."
+msgstr "较新的格式，报告类型 10 或以上的键盘使用。"
+
+#: crates/ui/src/names.rs:375
+msgid "In use: %@ — by the type the keyboard reports."
+msgstr "正在使用：%@ — 按照键盘报告的类型。"
+
+#: crates/ui/src/names.rs:376
+msgid "In use: %@ — as chosen."
+msgstr "正在使用：%@ — 按所选方式。"
+
+#: crates/ui/src/names.rs:377
+msgid "In use: %@ — the keyboard answered it."
+msgstr "正在使用：%@ — 键盘回应了这种方式。"
+
+#: crates/ui/src/names.rs:379
+msgid "In use: %@ — the keyboard answered neither way, so this is a guess."
+msgstr "正在使用：%@ — 键盘对两种方式都没有回应，这是推测的方式。"
 
 #: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
@@ -774,222 +902,230 @@ msgstr "媒体键会替换该按键原来的操作。"
 msgid "A mouse action replaces what the key did."
 msgstr "鼠标操作会替换该按键原来的操作。"
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Key Layout"
 msgstr "按键布局"
 
-#: crates/ui/src/pages.rs:190
+#: crates/ui/src/pages.rs:196
+msgid "Type on Keyboard"
+msgstr "用键盘输入"
+
+#: crates/ui/src/pages.rs:200
+msgid "Keys you press on your keyboard are added to the selected key."
+msgstr "在键盘上按下的键会添加到所选按键。"
+
+#: crates/ui/src/pages.rs:202
 msgid "Modifiers Only"
 msgstr "仅修饰键"
 
-#: crates/ui/src/pages.rs:191
+#: crates/ui/src/pages.rs:203
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "按住该按键时会按下这些修饰键，就像修饰键一样。"
 
-#: crates/ui/src/pages.rs:264
+#: crates/ui/src/pages.rs:298
+msgid "Press keys on your keyboard to add them to the selected key, with any modifiers held. Modifiers pressed alone make it a modifier key. While this is on, your keyboard’s shortcuts don’t reach the app."
+msgstr "在键盘上按键，即可连同按住的修饰键一起添加到所选按键。只按修饰键会使它成为修饰键。开启期间，键盘快捷键不会传给应用。"
+
+#: crates/ui/src/pages.rs:300
 msgid "Modifiers apply to the next key."
 msgstr "修饰键会与下一个按下的键组合。"
 
-#: crates/ui/src/pages.rs:266
+#: crates/ui/src/pages.rs:302
 msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
 msgstr "修饰键会与下一个按下的键组合。每个按键的输入和修饰键合计最多可添加 %lld 个。"
 
-#: crates/ui/src/pages.rs:271
+#: crates/ui/src/pages.rs:307
 msgid "Modifiers apply to the next key. A key holds up to %lld presses."
 msgstr "修饰键会与下一个按下的键组合。每个按键最多可添加 %lld 个输入。"
 
-#: crates/ui/src/pages.rs:335
-msgid "This keyboard doesn’t take this key."
-msgstr "此键盘无法设置该按键。"
-
-#: crates/ui/src/pages.rs:360
+#: crates/ui/src/pages.rs:396
 msgid "More Keys"
 msgstr "更多按键"
 
-#: crates/ui/src/pages.rs:377
+#: crates/ui/src/pages.rs:413
 msgid "Modifiers"
 msgstr "修饰键"
 
-#: crates/ui/src/pages.rs:396
+#: crates/ui/src/pages.rs:432
 msgid "Shift Symbols"
 msgstr "Shift 符号"
 
-#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+#: crates/ui/src/pages.rs:549 crates/ui/src/pages.rs:585
 msgid "Color"
 msgstr "颜色"
 
-#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+#: crates/ui/src/pages.rs:553 crates/ui/src/pages.rs:617
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "灯光按层分别设置，无需选择按键。"
 
-#: crates/ui/src/pages.rs:548
+#: crates/ui/src/pages.rs:584
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "请在键盘上选择按键 1–%lld 之一，然后选择颜色。"
 
-#: crates/ui/src/pages.rs:594
+#: crates/ui/src/pages.rs:630
 msgid "Effect"
 msgstr "效果"
 
-#: crates/ui/src/pages.rs:677
+#: crates/ui/src/pages.rs:713
 msgid "The selected key has no presses."
 msgstr "所选按键没有输入。"
 
-#: crates/ui/src/pages.rs:681
+#: crates/ui/src/pages.rs:717
 msgid "Press %lld"
 msgstr "输入 %lld"
 
-#: crates/ui/src/pages.rs:697
+#: crates/ui/src/pages.rs:733
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "每个输入在发送前都可以等待。请先在“按键”页给按键添加输入。"
 
-#: crates/ui/src/pages.rs:711
+#: crates/ui/src/pages.rs:747
 msgid "One wait for the whole key. Its presses stay."
 msgstr "为整个按键设置一个等待时间。按键的输入保持不变。"
 
-#: crates/ui/src/preferences.rs:30
+#: crates/ui/src/preferences.rs:33
 msgid "Language & Appearance"
 msgstr "语言与外观"
 
-#: crates/ui/src/preferences.rs:31
+#: crates/ui/src/preferences.rs:34
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "基本语言为英语。可以跟随系统语言，也可以自行选择。"
 
-#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:40 crates/ui/src/preferences.rs:52
 msgid "Follow System"
 msgstr "跟随系统"
 
-#: crates/ui/src/preferences.rs:39
+#: crates/ui/src/preferences.rs:42
 msgid "Language"
 msgstr "语言"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:52
 msgid "Light"
 msgstr "浅色"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:52
 msgid "Dark"
 msgstr "深色"
 
-#: crates/ui/src/preferences.rs:51
+#: crates/ui/src/preferences.rs:54
 msgid "Appearance"
 msgstr "外观"
 
-#: crates/ui/src/preferences.rs:62
+#: crates/ui/src/preferences.rs:65
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+#: crates/ui/src/preferences.rs:67 crates/ui/src/window.rs:344
 msgid "Preferences"
 msgstr "首选项"
 
-#: crates/ui/src/preferences.rs:66
+#: crates/ui/src/preferences.rs:71
 msgid "General"
 msgstr "通用"
 
-#: crates/ui/src/preferences.rs:69
-msgid "Prevent key repeat after changing the lighting"
-msgstr "更改灯光后防止按键重复"
-
-#: crates/ui/src/preferences.rs:77
-msgid "Firmware Workarounds"
-msgstr "固件问题规避"
-
-#: crates/ui/src/preferences.rs:78
-msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
-msgstr "1189:8890 键盘在保存灯光后，按下按键时第一个字符会不停地重复（厂商软件也是如此）。开启后，应用会在保存灯光后再发送一次保存命令来防止这种情况，按键设置不会改变。关闭后，应用只发送与厂商软件相同的内容。"
-
-#: crates/ui/src/preferences.rs:85
+#: crates/ui/src/preferences.rs:73
 msgid "Check for updates automatically"
 msgstr "自动检查更新"
 
-#: crates/ui/src/preferences.rs:130
+#: crates/ui/src/preferences.rs:119
 msgid "Language Changed"
 msgstr "语言已更改"
 
-#: crates/ui/src/preferences.rs:131
+#: crates/ui/src/preferences.rs:120
 msgid "%@ needs to relaunch to apply the change."
 msgstr "要应用更改，需要重启 %@。"
 
-#: crates/ui/src/preferences.rs:133
+#: crates/ui/src/preferences.rs:122
 msgid "Later"
 msgstr "稍后"
 
-#: crates/ui/src/preferences.rs:133
+#: crates/ui/src/preferences.rs:122
 msgid "Relaunch Now"
 msgstr "立即重启"
 
-#: crates/ui/src/sponsor.rs:76
-msgid "%@ is free. If it's been helpful, your support means a lot."
-msgstr "%@ 是免费的。如果它帮到了你，一点赞助就是很大的鼓励。"
-
-#: crates/ui/src/sponsor.rs:82
+#: crates/ui/src/sponsor.rs:62 crates/ui/src/sponsor.rs:83
 msgid "Sponsor"
 msgstr "赞助"
 
-#: crates/ui/src/sponsor.rs:103
+#: crates/ui/src/sponsor.rs:77
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "%@ 是免费的。如果它帮到了你，一点赞助就是很大的鼓励。"
+
+#: crates/ui/src/sponsor.rs:113
 msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
 msgstr "%@ — 设置小型 USB 宏键盘按键、旋钮和灯光的应用"
 
-#: crates/ui/src/window.rs:76
+#: crates/ui/src/window.rs:83
 msgid "Keys appear here once the keyboard is connected."
 msgstr "连接键盘后，按键会显示在这里。"
 
-#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+#: crates/ui/src/window.rs:97 crates/ui/src/window.rs:339
 msgid "Shape…"
 msgstr "形状…"
 
-#: crates/ui/src/window.rs:143
+#: crates/ui/src/window.rs:150
 msgid "Download"
 msgstr "下载"
 
-#: crates/ui/src/window.rs:330
+#: crates/ui/src/window.rs:337
 msgid "Clear Key"
 msgstr "清除按键"
 
-#: crates/ui/src/window.rs:339
+#: crates/ui/src/window.rs:346
 msgid "Check for Updates…"
 msgstr "检查更新…"
 
-#: crates/ui/src/window.rs:341
+#: crates/ui/src/window.rs:348
 msgid "About %@"
 msgstr "关于%@"
 
-#: crates/ui/src/window.rs:392
+#: crates/ui/src/window.rs:399
 msgid "%@ is up to date."
 msgstr "%@ 已是最新版本。"
 
-#: crates/ui/src/window.rs:393
+#: crates/ui/src/window.rs:400
 msgid "Couldn’t check for updates."
 msgstr "无法检查更新。"
 
-#: crates/ui/src/window.rs:400
+#: crates/ui/src/window.rs:407
 msgid "%1$@ %2$@ is available."
 msgstr "%1$@ %2$@ 已发布。"
 
-#: crates/ui/src/window.rs:426
+#: crates/ui/src/window.rs:433
 msgid "Keyboard on USB"
 msgstr "USB 上的键盘"
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:615
+msgid "Read the Keyboard Again?"
+msgstr "要重新读取键盘吗？"
+
+#: crates/ui/src/window.rs:616
+msgid "Changing how the app talks to the keyboard reads it again. Changes you haven’t saved will be lost."
+msgstr "更改通信方式会重新读取键盘。未保存的更改将会丢失。"
+
+#: crates/ui/src/window.rs:619
+msgid "Read Again"
+msgstr "重新读取"
+
+#: crates/ui/src/window.rs:621
 msgid "Switch Keyboards?"
 msgstr "要切换键盘吗？"
 
-#: crates/ui/src/window.rs:589
+#: crates/ui/src/window.rs:621
 msgid "Changes you haven’t saved will be lost."
 msgstr "未保存的更改将会丢失。"
 
-#: crates/ui/src/window.rs:591
+#: crates/ui/src/window.rs:621
 msgid "Switch"
 msgstr "切换"
 
-#: crates/ui/src/window.rs:627
+#: crates/ui/src/window.rs:661
 msgid "Simulator in use"
 msgstr "正在使用模拟器"
 
-#: crates/ui/src/window.rs:630
+#: crates/ui/src/window.rs:664
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "这不是真实的键盘。在这里保存的内容不会写入任何键盘。"
 
-#: crates/ui/src/window.rs:638
+#: crates/ui/src/window.rs:672
 msgid "Back to the Keyboard on USB"
 msgstr "返回 USB 上的键盘"

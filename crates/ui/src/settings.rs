@@ -27,24 +27,17 @@ pub struct Choices {
     pub key_arrangement: Option<String>,
     /// Whether a build with an update feed looks at it by itself — at launch and once a day.
     pub check_for_updates: bool,
-    /// Whether the 1189:8890's lighting save ends with the save that stops its key repeat (the vendor's tool doesn't
-    /// send it).
-    pub prevent_lighting_key_repeat: bool,
 }
 
 impl Default for Choices {
     fn default() -> Self {
-        Self {
-            language: None,
-            appearance: Appearance::default(),
-            key_arrangement: None,
-            check_for_updates: true,
-            prevent_lighting_key_repeat: true,
-        }
+        Self { language: None, appearance: Appearance::default(), key_arrangement: None, check_for_updates: true }
     }
 }
 
-/// The choices, read once and written on every change.
+/// The choices, read once and written on every change. The file also keeps what the data layer keeps there — each
+/// keyboard's options, and before 1.3.0 the 8890's workaround (`prevent_lighting_key_repeat`) — so a write changes only
+/// the choices' own keys.
 #[derive(Debug)]
 pub struct Settings {
     path: PathBuf,
@@ -65,7 +58,11 @@ impl Settings {
 
     pub fn update(&self, change: impl FnOnce(&mut Choices)) {
         change(&mut self.choices.borrow_mut());
-        let Ok(json) = serde_json::to_vec_pretty(&*self.choices.borrow()) else { return };
+        let Ok(serde_json::Value::Object(choices)) = serde_json::to_value(&*self.choices.borrow()) else { return };
+        let mut all: serde_json::Map<String, serde_json::Value> =
+            fs::read(&self.path).ok().and_then(|bytes| serde_json::from_slice(&bytes).ok()).unwrap_or_default();
+        all.extend(choices);
+        let Ok(json) = serde_json::to_vec_pretty(&all) else { return };
         if let Some(directory) = self.path.parent() {
             let _ = fs::create_dir_all(directory);
         }

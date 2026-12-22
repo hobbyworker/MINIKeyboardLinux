@@ -5,10 +5,13 @@
 //! A fork gives its own through the build's environment — `MINIKEYBOARD_APP_ID`, `MINIKEYBOARD_APP_NAME` and the
 //! rest below.
 
+use std::cell::RefCell;
 use std::path::PathBuf;
-use std::rc::Rc;
+use std::rc::{Rc, Weak};
 
-use domain::ports::{KeyboardConnectionRepository, KeyboardDeviceRepository, LayoutProfileRepository};
+use domain::ports::{
+    KeyboardConnectionRepository, KeyboardDeviceRepository, KeyboardOptionsRepository, LayoutProfileRepository,
+};
 use domain::usecases::*;
 use presentation::{DeviceLogModel, EditorDependencies, EditorModel};
 use ui::{AppInfo, Launch, SponsorLinks};
@@ -71,10 +74,15 @@ fn main() -> gtk::glib::ExitCode {
     let log = datalayer::DeviceLogStore::new();
     let profiles: Rc<dyn LayoutProfileRepository> =
         Rc::new(datalayer::FileLayoutProfiles::new(config.join("layouts.json")));
-    // Preferences ▸ General ▸ Firmware Workarounds, asked at every write.
+    // Each keyboard's options, in the same file as the interface's choices.
+    let options: Rc<dyn KeyboardOptionsRepository> =
+        Rc::new(datalayer::FileKeyboardOptions::new(launch.settings_path.clone()));
+    // Preferences ▸ Keyboards ▸ the 1189:8890's Firmware Workarounds, for the keyboard connected — asked at every
+    // write, of the editor made below.
+    let editor_cell: Rc<RefCell<Weak<EditorModel>>> = Rc::default();
     let prevents_lighting_key_repeat: Rc<dyn Fn() -> bool> = {
-        let settings = settings.clone();
-        Rc::new(move || settings.choices().prevent_lighting_key_repeat)
+        let editor = editor_cell.clone();
+        Rc::new(move || editor.borrow().upgrade().is_none_or(|editor| editor.prevents_lighting_key_repeat()))
     };
     let (connection, device, keyboard_source) =
         connect(&log, config.join("selected-keyboard"), prevents_lighting_key_repeat);
@@ -82,7 +90,7 @@ fn main() -> gtk::glib::ExitCode {
     let editor = EditorModel::new(EditorDependencies {
         observe_connection: ObserveConnectionUseCase::new(connection.clone()),
         retry_connection: RetryConnectionUseCase::new(connection.clone()),
-        identify_keyboard: IdentifyKeyboardUseCase::new(device.clone()),
+        identify_keyboard: IdentifyKeyboardUseCase::new(device.clone()).with_options(options.clone()),
         resolve_layout: ResolveLayoutUseCase::new(profiles.clone()),
         choose_layout: ChooseLayoutUseCase::new(profiles),
         read_keyboard: ReadKeyboardUseCase::new(device.clone()),
@@ -92,7 +100,9 @@ fn main() -> gtk::glib::ExitCode {
             ObserveAttachedKeyboardsUseCase::new(connection.clone()),
             SelectKeyboardUseCase::new(connection),
         )),
+        keyboard_options: Some(KeyboardOptionsUseCase::new(options)),
     });
+    *editor_cell.borrow_mut() = Rc::downgrade(&editor);
     // A debug build given MINIKEYBOARD_COUNT_SIMULATOR_SAVES=1 counts the simulator's saves too — for trying what a build
     // does after a save without a keyboard.
     if cfg!(debug_assertions) && std::env::var("MINIKEYBOARD_COUNT_SIMULATOR_SAVES").as_deref() == Ok("1") {

@@ -113,16 +113,37 @@ pub enum SimulatedKind {
 pub struct SimulatedModel {
     pub usb: UsbIdentity,
     pub kind: SimulatedKind,
+    /// The records a keyboard that answers identification reads and writes in, when its type says otherwise — a
+    /// legacy firmware that answers 77. A legacy firmware answers no read in the standard format, a standard one part
+    /// of a legacy read.
+    pub firmware: Option<RecordFormat>,
 }
 
 impl SimulatedModel {
+    pub const fn new(usb: UsbIdentity, kind: SimulatedKind) -> Self {
+        Self { usb, kind, firmware: None }
+    }
+
     pub fn id(&self) -> String {
         match self.kind {
             SimulatedKind::K8890 { report_id } => format!("8890-{report_id}"),
             SimulatedKind::Identified(identity) => {
-                format!("{}-{}-{}-{}", self.usb, identity.key_count, identity.knob_count, identity.kind)
+                let firmware = match self.firmware {
+                    Some(RecordFormat::Legacy) => "-legacy",
+                    Some(RecordFormat::Standard) => "-standard",
+                    _ => "",
+                };
+                format!("{}-{}-{}-{}{firmware}", self.usb, identity.key_count, identity.knob_count, identity.kind)
             }
             SimulatedKind::Unidentified => format!("{}-unidentified", self.usb),
+        }
+    }
+
+    /// The records it takes, for a keyboard that answers identification.
+    pub fn record_format(&self) -> Option<RecordFormat> {
+        match self.kind {
+            SimulatedKind::Identified(identity) => Some(self.firmware.unwrap_or(identity.record_format())),
+            _ => None,
         }
     }
 
@@ -130,17 +151,23 @@ impl SimulatedModel {
         KeyboardFamily::of(self.usb).unwrap_or(KeyboardFamily::K884x)
     }
 
-    /// The 8890 on each report ID, then every layout a 884x keyboard can be identified as on each format,
-    /// then a 884x keyboard that doesn't answer.
+    /// The 8890 on each report ID, then every layout a 884x keyboard can be identified as on each format, a
+    /// keyboard whose type points at the wrong format, then a 884x keyboard that doesn't answer.
     pub fn all() -> Vec<Self> {
         let mut models: Vec<Self> = [3, 0, 2]
             .into_iter()
-            .map(|report_id| Self { usb: KeyboardFamily::K8890_USB, kind: SimulatedKind::K8890 { report_id } })
+            .map(|report_id| Self::new(KeyboardFamily::K8890_USB, SimulatedKind::K8890 { report_id }))
             .collect();
         for format in [RecordFormat::Standard, RecordFormat::Legacy] {
             models.extend(KeyboardLayout::all().iter().filter_map(|layout| Self::identified_as(layout, format)));
         }
-        models.push(Self { usb: UsbIdentity::new(0x1189, 0x8840), kind: SimulatedKind::Unidentified });
+        // A 1189:8840 of three keys and a knob that answers type 77 but reads and writes legacy records.
+        models.push(Self {
+            usb: UsbIdentity::new(0x1189, 0x8840),
+            kind: SimulatedKind::Identified(KeyboardIdentity::new(3, 1, 77)),
+            firmware: Some(RecordFormat::Legacy),
+        });
+        models.push(Self::new(UsbIdentity::new(0x1189, 0x8840), SimulatedKind::Unidentified));
         models
     }
 
@@ -160,7 +187,7 @@ impl SimulatedModel {
             (KeyboardLayout::identified_id(&identity, product_id) == layout.id).then(|| {
                 // 8851 under 514C, the vendor every build of the cross-platform app looks for it under.
                 let vendor = if product_id == 0x8851 { 0x514C } else { 0x1189 };
-                Self { usb: UsbIdentity::new(vendor, product_id), kind: SimulatedKind::Identified(identity) }
+                Self::new(UsbIdentity::new(vendor, product_id), SimulatedKind::Identified(identity))
             })
         })
     }

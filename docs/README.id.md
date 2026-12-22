@@ -141,12 +141,19 @@ diterima.
    letak aplikasi produsen, atau untuk `1189:8890`, jumlah tombol, tombol per baris, dan kenop — serta arah posisinya
    di depan Anda. Aplikasi mengingatnya untuk setiap ID USB. Nanti Anda bisa mengubahnya dengan **Bentuk…** dan
    **Putar** (Ctrl+T). Papan ketik yang sudah memberi tahu bentuknya hanya bisa diputar.
-3. Pilih lapisan, lalu pilih tombol atau tindakan kenop pada gambar papan ketik.
+3. Pilih lapisan, lalu pilih tombol atau tindakan kenop pada gambar papan ketik. Seret tombol atau tindakan kenop ke
+   yang lain untuk menukar keduanya. Seret dari tempat kosong untuk memilih beberapa, lalu seret salah satunya untuk
+   memindahkan semuanya.
 4. Berikan tindakannya.
    - **Tombol** — tahan tombol pengubah (Ctrl, Alt, Shift, Super, dan yang di sisi kanan), lalu klik tombol. Setiap
      klik menambahkan satu tekanan. **Hanya pengubah** menjadikan tombol itu sebagai tombol pengubah. **QWERTY**
      menata tombol seperti pada papan ketik ukuran penuh, sedangkan **ABC** menatanya per kelompok. Hanya tombol yang
      diterima papan ketik yang bisa diklik.
+   - **Ketik di Papan Ketik**, di samping **QWERTY** dan **ABC** — tekan tombol di papan ketik Anda sendiri, alih-alih
+     mengekliknya. Pengubah yang ditahan ikut masuk, dan pengubah saja menjadikan tombol itu sebagai tombol pengubah.
+     Selama aktif, pintasan masuk ke tombol, bukan ke aplikasi. Di Wayland, Super, Alt+Tab, dan pintasan desktop
+     lainnya juga masuk ke tombol — GNOME bertanya pada kali pertama, dan Super+Esc mengembalikannya. Di X11, semuanya
+     tetap dipakai desktop.
    - **Multimedia**, **Tetikus** — menggantikan tindakan tombol sebelumnya.
    - **LED** — pencahayaan lapisan. Pada firmware baru, pilih salah satu tombol 1–16 untuk memberinya warna.
    - **Tunda** — pada firmware yang menyimpan tunda.
@@ -157,11 +164,24 @@ Di **Preferensi** (Ctrl+,), Anda memilih bahasa antarmuka (salah satu dari 22 ba
 tampilan terang atau gelap. Pada build yang punya feed pembaruan, halaman Umum-nya berisi pemeriksaan pembaruan
 otomatis. Di **Mengenai MINIKeyboard**, Anda bisa melihat versi dan lisensi sumber terbuka.
 
-Di **Preferensi ▸ Umum ▸ Penanganan bug firmware**, **Cegah pengulangan tombol setelah mengubah pencahayaan** aktif
-secara bawaan. Firmware `1189:8890` mengulang karakter pertama sebuah tombol tanpa henti setelah pencahayaannya
+**Preferensi ▸ Papan Ketik** berisi opsi untuk setiap papan ketik yang pernah Anda sambungkan. Papan ketik yang
+melaporkan hal yang sama berbagi opsi.
+
+Di **Preferensi ▸ Papan Ketik ▸ Penanganan bug firmware**, **Cegah pengulangan tombol setelah mengubah pencahayaan**
+aktif secara bawaan. Firmware `1189:8890` mengulang karakter pertama sebuah tombol tanpa henti setelah pencahayaannya
 disimpan (perangkat lunak pabrikannya juga begitu), jadi aplikasi mengirim satu perintah simpan lagi, tanpa tombol,
 setelah pencahayaan. Jika dinonaktifkan, aplikasi hanya mengirim hal yang sama dengan perangkat lunak pabrikan. Papan
 ketik ini juga melupakan pencahayaannya saat dicabut.
+
+Untuk `1189:8890`, **F13–F24** dan **Tombol multimedia lainnya** menambahkan tombol yang tidak disediakan perangkat
+lunak pabrikan. Keduanya sudah diuji pada papan ketik dengan ID laporan 3, dan di sana aktif sejak awal. Dengan ID
+laporan 0 atau 2, F13–F24 belum diuji dan awalnya nonaktif, sedangkan tombol multimedia lainnya tidak bisa
+ditambahkan.
+
+Untuk papan ketik yang melaporkan jenisnya, **Komunikasi** menentukan cara aplikasi berkomunikasi dengannya.
+**Otomatis** mengikuti jenis yang dilaporkan dan menanyai jenis yang belum diuji dengan kedua cara; **Lama** dan
+**Standar** menetapkan salah satunya. Jika tombol tidak terbaca atau tersimpan dengan benar, coba pilihan lain. Opsi
+ini juga ada di **Informasi papan ketik** (ⓘ).
 
 ## Struktur
 
@@ -193,7 +213,7 @@ Standarnya adalah nol peringatan. Peringatan diperbaiki, bukan dimatikan.
 - Hanya satu papan ketik yang dibuka dalam satu waktu. Jika beberapa papan ketik tercolok, tombol di samping status
   sambungan memilih yang mana; aplikasi membuka yang terakhir dipilih, atau jika tidak ada, yang pertama ditemukan —
   `1189:8890` didahulukan.
-- Gerakan dan seret tetikus tidak tersedia.
+- Tombol tidak bisa diatur untuk menggerakkan tetikus atau menyeret.
 
 ## Lisensi
 

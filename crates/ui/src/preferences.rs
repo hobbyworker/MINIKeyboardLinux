@@ -1,12 +1,14 @@
-//! Preferences — what the app sends a keyboard and the automatic update check (in a build with a feed), the interface
-//! language, and light or dark, and Sponsor in a build with it — and About.
+//! Preferences — the automatic update check (in a build with a feed), each keyboard's options, the interface language,
+//! and light or dark, and Sponsor in a build with it — and About.
 
 use std::rc::Rc;
 
 use adw::prelude::*;
+use presentation::EditorModel;
 
 use crate::AppInfo;
 use crate::i18n::{t, tf};
+use crate::keyboards_page::keyboards_page;
 use crate::settings::{Appearance, LANGUAGES, Settings};
 use crate::sponsor::Sponsor;
 
@@ -23,6 +25,7 @@ pub fn preferences_dialog(
     settings: &Rc<Settings>,
     app: &AppInfo,
     window: &adw::ApplicationWindow,
+    editor: &Rc<EditorModel>,
     sponsor: Option<&Sponsor>,
 ) -> adw::PreferencesDialog {
     let choices = settings.choices();
@@ -62,25 +65,10 @@ pub fn preferences_dialog(
     let page = adw::PreferencesPage::builder().title(t("UI")).icon_name("applications-graphics-symbolic").build();
     page.add(&group);
     let dialog = adw::PreferencesDialog::builder().title(t("Preferences")).build();
-    // General: what the app sends a keyboard, and the update check in a build with a feed (as the macOS app does).
-    let general = adw::PreferencesPage::builder().title(t("General")).icon_name("emblem-system-symbolic").build();
-    {
-        let repeat = adw::SwitchRow::builder()
-            .title(t("Prevent key repeat after changing the lighting"))
-            .active(choices.prevent_lighting_key_repeat)
-            .build();
-        let settings = settings.clone();
-        repeat.connect_active_notify(move |row| {
-            settings.update(|choices| choices.prevent_lighting_key_repeat = row.is_active());
-        });
-        let workarounds = adw::PreferencesGroup::builder()
-            .title(gtk::glib::markup_escape_text(&t("Firmware Workarounds")))
-            .description(gtk::glib::markup_escape_text(&t("After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends.")))
-            .build();
-        workarounds.add(&repeat);
-        general.add(&workarounds);
-    }
+    // General: the update check, in a build with a feed (as the macOS app does) — a build without one has no General.
+    // Then Keyboards, each keyboard's options, as the macOS app has them after General.
     if app.update_feed.is_some() {
+        let general = adw::PreferencesPage::builder().title(t("General")).icon_name("emblem-system-symbolic").build();
         let check = adw::SwitchRow::builder()
             .title(t("Check for updates automatically"))
             .active(choices.check_for_updates)
@@ -90,8 +78,9 @@ pub fn preferences_dialog(
         let updates = adw::PreferencesGroup::new();
         updates.add(&check);
         general.add(&updates);
+        dialog.add(&general);
     }
-    dialog.add(&general);
+    dialog.add(&keyboards_page(editor));
     dialog.add(&page);
     // Sponsor after the others, as the macOS app has it after General and UI.
     if let Some(sponsor) = sponsor {

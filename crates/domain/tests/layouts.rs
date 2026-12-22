@@ -89,10 +89,8 @@ fn keyboard(product: u16, family: KeyboardFamily) -> ConnectedKeyboard {
 
 #[test]
 fn an_identified_keyboard_gets_its_layout() {
-    let identification = KeyboardIdentification {
-        commands: CommandSet::Records(RecordFormat::Standard),
-        identity: Some(KeyboardIdentity::new(9, 2, 10)),
-    };
+    let identification =
+        KeyboardIdentification::new(CommandSet::Records(RecordFormat::Standard), Some(KeyboardIdentity::new(9, 2, 10)));
     let resolved = ResolveLayoutUseCase::new(Rc::new(Profiles::default()))
         .execute(&keyboard(0x8840, KeyboardFamily::K884x), &identification);
     assert_eq!(resolved.layout.id, "9add2");
@@ -107,7 +105,7 @@ fn an_identified_keyboard_gets_its_layout() {
 fn the_8890_is_arranged() {
     let profiles = Rc::new(Profiles::default());
     let keyboard = keyboard(0x8890, KeyboardFamily::K8890);
-    let identification = KeyboardIdentification { commands: CommandSet::Packets { report_id: 3 }, identity: None };
+    let identification = KeyboardIdentification::new(CommandSet::Packets { report_id: 3 }, None);
     let resolve = ResolveLayoutUseCase::new(profiles.clone());
     let choose = ChooseLayoutUseCase::new(profiles.clone());
     let resolved = resolve.execute(&keyboard, &identification);
@@ -136,8 +134,7 @@ fn the_8890_is_arranged() {
 
 #[test]
 fn an_unidentified_keyboard_may_have_any_layout() {
-    let identification =
-        KeyboardIdentification { commands: CommandSet::Records(RecordFormat::Unidentified), identity: None };
+    let identification = KeyboardIdentification::new(CommandSet::Records(RecordFormat::Unidentified), None);
     let resolved = ResolveLayoutUseCase::new(Rc::new(Profiles::default()))
         .execute(&keyboard(0x8840, KeyboardFamily::K884x), &identification);
     assert_eq!(resolved.choices.len(), 26);
@@ -150,10 +147,8 @@ fn an_unidentified_keyboard_may_have_any_layout() {
 fn an_identified_layout_only_turns() {
     let profiles = Rc::new(Profiles::default());
     let keyboard = keyboard(0x8840, KeyboardFamily::K884x);
-    let identification = KeyboardIdentification {
-        commands: CommandSet::Records(RecordFormat::Legacy),
-        identity: Some(KeyboardIdentity::new(6, 1, 0)),
-    };
+    let identification =
+        KeyboardIdentification::new(CommandSet::Records(RecordFormat::Legacy), Some(KeyboardIdentity::new(6, 1, 0)));
     let resolve = ResolveLayoutUseCase::new(profiles.clone());
     let resolved = resolve.execute(&keyboard, &identification);
     let other = KeyboardLayout::named("12add0").unwrap();

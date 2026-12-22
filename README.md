@@ -131,11 +131,16 @@ every answer.
    for the `1189:8890` its keys, keys per row and knobs — and how it sits in front of you. The app remembers both
    for that USB ID. **Shape…** and **Rotate** (Ctrl+T) change them later; a keyboard that said its shape only
    turns.
-3. Pick a layer, then the key or knob action on the keyboard.
+3. Pick a layer, then the key or knob action on the keyboard. Drag a key or knob action onto another to swap the
+   two. Drag from an empty spot to choose several, then drag one of them to move them all.
 4. Give it an action:
    - **Keys** — hold modifiers (Ctrl, Alt, Shift, Super, and the right-hand ones), then click keys; each click adds
      a press. **Modifiers Only** turns the key into a modifier key. **QWERTY** lays the keys out as on a full-size
      keyboard, **ABC** in groups; only the keys the keyboard takes can be clicked.
+   - **Type on Keyboard**, beside **QWERTY** and **ABC** — press keys on your own keyboard instead of clicking them.
+     Modifiers held go along, and modifiers pressed alone make it a modifier key. While it is on, shortcuts go to
+     the key, not to the app. On Wayland, so do Super, Alt+Tab and the desktop's other shortcuts — GNOME asks the
+     first time, and Super+Esc gives them back. On X11 they stay with the desktop.
    - **Multimedia**, **Mouse** — replace what the key did.
    - **LED** — the layer's lights; on newer firmware, select one of keys 1–16 to give it a colour.
    - **Delay** — on firmware that keeps waits.
@@ -145,10 +150,21 @@ every answer.
 build with an update feed, its General page has the automatic update check. **About MINIKeyboard** has the
 version and the open source licenses.
 
-**Preferences ▸ General ▸ Firmware Workarounds** has **Prevent key repeat after changing the lighting**, on by
+**Preferences ▸ Keyboards** has options for each keyboard you have connected. Keyboards that report the same share
+them.
+
+**Preferences ▸ Keyboards ▸ Firmware Workarounds** has **Prevent key repeat after changing the lighting**, on by
 default. After its lighting is saved, the `1189:8890`'s firmware repeats a key's first stroke without end — its
 maker's software does the same — so the app sends one more save, with no key in it, after the lighting. Off, the app
 sends just what the maker's software sends. That keyboard also forgets its lighting when it's unplugged.
+
+For the `1189:8890`, **F13–F24** and **More media keys** add keys its maker's software doesn't offer. They have been
+tried on a keyboard with report ID 3, where they are on from the start. With report ID 0 or 2, F13–F24 haven't been
+tried and start off, and the other media keys can't be added.
+
+For a keyboard that says what it is, **Communication** sets how the app talks to it. **Automatic** goes by the type
+the keyboard reports, and asks a type not tried yet in both ways; **Legacy** and **Standard** fix one of them. If
+keys don't read or save right, try another. It is in **Keyboard Information** (ⓘ) too.
 
 ## Structure
 
@@ -178,7 +194,7 @@ Zero warnings is the bar. Warnings are fixed, not switched off.
   what was set in it.
 - One keyboard is open at a time. With several plugged in, the button beside the connection status chooses which; the
   app opens the one chosen last time, or else the first it finds, a `1189:8890` first.
-- Mouse movement and dragging are not offered.
+- A key can't be set to move the mouse or to drag.
 
 ## License
 

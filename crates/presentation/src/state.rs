@@ -2,6 +2,7 @@ use std::time::Duration;
 
 use domain::{KeyMacro, KeyStroke, Modifiers};
 
+use crate::options::CommunicationChoice;
 use crate::tables::KeyUsage;
 
 /// The pages of actions a key can be given.
@@ -33,6 +34,8 @@ pub enum PendingSwitch {
     Keyboard(String),
     /// A simulated keyboard by its ID, or `None` for the keyboard on USB.
     Simulator(Option<String>),
+    /// Another way of talking to the connected keyboard — it is read again.
+    Communication(CommunicationChoice),
 }
 
 /// A message that comes and goes.
@@ -50,6 +53,9 @@ pub enum Notice {
     NothingToSave,
     IdentifyFailed,
     ReadFailed,
+    /// Reading failed, or came back short, in a format the keyboard may not take — the user's choice, or a guess it
+    /// answered no read in: Keyboard Information has the way to change it.
+    ReadFailedTryOtherFormat,
     /// Read, but some controls' answers didn't come; they show what they showed before.
     ReadIncomplete,
     /// The keyboard answered with a type the app doesn't know — this one.
@@ -59,6 +65,10 @@ pub enum Notice {
     KeyboardGone,
     Full(usize),
     SelectControlFirst,
+    /// The controls dragged don't all land on controls of the keyboard there.
+    CannotMoveThere,
+    /// A key typed on the computer's keyboard that the keyboard isn't given, or that the app has no usage for.
+    KeyNotTaken,
     ModifiersOnlyAlone,
     NeedsColorKey(usize),
     Unsupported,
@@ -72,7 +82,7 @@ impl Notice {
     /// How long it stays.
     pub fn lifetime(self) -> Duration {
         match self {
-            Self::UntestedFirmware(_) => Duration::from_secs(10),
+            Self::UntestedFirmware(_) | Self::ReadFailedTryOtherFormat => Duration::from_secs(10),
             _ if self.is_error() => Duration::from_secs(6),
             Self::Saved { simulated: true } => Duration::from_secs(4),
             _ => Duration::from_millis(2500),

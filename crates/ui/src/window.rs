@@ -4,10 +4,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gtk::{gio, glib};
-use presentation::{DeviceLogModel, EditorModel, SimulatorChoice, SimulatorGroup};
+use gtk::{gdk, gio, glib};
+use presentation::{DeviceLogModel, EditorModel, PendingSwitch, SimulatorChoice, SimulatorGroup};
 
-use crate::canvas::KeyboardCanvas;
+use crate::canvas::{CanvasDragEvent, KeyboardCanvas};
 use crate::dialogs::{LayoutDialog, permission_dialog};
 use crate::header::Header;
 use crate::i18n::{t, tf};
@@ -49,6 +49,8 @@ pub struct MainWindow {
     simulator: RefCell<Option<gio::SimpleAction>>,
     /// Preferences ▸ Sponsor and the ♥ that opens it, in a build with them (`sponsor.rs`).
     sponsor: Option<Rc<Sponsor>>,
+    /// Whether the desktop's own shortcuts come to the window now ([`sync_system_shortcuts`]).
+    shortcuts_inhibited: Rc<Cell<bool>>,
 }
 
 impl MainWindow {
@@ -68,6 +70,15 @@ impl MainWindow {
         {
             let editor = editor.clone();
             canvas.connect_select(move |control| editor.select(control));
+        }
+        {
+            let editor = editor.clone();
+            canvas.connect_drag(move |event| match event {
+                CanvasDragEvent::Began(point) => editor.drag_began(point),
+                CanvasDragEvent::Moved(point) => editor.drag_moved(point),
+                CanvasDragEvent::Ended(point) => editor.drag_ended(point),
+                CanvasDragEvent::Cancelled => editor.drag_cancelled(),
+            });
         }
         let empty = adw::StatusPage::builder()
             .icon_name("input-keyboard-symbolic")
@@ -182,8 +193,10 @@ impl MainWindow {
             actions: RefCell::default(),
             simulator: RefCell::default(),
             sponsor,
+            shortcuts_inhibited: Rc::default(),
         });
         main.install_actions(app, info, settings.clone(), log);
+        main.capture_typed_keys();
         main.watch_for_updates(info, settings);
         {
             let (window, link) = (main.window.clone(), main.release_link.clone());
@@ -267,22 +280,22 @@ impl MainWindow {
         }
         {
             let (window, settings, info) = (self.window.clone(), settings.clone(), info.clone());
-            let sponsor = self.sponsor.clone();
+            let (sponsor, editor) = (self.sponsor.clone(), editor.clone());
             add(
                 "preferences",
                 Box::new(move || {
-                    preferences_dialog(&settings, &info, &window, sponsor.as_deref()).present(Some(&window))
+                    preferences_dialog(&settings, &info, &window, &editor, sponsor.as_deref()).present(Some(&window))
                 }),
             );
         }
         if self.sponsor.is_some() {
             // Preferences on its Sponsor page — where the ♥ leads (`sponsor.rs`).
             let (window, settings, info) = (self.window.clone(), settings.clone(), info.clone());
-            let sponsor = self.sponsor.clone();
+            let (sponsor, editor) = (self.sponsor.clone(), editor.clone());
             add(
                 "sponsor",
                 Box::new(move || {
-                    let dialog = preferences_dialog(&settings, &info, &window, sponsor.as_deref());
+                    let dialog = preferences_dialog(&settings, &info, &window, &editor, sponsor.as_deref());
                     dialog.set_visible_page_name(sponsor::PAGE);
                     dialog.present(Some(&window));
                 }),
@@ -455,6 +468,51 @@ impl MainWindow {
         outer
     }
 
+    /// While Type on Keyboard is on, the keys pressed in the window go to the editor — shortcuts included, so Ctrl+S can
+    /// be typed into a key — instead of to the window. Not while a dialog or a popover is open in it, whose keys come
+    /// through the window too ([`takes_typed_keys`]). Repeats of a key held down are dropped; leaving the window lets go
+    /// of whatever was held.
+    fn capture_typed_keys(&self) {
+        let keys = gtk::EventControllerKey::new();
+        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let down: Rc<RefCell<Vec<u32>>> = Rc::default();
+        {
+            let (editor, down) = (self.editor.clone(), down.clone());
+            let window = self.window.downgrade();
+            keys.connect_key_pressed(move |_, _, keycode, _| {
+                if !window.upgrade().is_some_and(|window| takes_typed_keys(&window, &editor)) {
+                    return glib::Propagation::Proceed;
+                }
+                if !down.borrow().contains(&keycode) {
+                    down.borrow_mut().push(keycode);
+                    editor.typed_key_down(keycode);
+                }
+                glib::Propagation::Stop
+            });
+        }
+        {
+            let (editor, down) = (self.editor.clone(), down.clone());
+            keys.connect_key_released(move |_, _, keycode, _| {
+                down.borrow_mut().retain(|held| *held != keycode);
+                editor.typed_key_up(keycode);
+            });
+        }
+        self.window.add_controller(keys);
+        let (editor, inhibited) = (self.editor.clone(), self.shortcuts_inhibited.clone());
+        self.window.connect_is_active_notify(move |window| {
+            if !window.is_active() {
+                down.borrow_mut().clear();
+                editor.typing_interrupted();
+            }
+            sync_system_shortcuts(window, &editor, &inhibited);
+        });
+        // A dialog or a popover opening or closing changes whose keys they are.
+        let (editor, inhibited) = (self.editor.clone(), self.shortcuts_inhibited.clone());
+        self.window.connect_visible_dialog_notify(move |window| sync_system_shortcuts(window, &editor, &inhibited));
+        let (editor, inhibited) = (self.editor.clone(), self.shortcuts_inhibited.clone());
+        self.window.connect_focus_widget_notify(move |window| sync_system_shortcuts(window, &editor, &inhibited));
+    }
+
     pub fn refresh(&self) {
         let editor = &self.editor;
         self.header.refresh();
@@ -470,6 +528,7 @@ impl MainWindow {
         self.layout_buttons.set_visible(editor.has_layout());
         self.panel.refresh();
         self.inspector.refresh();
+        sync_system_shortcuts(&self.window, editor, &self.shortcuts_inhibited);
         self.update_actions();
         self.update_notice();
         self.update_layout_dialog();
@@ -483,7 +542,7 @@ impl MainWindow {
             action.set_enabled(match *name {
                 "read" => editor.can_read(),
                 "save" => ready && editor.has_unsaved_changes(),
-                "clear-key" => ready && editor.selected_control().is_some(),
+                "clear-key" => ready && (editor.selected_control().is_some() || editor.group_count() > 1),
                 "clear-layer" => ready,
                 "shape" | "rotate" => editor.has_layout(),
                 _ => true,
@@ -560,13 +619,21 @@ impl MainWindow {
     /// The question before a switch that would lose changes not saved: up while the editor has one waiting.
     fn update_switch_dialog(&self) {
         let open = self.switch_dialog.borrow().is_some();
-        match (self.editor.pending_switch().is_some(), open) {
-            (true, false) => {
-                let alert = adw::AlertDialog::builder()
-                    .heading(t("Switch Keyboards?"))
-                    .body(t("Changes you haven’t saved will be lost."))
-                    .build();
-                alert.add_responses(&[("cancel", &t("Cancel")), ("switch", &t("Switch"))]);
+        let pending = self.editor.pending_switch();
+        match (pending.as_ref(), open) {
+            (Some(pending), false) => {
+                let (heading, body, button) = match pending {
+                    PendingSwitch::Communication(_) => (
+                        t("Read the Keyboard Again?"),
+                        t(
+                            "Changing how the app talks to the keyboard reads it again. Changes you haven’t saved will be lost.",
+                        ),
+                        t("Read Again"),
+                    ),
+                    _ => (t("Switch Keyboards?"), t("Changes you haven’t saved will be lost."), t("Switch")),
+                };
+                let alert = adw::AlertDialog::builder().heading(heading).body(body).build();
+                alert.add_responses(&[("cancel", &t("Cancel")), ("switch", &button)]);
                 alert.set_response_appearance("switch", adw::ResponseAppearance::Destructive);
                 alert.set_default_response(Some("cancel"));
                 alert.set_close_response("cancel");
@@ -575,7 +642,8 @@ impl MainWindow {
                     alert.connect_response(None, move |_, response| {
                         stored.borrow_mut().take();
                         if response == "switch" {
-                            editor.confirm_switch();
+                            let editor = editor.clone();
+                            glib::spawn_future_local(async move { editor.confirm_switch().await });
                         } else {
                             editor.cancel_switch();
                         }
@@ -584,7 +652,7 @@ impl MainWindow {
                 *self.switch_dialog.borrow_mut() = Some(alert.clone());
                 alert.present(Some(&self.window));
             }
-            (false, true) => {
+            (None, true) => {
                 let alert = self.switch_dialog.borrow_mut().take();
                 if let Some(alert) = alert {
                     alert.force_close();
@@ -628,4 +696,33 @@ fn simulator_item(choice: &SimulatorChoice) -> gio::MenuItem {
     let item = gio::MenuItem::new(Some(&simulator_kind_title(&choice.kind)), None);
     item.set_action_and_target_value(Some("win.simulator"), Some(&choice.id.to_variant()));
     item
+}
+
+/// Whether the keys pressed in the window are typed into the selected key. The dialogs are inside the window, and the
+/// popovers belong to it, so their keys come through it first: with one open, Esc closes it and Enter answers it.
+fn takes_typed_keys(window: &adw::ApplicationWindow, editor: &EditorModel) -> bool {
+    editor.is_typing_keys()
+        && editor.is_ready()
+        && window.visible_dialog().is_none()
+        && !GtkWindowExt::focus(window).is_some_and(|focus| focus.ancestor(gtk::Popover::static_type()).is_some())
+}
+
+/// While Type on Keyboard is on and the window has the keyboard, the desktop's own shortcuts — Super, Alt+Tab, Alt+F4 —
+/// come to the window too, so they can be typed into a key: without this, GNOME opened its overview on Super and the key
+/// got nothing. The desktop asks the user the first time, and GNOME gives its shortcuts back on Super+Esc; they are let go
+/// as soon as the window is left. Only on Wayland, where the compositor keeps them for the focused window alone: on X11
+/// the same call grabs the whole keyboard, and there the keys stay the desktop's — the on-screen keys still give them.
+fn sync_system_shortcuts(window: &adw::ApplicationWindow, editor: &EditorModel, inhibited: &Cell<bool>) {
+    let wayland = WidgetExt::display(window).backend() == gdk::Backend::Wayland;
+    let wanted = wayland && window.is_active() && takes_typed_keys(window, editor);
+    if wanted == inhibited.get() {
+        return;
+    }
+    let Some(toplevel) = window.surface().and_downcast::<gdk::Toplevel>() else { return };
+    if wanted {
+        toplevel.inhibit_system_shortcuts(None::<&gdk::Event>);
+    } else {
+        toplevel.restore_system_shortcuts();
+    }
+    inhibited.set(wanted);
 }

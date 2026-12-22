@@ -5,12 +5,12 @@ mod editing;
 mod layout;
 
 pub use device::{
-    DeviceLogUseCase, IdentifyKeyboardUseCase, KeyboardSourceUseCase, ObserveAttachedKeyboardsUseCase,
-    ObserveConnectionUseCase, ReadKeyboardUseCase, ReadOutcome, RetryConnectionUseCase, SaveCheck, SaveKeyboardUseCase,
-    SaveOutcome, SelectKeyboardUseCase,
+    DeviceLogUseCase, IdentifyKeyboardUseCase, KeyboardOptionsUseCase, KeyboardSourceUseCase,
+    ObserveAttachedKeyboardsUseCase, ObserveConnectionUseCase, ReadKeyboardUseCase, ReadOutcome,
+    RetryConnectionUseCase, SaveCheck, SaveKeyboardUseCase, SaveOutcome, SelectKeyboardUseCase,
 };
 pub use editing::{
-    AppendStrokeUseCase, ClearUseCase, EditOutcome, EditTarget, RemoveLastStrokeUseCase, SetActionUseCase,
-    SetKeyDelayUseCase, SetLightingUseCase, SetPressDelayUseCase,
+    AppendStrokeUseCase, ClearUseCase, EditOutcome, EditTarget, RearrangeUseCase, RemoveLastStrokeUseCase,
+    SetActionUseCase, SetKeyDelayUseCase, SetLightingUseCase, SetPressDelayUseCase,
 };
 pub use layout::{ChooseLayoutUseCase, ResolveLayoutUseCase};

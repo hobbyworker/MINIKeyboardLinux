@@ -263,9 +263,8 @@ fn keyboard_info() {
             ],
         }),
     };
-    let identification =
-        domain::KeyboardIdentification { commands: domain::CommandSet::Packets { report_id: 3 }, identity: None };
-    let info = KeyboardInfo::of(&keyboard, Some(&identification));
+    let identification = domain::KeyboardIdentification::new(domain::CommandSet::Packets { report_id: 3 }, None);
+    let info = KeyboardInfo::of(&keyboard, Some(&identification), None);
     assert_eq!(info.usb_id, "1189:8890");
     assert_eq!(info.firmware, Firmware::Unknown);
     assert_eq!(info.usb.as_deref(), Some("USB 1.1 · 12 Mb/s"));

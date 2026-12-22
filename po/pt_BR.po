@@ -6,7 +6,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: pt_BR\n"
 
-#: crates/ui/src/canvas.rs:203 crates/ui/src/names.rs:320 crates/ui/src/window.rs:457
+#: crates/ui/src/canvas.rs:314 crates/ui/src/names.rs:326 crates/ui/src/window.rs:464
 msgid "Simulator"
 msgstr "Simulador"
 
@@ -14,7 +14,7 @@ msgstr "Simulador"
 msgid "The keyboard reports its keys and knobs: %@"
 msgstr "O teclado informa suas teclas e botões giratórios: %@"
 
-#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:178 crates/ui/src/header.rs:299
+#: crates/ui/src/dialogs.rs:63 crates/ui/src/dialogs.rs:140 crates/ui/src/header.rs:187 crates/ui/src/header.rs:308
 msgid "Keys: %lld · Knobs: %lld"
 msgstr "Teclas: %1$lld · Botões giratórios: %2$lld"
 
@@ -30,11 +30,11 @@ msgstr "A forma real também não é conhecida. Defina quantas teclas e botões 
 msgid "Pick the shape that matches the keyboard, then rotate it to match how it sits in front of you."
 msgstr "Escolha a forma correspondente ao teclado e gire-a para ficar como o teclado está na sua frente."
 
-#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:84 crates/ui/src/window.rs:332
+#: crates/ui/src/dialogs.rs:170 crates/ui/src/window.rs:91 crates/ui/src/window.rs:339
 msgid "Rotate"
 msgstr "Girar"
 
-#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:591
+#: crates/ui/src/dialogs.rs:173 crates/ui/src/window.rs:624
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -46,7 +46,7 @@ msgstr "OK"
 msgid "Choose the Keyboard’s Shape"
 msgstr "Escolha a forma do teclado"
 
-#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:198
+#: crates/ui/src/dialogs.rs:243 crates/ui/src/names.rs:199
 msgid "Keys"
 msgstr "Teclas"
 
@@ -70,177 +70,265 @@ msgstr "Copiar"
 msgid "Allow Access to the Keyboard"
 msgstr "Permitir acesso ao teclado"
 
-#: crates/ui/src/header.rs:48 crates/ui/src/header.rs:52 crates/ui/src/header.rs:225
+#: crates/ui/src/header.rs:54 crates/ui/src/header.rs:58 crates/ui/src/header.rs:234
 msgid "Choose a Keyboard"
 msgstr "Escolher um Teclado"
 
-#: crates/ui/src/header.rs:55 crates/ui/src/header.rs:59 crates/ui/src/header.rs:258
+#: crates/ui/src/header.rs:61 crates/ui/src/header.rs:65 crates/ui/src/header.rs:267
 msgid "Keyboard Information"
 msgstr "Informações do teclado"
 
-#: crates/ui/src/header.rs:60 crates/ui/src/header.rs:61
+#: crates/ui/src/header.rs:66 crates/ui/src/header.rs:67
 msgid "Retry"
 msgstr "Repetir"
 
-#: crates/ui/src/header.rs:62
+#: crates/ui/src/header.rs:68
 msgid "How to Allow…"
 msgstr "Como permitir…"
 
-#: crates/ui/src/header.rs:79
+#: crates/ui/src/header.rs:85
 msgid "Main Menu"
 msgstr "Menu principal"
 
-#: crates/ui/src/header.rs:83
+#: crates/ui/src/header.rs:89
 msgid "Save"
 msgstr "Salvar"
 
-#: crates/ui/src/header.rs:83 crates/ui/src/window.rs:326
+#: crates/ui/src/header.rs:89 crates/ui/src/window.rs:333
 msgid "Save to Keyboard"
 msgstr "Salvar no Teclado"
 
-#: crates/ui/src/header.rs:86
+#: crates/ui/src/header.rs:92
 msgid "Read"
 msgstr "Ler"
 
-#: crates/ui/src/header.rs:87 crates/ui/src/window.rs:326
+#: crates/ui/src/header.rs:93 crates/ui/src/window.rs:333
 msgid "Read from Keyboard"
 msgstr "Ler do Teclado"
 
-#: crates/ui/src/header.rs:163
+#: crates/ui/src/header.rs:172
 msgid "Not Connected"
 msgstr "Não Conectado"
 
-#: crates/ui/src/header.rs:163
+#: crates/ui/src/header.rs:172
 msgid "Connect the keyboard via USB."
 msgstr "Conecte o teclado via USB."
 
-#: crates/ui/src/header.rs:165 crates/ui/src/names.rs:289
+#: crates/ui/src/header.rs:174 crates/ui/src/names.rs:295
 msgid "Access to the keyboard is needed"
 msgstr "É necessário acesso ao teclado"
 
-#: crates/ui/src/header.rs:166
+#: crates/ui/src/header.rs:175
 msgid "Add the udev rule for this keyboard, then plug it in again."
 msgstr "Adicione a regra do udev para este teclado e conecte-o novamente."
 
-#: crates/ui/src/header.rs:168
+#: crates/ui/src/header.rs:177
 msgid "The keyboard couldn’t be opened"
 msgstr "Não foi possível abrir o teclado"
 
-#: crates/ui/src/header.rs:171
+#: crates/ui/src/header.rs:180
 msgid "Asking the keyboard what it is…"
 msgstr "Perguntando ao teclado o que ele é…"
 
-#: crates/ui/src/header.rs:172
+#: crates/ui/src/header.rs:181
 msgid "Reading…"
 msgstr "Lendo…"
 
-#: crates/ui/src/header.rs:173
+#: crates/ui/src/header.rs:182
 msgid "Saving…"
 msgstr "Salvando…"
 
-#: crates/ui/src/header.rs:174
+#: crates/ui/src/header.rs:183
 msgid "Simulated Keyboard"
 msgstr "Teclado simulado"
 
-#: crates/ui/src/header.rs:175
+#: crates/ui/src/header.rs:184
 msgid "Connected"
 msgstr "Conectado"
 
-#: crates/ui/src/header.rs:178 crates/ui/src/names.rs:309 crates/ui/src/names.rs:311
+#: crates/ui/src/header.rs:187 crates/ui/src/keyboards_page.rs:263 crates/ui/src/names.rs:315 crates/ui/src/names.rs:317
 msgid "%@ · %@"
 msgstr "%@ · %@"
 
-#: crates/ui/src/header.rs:203 crates/ui/src/inspector.rs:116
+#: crates/ui/src/header.rs:212 crates/ui/src/inspector.rs:147
 msgid "Layer %lld"
 msgstr "Camada %lld"
 
-#: crates/ui/src/header.rs:278
+#: crates/ui/src/header.rs:287
 msgid "Not provided by the keyboard"
 msgstr "Não informado pelo teclado"
 
-#: crates/ui/src/header.rs:287
+#: crates/ui/src/header.rs:296
 msgid "Name"
 msgstr "Nome"
 
-#: crates/ui/src/header.rs:288
+#: crates/ui/src/header.rs:297
 msgid "Manufacturer"
 msgstr "Fabricante"
 
-#: crates/ui/src/header.rs:289
+#: crates/ui/src/header.rs:298
 msgid "Serial Number"
 msgstr "Número de série"
 
-#: crates/ui/src/header.rs:291
+#: crates/ui/src/header.rs:300
 msgid "Chip"
 msgstr "Chip"
 
-#: crates/ui/src/header.rs:293
+#: crates/ui/src/header.rs:302
 msgid "Firmware"
 msgstr "Firmware"
 
-#: crates/ui/src/header.rs:304
+#: crates/ui/src/header.rs:313
 msgid "Not tested yet"
 msgstr "Ainda não testado"
 
-#: crates/ui/src/header.rs:319
+#: crates/ui/src/header.rs:328
 msgid "Power"
 msgstr "Alimentação"
 
-#: crates/ui/src/header.rs:333
+#: crates/ui/src/header.rs:342
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: crates/ui/src/header.rs:335 crates/ui/src/names.rs:152
+#: crates/ui/src/header.rs:344 crates/ui/src/names.rs:153
 msgid "Configuration Channel"
 msgstr "Canal de configuração"
 
-#: crates/ui/src/header.rs:336
+#: crates/ui/src/header.rs:345
 msgid "Commands"
 msgstr "Comandos"
 
-#: crates/ui/src/inspector.rs:37 crates/ui/src/names.rs:224 crates/ui/src/pages.rs:707
-msgid "Select a key or knob."
-msgstr "Selecione uma tecla ou um botão giratório."
+#: crates/ui/src/header.rs:347 crates/ui/src/header.rs:364 crates/ui/src/keyboards_page.rs:213
+msgid "Communication"
+msgstr "Comunicação"
 
-#: crates/ui/src/inspector.rs:44 crates/ui/src/log_window.rs:44
+#: crates/ui/src/inspector.rs:50 crates/ui/src/log_window.rs:44
 msgid "Clear"
 msgstr "Limpar"
 
-#: crates/ui/src/inspector.rs:45 crates/ui/src/window.rs:330
+#: crates/ui/src/inspector.rs:51 crates/ui/src/window.rs:337
 msgid "Clear Layer"
 msgstr "Limpar Camada"
 
-#: crates/ui/src/inspector.rs:84
+#: crates/ui/src/inspector.rs:102
+msgid "%lld keys and knobs chosen"
+msgstr "%lld teclas e botões giratórios selecionados"
+
+#: crates/ui/src/inspector.rs:104
+msgid "Drag one of them to move them all. Click a key to work on it alone."
+msgstr "Arraste uma delas para mover todas. Clique em uma tecla para trabalhar só nela."
+
+#: crates/ui/src/inspector.rs:107 crates/ui/src/names.rs:228 crates/ui/src/pages.rs:743
+msgid "Select a key or knob."
+msgstr "Selecione uma tecla ou um botão giratório."
+
+#: crates/ui/src/inspector.rs:110
+msgid "Drag a key onto another to swap them. Drag from an empty spot to choose several."
+msgstr "Arraste uma tecla sobre outra para trocá-las. Arraste a partir de um espaço vazio para selecionar várias."
+
+#: crates/ui/src/inspector.rs:115
 msgid "Next key with %@"
 msgstr "Próxima tecla com %@"
 
-#: crates/ui/src/inspector.rs:97
+#: crates/ui/src/inspector.rs:128
 msgid "Unsaved changes"
 msgstr "Alterações não salvas"
 
-#: crates/ui/src/inspector.rs:102
+#: crates/ui/src/inspector.rs:133
 msgid "No unsaved changes"
 msgstr "Nenhuma alteração não salva"
 
-#: crates/ui/src/inspector.rs:124
+#: crates/ui/src/inspector.rs:155
 msgid "Not known — this keyboard doesn’t tell what its keys do. Whatever you set here is written when you save."
 msgstr "Desconhecido — este teclado não informa o que suas teclas fazem. O que você definir aqui é gravado ao salvar."
 
-#: crates/ui/src/inspector.rs:132
+#: crates/ui/src/inspector.rs:163
 msgid "Nothing"
 msgstr "Nada"
 
-#: crates/ui/src/inspector.rs:163
+#: crates/ui/src/inspector.rs:194
 msgid "Waits %lld ms"
 msgstr "Espera %lld ms"
 
-#: crates/ui/src/inspector.rs:165
+#: crates/ui/src/inspector.rs:196
 msgid "%lld of %lld presses"
 msgstr "%1$lld de %2$lld toques"
 
-#: crates/ui/src/inspector.rs:168
+#: crates/ui/src/inspector.rs:199
 msgid "Remove Last Press"
 msgstr "Remover Último Toque"
+
+#: crates/ui/src/keyboards_page.rs:33
+msgid "Keyboards"
+msgstr "Teclados"
+
+#: crates/ui/src/keyboards_page.rs:98
+msgid "Keyboards appear here once they have been connected."
+msgstr "Os teclados aparecem aqui depois de conectados uma vez."
+
+#: crates/ui/src/keyboards_page.rs:125
+msgid "Keyboards appear here once they have been connected. Keyboards that report the same share their options."
+msgstr "Os teclados aparecem aqui depois de conectados uma vez. Teclados que informam o mesmo compartilham suas opções."
+
+#: crates/ui/src/keyboards_page.rs:132 crates/ui/src/names.rs:150
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: crates/ui/src/keyboards_page.rs:151
+msgid "Firmware Workarounds"
+msgstr "Contornos para falhas do firmware"
+
+#: crates/ui/src/keyboards_page.rs:152
+msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
+msgstr "Depois que a iluminação é salva, o teclado 1189:8890 repete sem parar o primeiro caractere de uma tecla quando ela é pressionada (o software do fabricante faz o mesmo). Com esta opção ativada, o app envia mais um comando de salvar depois da iluminação para evitar isso; as configurações das teclas não mudam. Desativada, o app envia apenas o mesmo que o software do fabricante."
+
+#: crates/ui/src/keyboards_page.rs:155
+msgid "Prevent key repeat after changing the lighting"
+msgstr "Evitar a repetição de teclas após mudar a iluminação"
+
+#: crates/ui/src/keyboards_page.rs:166
+msgid "Beyond the Maker’s Software"
+msgstr "Além do software do fabricante"
+
+#: crates/ui/src/keyboards_page.rs:167
+msgid "The maker’s software doesn’t offer these. The app sends them in the keyboard’s own form; whether the keyboard acts on them is up to its firmware."
+msgstr "O software do fabricante não oferece isto. O app envia no formato do teclado; se o teclado responde depende do firmware dele."
+
+#: crates/ui/src/keyboards_page.rs:173
+msgid "More media keys"
+msgstr "Mais teclas multimídia"
+
+#: crates/ui/src/keyboards_page.rs:177
+msgid "Tested with report ID %lld."
+msgstr "Testado com o ID do relatório %lld."
+
+#: crates/ui/src/keyboards_page.rs:180
+msgid "Not tested with report ID %lld — it may not work."
+msgstr "Não testado com o ID do relatório %lld — pode não funcionar."
+
+#: crates/ui/src/keyboards_page.rs:185
+msgid "Report ID %lld: what to send for these keys isn’t known, so they can’t be added."
+msgstr "ID do relatório %lld: não se sabe o que enviar para estas teclas, então elas não podem ser adicionadas."
+
+#: crates/ui/src/keyboards_page.rs:214
+msgid "If keys don’t read or save right, try another. While the keyboard is connected, changing this reads it again."
+msgstr "Se as teclas não forem lidas ou salvas corretamente, tente outra. Com o teclado conectado, mudar isto lê o teclado de novo na hora."
+
+#: crates/ui/src/keyboards_page.rs:258 crates/ui/src/names.rs:313 crates/ui/src/names.rs:333 crates/ui/src/names.rs:341
+msgid "Report ID %lld"
+msgstr "ID do relatório %lld"
+
+#: crates/ui/src/keyboards_page.rs:260 crates/ui/src/names.rs:315
+msgid "Keys: %lld · Knobs: %lld · Type %lld"
+msgstr "Teclas: %1$lld · Botões giratórios: %2$lld · Tipo %3$lld"
+
+#: crates/ui/src/keyboards_page.rs:265
+msgid "%@ (Simulator)"
+msgstr "%@ (Simulador)"
+
+#: crates/ui/src/keyboards_page.rs:267
+msgid "%@ (Connected)"
+msgstr "%@ (conectado)"
 
 #: crates/ui/src/log_window.rs:42 crates/ui/src/log_window.rs:266
 msgid "Expand All"
@@ -250,7 +338,7 @@ msgstr "Expandir Tudo"
 msgid "No packets yet."
 msgstr "Ainda não há pacotes."
 
-#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:333
+#: crates/ui/src/log_window.rs:79 crates/ui/src/window.rs:340
 msgid "Device Log"
 msgstr "Registro do Dispositivo"
 
@@ -262,7 +350,7 @@ msgstr "Pacotes: %lld"
 msgid "Expand"
 msgstr "Expandir"
 
-#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:328
+#: crates/ui/src/log_window.rs:202 crates/ui/src/names.rs:334
 msgid "%lld bytes"
 msgstr "%lld bytes"
 
@@ -274,497 +362,537 @@ msgstr "Recolher Tudo"
 msgid "Collapse"
 msgstr "Recolher"
 
-#: crates/ui/src/names.rs:12
+#: crates/ui/src/names.rs:13
 msgid "Key %lld"
 msgstr "Tecla %lld"
 
-#: crates/ui/src/names.rs:13
+#: crates/ui/src/names.rs:14
 msgid "Knob %lld · Rotate left"
 msgstr "Botão giratório %lld · Girar à esquerda"
 
-#: crates/ui/src/names.rs:14
+#: crates/ui/src/names.rs:15
 msgid "Knob %lld · Press"
 msgstr "Botão giratório %lld · Pressionar"
 
-#: crates/ui/src/names.rs:15
+#: crates/ui/src/names.rs:16
 msgid "Knob %lld · Rotate right"
 msgstr "Botão giratório %lld · Girar à direita"
 
-#: crates/ui/src/names.rs:16
+#: crates/ui/src/names.rs:17
 msgid "Knob %lld · Press and rotate left"
 msgstr "Botão giratório %lld · Pressionar e girar à esquerda"
 
-#: crates/ui/src/names.rs:18
+#: crates/ui/src/names.rs:19
 msgid "Knob %lld · Press and rotate right"
 msgstr "Botão giratório %lld · Pressionar e girar à direita"
 
-#: crates/ui/src/names.rs:25
+#: crates/ui/src/names.rs:26
 msgid "Play/Pause"
 msgstr "Reproduzir/Pausar"
 
-#: crates/ui/src/names.rs:26
+#: crates/ui/src/names.rs:27
 msgid "Stop"
 msgstr "Parar"
 
-#: crates/ui/src/names.rs:27
+#: crates/ui/src/names.rs:28
 msgid "Prev Song"
 msgstr "Música Anterior"
 
-#: crates/ui/src/names.rs:28
+#: crates/ui/src/names.rs:29
 msgid "Next Song"
 msgstr "Próxima Música"
 
-#: crates/ui/src/names.rs:29
+#: crates/ui/src/names.rs:30
 msgid "Mute"
 msgstr "Silenciar"
 
-#: crates/ui/src/names.rs:30
+#: crates/ui/src/names.rs:31
 msgid "Volume+"
 msgstr "Volume +"
 
-#: crates/ui/src/names.rs:31
+#: crates/ui/src/names.rs:32
 msgid "Volume-"
 msgstr "Volume -"
 
-#: crates/ui/src/names.rs:32
+#: crates/ui/src/names.rs:33
 msgid "Brightness+"
 msgstr "Brilho +"
 
-#: crates/ui/src/names.rs:33
+#: crates/ui/src/names.rs:34
 msgid "Brightness-"
 msgstr "Brilho -"
 
-#: crates/ui/src/names.rs:34
+#: crates/ui/src/names.rs:35
 msgid "Bass+"
 msgstr "Graves +"
 
-#: crates/ui/src/names.rs:35
+#: crates/ui/src/names.rs:36
 msgid "Bass-"
 msgstr "Graves -"
 
-#: crates/ui/src/names.rs:36
+#: crates/ui/src/names.rs:37
 msgid "Treble+"
 msgstr "Agudos +"
 
-#: crates/ui/src/names.rs:37
+#: crates/ui/src/names.rs:38
 msgid "Treble-"
 msgstr "Agudos -"
 
-#: crates/ui/src/names.rs:38
+#: crates/ui/src/names.rs:39
 msgid "Media Player"
 msgstr "Player de mídia"
 
-#: crates/ui/src/names.rs:39
+#: crates/ui/src/names.rs:40
 msgid "Email"
 msgstr "E-mail"
 
-#: crates/ui/src/names.rs:40
+#: crates/ui/src/names.rs:41
 msgid "Calculator"
 msgstr "Calculadora"
 
-#: crates/ui/src/names.rs:41
+#: crates/ui/src/names.rs:42
 msgid "My Computer"
 msgstr "Meu computador"
 
-#: crates/ui/src/names.rs:42
+#: crates/ui/src/names.rs:43
 msgid "Web Home"
 msgstr "Web: Início"
 
-#: crates/ui/src/names.rs:43
+#: crates/ui/src/names.rs:44
 msgid "Web Back"
 msgstr "Web: Voltar"
 
-#: crates/ui/src/names.rs:44
+#: crates/ui/src/names.rs:45
 msgid "Web Forward"
 msgstr "Web: Avançar"
 
-#: crates/ui/src/names.rs:45
+#: crates/ui/src/names.rs:46
 msgid "Web Refresh"
 msgstr "Web: Atualizar"
 
-#: crates/ui/src/names.rs:82
+#: crates/ui/src/names.rs:83
 msgid "Mouse Left"
 msgstr "Botão Esquerdo do Mouse"
 
-#: crates/ui/src/names.rs:83
+#: crates/ui/src/names.rs:84
 msgid "Mouse Centre"
 msgstr "Botão Central do Mouse"
 
-#: crates/ui/src/names.rs:84
+#: crates/ui/src/names.rs:85
 msgid "Mouse Right"
 msgstr "Botão Direito do Mouse"
 
-#: crates/ui/src/names.rs:85
+#: crates/ui/src/names.rs:86
 msgid "Mouse wheel Up"
 msgstr "Roda do mouse para cima"
 
-#: crates/ui/src/names.rs:86
+#: crates/ui/src/names.rs:87
 msgid "Mouse wheel Down"
 msgstr "Roda do mouse para baixo"
 
-#: crates/ui/src/names.rs:87
+#: crates/ui/src/names.rs:88
 msgid "Ctrl + Mouse wheel Up"
 msgstr "Ctrl + Roda do mouse para cima"
 
-#: crates/ui/src/names.rs:88
+#: crates/ui/src/names.rs:89
 msgid "Ctrl + Mouse wheel Down"
 msgstr "Ctrl + Roda do mouse para baixo"
 
-#: crates/ui/src/names.rs:89
+#: crates/ui/src/names.rs:90
 msgid "Shift + Mouse wheel Up"
 msgstr "Shift + Roda do mouse para cima"
 
-#: crates/ui/src/names.rs:90
+#: crates/ui/src/names.rs:91
 msgid "Shift + Mouse wheel Down"
 msgstr "Shift + Roda do mouse para baixo"
 
-#: crates/ui/src/names.rs:91
+#: crates/ui/src/names.rs:92
 msgid "Alt + Mouse wheel Up"
 msgstr "Alt + Roda do mouse para cima"
 
-#: crates/ui/src/names.rs:92
+#: crates/ui/src/names.rs:93
 msgid "Alt + Mouse wheel Down"
 msgstr "Alt + Roda do mouse para baixo"
 
-#: crates/ui/src/names.rs:111
+#: crates/ui/src/names.rs:112
 msgid "Control"
 msgstr "Controle"
 
-#: crates/ui/src/names.rs:112
+#: crates/ui/src/names.rs:113
 msgid "Alt"
 msgstr "Alt"
 
-#: crates/ui/src/names.rs:113
+#: crates/ui/src/names.rs:114
 msgid "Shift"
 msgstr "Shift"
 
-#: crates/ui/src/names.rs:114
+#: crates/ui/src/names.rs:115
 msgid "Super"
 msgstr "Super"
 
-#: crates/ui/src/names.rs:115
+#: crates/ui/src/names.rs:116
 msgid "Right Control"
 msgstr "Controle Direita"
 
-#: crates/ui/src/names.rs:116
+#: crates/ui/src/names.rs:117
 msgid "Right Alt"
 msgstr "Alt Direita"
 
-#: crates/ui/src/names.rs:117
+#: crates/ui/src/names.rs:118
 msgid "Right Shift"
 msgstr "Shift Direita"
 
-#: crates/ui/src/names.rs:118
+#: crates/ui/src/names.rs:119
 msgid "Right Super"
 msgstr "Super Direita"
 
-#: crates/ui/src/names.rs:124
+#: crates/ui/src/names.rs:125
 msgid "Red"
 msgstr "Vermelho"
 
-#: crates/ui/src/names.rs:125
+#: crates/ui/src/names.rs:126
 msgid "Orange"
 msgstr "Laranja"
 
-#: crates/ui/src/names.rs:126
+#: crates/ui/src/names.rs:127
 msgid "Yellow"
 msgstr "Amarelo"
 
-#: crates/ui/src/names.rs:127
+#: crates/ui/src/names.rs:128
 msgid "Green"
 msgstr "Verde"
 
-#: crates/ui/src/names.rs:128
+#: crates/ui/src/names.rs:129
 msgid "Cyan"
 msgstr "Ciano"
 
-#: crates/ui/src/names.rs:129
+#: crates/ui/src/names.rs:130
 msgid "Blue"
 msgstr "Azul"
 
-#: crates/ui/src/names.rs:130
+#: crates/ui/src/names.rs:131
 msgid "Purple"
 msgstr "Roxo"
 
-#: crates/ui/src/names.rs:149
-msgid "Keyboard"
-msgstr "Teclado"
-
-#: crates/ui/src/names.rs:150 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:79
+#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:201 crates/ui/src/pages.rs:79
 msgid "Mouse"
 msgstr "Mouse"
 
-#: crates/ui/src/names.rs:151 crates/ui/src/names.rs:199 crates/ui/src/pages.rs:70
+#: crates/ui/src/names.rs:152 crates/ui/src/names.rs:200 crates/ui/src/pages.rs:70
 msgid "Multimedia"
 msgstr "Multimídia"
 
-#: crates/ui/src/names.rs:153
+#: crates/ui/src/names.rs:154
 msgid "Other"
 msgstr "Outro"
 
-#: crates/ui/src/names.rs:161
+#: crates/ui/src/names.rs:162
 msgid "Off"
 msgstr "Desativado"
 
-#: crates/ui/src/names.rs:162
+#: crates/ui/src/names.rs:163
 msgid "Blink Last Key"
 msgstr "Última tecla piscando"
 
-#: crates/ui/src/names.rs:163
+#: crates/ui/src/names.rs:164
 msgid "Running Light"
 msgstr "Luz em movimento"
 
-#: crates/ui/src/names.rs:164
+#: crates/ui/src/names.rs:165
 msgid "Mode %lld"
 msgstr "Modo %lld"
 
-#: crates/ui/src/names.rs:170
+#: crates/ui/src/names.rs:171
 msgid "The last key pressed keeps blinking, in a new color with each press."
 msgstr "A última tecla pressionada continua piscando, com uma nova cor a cada toque."
 
-#: crates/ui/src/names.rs:171
+#: crates/ui/src/names.rs:172
 msgid "A light runs across the keys in order, in a new color each round."
 msgstr "Uma luz percorre as teclas em ordem, com uma nova cor a cada volta."
 
-#: crates/ui/src/names.rs:186
+#: crates/ui/src/names.rs:187
 msgid "Letters"
 msgstr "Letras"
 
-#: crates/ui/src/names.rs:187
+#: crates/ui/src/names.rs:188
 msgid "Numbers"
 msgstr "Números"
 
-#: crates/ui/src/names.rs:188
+#: crates/ui/src/names.rs:189
 msgid "Editing"
 msgstr "Edição"
 
-#: crates/ui/src/names.rs:189
+#: crates/ui/src/names.rs:190
 msgid "Symbols"
 msgstr "Símbolos"
 
-#: crates/ui/src/names.rs:190
+#: crates/ui/src/names.rs:191
 msgid "Function Keys"
 msgstr "Teclas de Função"
 
-#: crates/ui/src/names.rs:191
+#: crates/ui/src/names.rs:192
 msgid "Navigation"
 msgstr "Navegação"
 
-#: crates/ui/src/names.rs:192
+#: crates/ui/src/names.rs:193
 msgid "Numpad"
 msgstr "Teclado Numérico"
 
-#: crates/ui/src/names.rs:201 crates/ui/src/pages.rs:581
+#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:617
 msgid "LED"
 msgstr "LED"
 
-#: crates/ui/src/names.rs:202 crates/ui/src/pages.rs:698 crates/ui/src/pages.rs:710
+#: crates/ui/src/names.rs:203 crates/ui/src/pages.rs:734 crates/ui/src/pages.rs:746
 msgid "Delay"
 msgstr "Atraso"
 
-#: crates/ui/src/names.rs:208
+#: crates/ui/src/names.rs:209
 msgid "Saved to the simulator — nothing was written to a keyboard."
 msgstr "Salvo no simulador — nada foi gravado em um teclado."
 
-#: crates/ui/src/names.rs:209
+#: crates/ui/src/names.rs:210
 msgid "Saved to the keyboard."
 msgstr "Salvo no teclado."
 
-#: crates/ui/src/names.rs:210
+#: crates/ui/src/names.rs:211
 msgid "Saved, but some keys or knobs read back differently. Those changes stay unsaved."
 msgstr "Salvo, mas ao ler de novo algumas teclas ou botões giratórios estão diferentes. Essas alterações continuam não salvas."
 
-#: crates/ui/src/names.rs:211
+#: crates/ui/src/names.rs:212
 msgid "Saved, but the keyboard couldn’t be read back to check."
 msgstr "Salvo, mas não foi possível ler o teclado de novo para conferir."
 
-#: crates/ui/src/names.rs:212
+#: crates/ui/src/names.rs:213
 msgid "Read from the keyboard."
 msgstr "Lido do teclado."
 
-#: crates/ui/src/names.rs:213
+#: crates/ui/src/names.rs:214
 msgid "Nothing to save — no key has changed."
 msgstr "Nada para salvar — nenhuma tecla foi alterada."
 
-#: crates/ui/src/names.rs:214
+#: crates/ui/src/names.rs:215
 msgid "The keyboard couldn’t be asked what it is."
 msgstr "Não foi possível perguntar ao teclado o que ele é."
 
-#: crates/ui/src/names.rs:215
+#: crates/ui/src/names.rs:216
 msgid "Reading from the keyboard failed."
 msgstr "Falha ao ler do teclado."
 
-#: crates/ui/src/names.rs:216
+#: crates/ui/src/names.rs:218
+msgid "Reading from the keyboard failed. Try changing Communication in Keyboard Information (ⓘ)."
+msgstr "Falha ao ler do teclado. Tente mudar a comunicação em Informações do teclado (ⓘ)."
+
+#: crates/ui/src/names.rs:220
 msgid "Some keys or knobs couldn’t be read. They’re shown as before."
 msgstr "Não foi possível ler algumas teclas ou botões giratórios. Eles aparecem como antes."
 
-#: crates/ui/src/names.rs:217
+#: crates/ui/src/names.rs:221
 msgid "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log."
 msgstr "O firmware deste teclado (tipo %lld) ainda não foi testado. Se as teclas forem lidas ou salvas de forma errada, informe-nos com o registro do dispositivo."
 
-#: crates/ui/src/names.rs:221 crates/ui/src/names.rs:291
+#: crates/ui/src/names.rs:225 crates/ui/src/names.rs:297
 msgid "Writing to the keyboard failed (%@)."
 msgstr "Falha ao gravar no teclado (%@)."
 
-#: crates/ui/src/names.rs:222
+#: crates/ui/src/names.rs:226
 msgid "The keyboard is no longer connected."
 msgstr "O teclado não está mais conectado."
 
-#: crates/ui/src/names.rs:223
+#: crates/ui/src/names.rs:227
 msgid "A key holds up to %lld presses."
 msgstr "Uma tecla comporta até %lld toques."
 
-#: crates/ui/src/names.rs:226
+#: crates/ui/src/names.rs:229
+msgid "They can’t all be moved there."
+msgstr "Não é possível mover todas para lá."
+
+#: crates/ui/src/names.rs:230 crates/ui/src/pages.rs:371
+msgid "This keyboard doesn’t take this key."
+msgstr "Esta tecla não pode ser atribuída neste teclado."
+
+#: crates/ui/src/names.rs:232
 msgid "Modifiers alone make the key a modifier key, so they can’t go with other presses."
 msgstr "Só modificadoras tornam a tecla uma tecla modificadora, então não podem ir com outros toques."
 
-#: crates/ui/src/names.rs:228
+#: crates/ui/src/names.rs:234
 msgid "Only keys 1–%lld have a color. Select one of them."
 msgstr "Só as teclas 1–%lld têm cor. Selecione uma delas."
 
-#: crates/ui/src/names.rs:229
+#: crates/ui/src/names.rs:235
 msgid "This keyboard can’t do that."
 msgstr "Este teclado não consegue fazer isso."
 
-#: crates/ui/src/names.rs:239
+#: crates/ui/src/names.rs:245
 msgid "Media Key %@"
 msgstr "Tecla de mídia %@"
 
-#: crates/ui/src/names.rs:248
+#: crates/ui/src/names.rs:254
 msgid "Enter"
 msgstr "Enter"
 
-#: crates/ui/src/names.rs:249
+#: crates/ui/src/names.rs:255
 msgid "Escape"
 msgstr "Esc"
 
-#: crates/ui/src/names.rs:250
+#: crates/ui/src/names.rs:256
 msgid "Backspace"
 msgstr "Backspace"
 
-#: crates/ui/src/names.rs:251
+#: crates/ui/src/names.rs:257
 msgid "Tab"
 msgstr "Tab"
 
-#: crates/ui/src/names.rs:252
+#: crates/ui/src/names.rs:258
 msgid "Space"
 msgstr "Espaço"
 
-#: crates/ui/src/names.rs:253
+#: crates/ui/src/names.rs:259
 msgid "Caps Lock"
 msgstr "Fixar Maiúsculas"
 
-#: crates/ui/src/names.rs:254
+#: crates/ui/src/names.rs:260
 msgid "Menu Key"
 msgstr "Tecla Menu"
 
-#: crates/ui/src/names.rs:255
+#: crates/ui/src/names.rs:261
 msgid "Print Screen"
 msgstr "Imprimir Tela"
 
-#: crates/ui/src/names.rs:256
+#: crates/ui/src/names.rs:262
 msgid "Scroll Lock"
 msgstr "Fixar Rolagem"
 
-#: crates/ui/src/names.rs:257
+#: crates/ui/src/names.rs:263
 msgid "Insert"
 msgstr "Insert"
 
-#: crates/ui/src/names.rs:258
+#: crates/ui/src/names.rs:264
 msgid "Home"
 msgstr "Home"
 
-#: crates/ui/src/names.rs:259
+#: crates/ui/src/names.rs:265
 msgid "Page Up"
 msgstr "Retroceder Página"
 
-#: crates/ui/src/names.rs:260
+#: crates/ui/src/names.rs:266
 msgid "Delete"
 msgstr "Delete"
 
-#: crates/ui/src/names.rs:261
+#: crates/ui/src/names.rs:267
 msgid "End"
 msgstr "End"
 
-#: crates/ui/src/names.rs:262
+#: crates/ui/src/names.rs:268
 msgid "Page Down"
 msgstr "Avançar Página"
 
-#: crates/ui/src/names.rs:263
+#: crates/ui/src/names.rs:269
 msgid "Right Arrow"
 msgstr "Seta para a Direita"
 
-#: crates/ui/src/names.rs:264
+#: crates/ui/src/names.rs:270
 msgid "Left Arrow"
 msgstr "Seta para a Esquerda"
 
-#: crates/ui/src/names.rs:265
+#: crates/ui/src/names.rs:271
 msgid "Down Arrow"
 msgstr "Seta para Baixo"
 
-#: crates/ui/src/names.rs:266
+#: crates/ui/src/names.rs:272
 msgid "Up Arrow"
 msgstr "Seta para Cima"
 
-#: crates/ui/src/names.rs:267
+#: crates/ui/src/names.rs:273
 msgid "Num Lock"
 msgstr "Num Lock"
 
-#: crates/ui/src/names.rs:268
+#: crates/ui/src/names.rs:274
 msgid "Keypad Enter"
 msgstr "Enter (Teclado Numérico)"
 
-#: crates/ui/src/names.rs:278
+#: crates/ui/src/names.rs:284
 msgid "Keypad %@"
 msgstr "Teclado Numérico %@"
 
-#: crates/ui/src/names.rs:280
+#: crates/ui/src/names.rs:286
 msgid "Non-US Key %@ %@"
 msgstr "Tecla não americana %1$@ %2$@"
 
-#: crates/ui/src/names.rs:287
+#: crates/ui/src/names.rs:293
 msgid "Looking for the keyboard"
 msgstr "Procurando o teclado"
 
-#: crates/ui/src/names.rs:288
+#: crates/ui/src/names.rs:294
 msgid "Connected to %@, interface %lld"
 msgstr "Conectado a %1$@, interface %2$lld"
 
-#: crates/ui/src/names.rs:290
+#: crates/ui/src/names.rs:296
 msgid "The keyboard couldn’t be opened (%@)."
 msgstr "Não foi possível abrir o teclado (%@)."
 
-#: crates/ui/src/names.rs:292
+#: crates/ui/src/names.rs:298
 msgid "Simulated keyboard: %@"
 msgstr "Teclado simulado: %@"
 
-#: crates/ui/src/names.rs:307 crates/ui/src/names.rs:327 crates/ui/src/names.rs:335
-msgid "Report ID %lld"
-msgstr "ID do relatório %lld"
-
-#: crates/ui/src/names.rs:309
-msgid "Keys: %lld · Knobs: %lld · Type %lld"
-msgstr "Teclas: %1$lld · Botões giratórios: %2$lld · Tipo %3$lld"
-
-#: crates/ui/src/names.rs:322
+#: crates/ui/src/names.rs:328
 msgid "Interface %lld · %@ · %@ · %@"
 msgstr "Interface %1$lld · %2$@ · %3$@ · %4$@"
 
-#: crates/ui/src/names.rs:335
+#: crates/ui/src/names.rs:341
 msgid "8890 Packets · %@"
 msgstr "Pacotes 8890 · %@"
 
-#: crates/ui/src/names.rs:336
+#: crates/ui/src/names.rs:342
 msgid "884x · Standard Firmware"
 msgstr "884x · Firmware padrão"
 
-#: crates/ui/src/names.rs:337
+#: crates/ui/src/names.rs:343
 msgid "884x · Legacy Firmware"
 msgstr "884x · Firmware antigo"
 
-#: crates/ui/src/names.rs:338
+#: crates/ui/src/names.rs:344
 msgid "884x · Doesn’t Answer Identification"
 msgstr "884x · Não responde o que é"
+
+#: crates/ui/src/names.rs:351
+msgid "Automatic"
+msgstr "Automático"
+
+#: crates/ui/src/names.rs:352 crates/ui/src/names.rs:372
+msgid "Legacy"
+msgstr "Antigo"
+
+#: crates/ui/src/names.rs:353 crates/ui/src/names.rs:371
+msgid "Standard"
+msgstr "Padrão"
+
+#: crates/ui/src/names.rs:359
+msgid "By the type the keyboard reports. A type not tested yet is asked both ways, and talked to the way it answers."
+msgstr "Pelo tipo que o teclado informa. Um tipo ainda não testado é consultado das duas formas, e o app usa a forma à qual ele responde."
+
+#: crates/ui/src/names.rs:362
+msgid "The older format, used by keyboards that report a type below 10."
+msgstr "O formato antigo, usado por teclados que informam um tipo abaixo de 10."
+
+#: crates/ui/src/names.rs:363
+msgid "The newer format, used by keyboards that report type 10 or above."
+msgstr "O formato mais novo, usado por teclados que informam o tipo 10 ou superior."
+
+#: crates/ui/src/names.rs:375
+msgid "In use: %@ — by the type the keyboard reports."
+msgstr "Em uso: %@ — pelo tipo que o teclado informa."
+
+#: crates/ui/src/names.rs:376
+msgid "In use: %@ — as chosen."
+msgstr "Em uso: %@ — conforme escolhido."
+
+#: crates/ui/src/names.rs:377
+msgid "In use: %@ — the keyboard answered it."
+msgstr "Em uso: %@ — o teclado respondeu desta forma."
+
+#: crates/ui/src/names.rs:379
+msgid "In use: %@ — the keyboard answered neither way, so this is a guess."
+msgstr "Em uso: %@ — o teclado não respondeu de nenhuma forma, então é uma suposição."
 
 #: crates/ui/src/pages.rs:71
 msgid "A media key replaces what the key did."
@@ -774,222 +902,230 @@ msgstr "Uma tecla de mídia substitui o que a tecla fazia."
 msgid "A mouse action replaces what the key did."
 msgstr "Uma ação do mouse substitui o que a tecla fazia."
 
-#: crates/ui/src/pages.rs:189
+#: crates/ui/src/pages.rs:191
 msgid "Key Layout"
 msgstr "Disposição das teclas"
 
-#: crates/ui/src/pages.rs:190
+#: crates/ui/src/pages.rs:196
+msgid "Type on Keyboard"
+msgstr "Digitar no Teclado"
+
+#: crates/ui/src/pages.rs:200
+msgid "Keys you press on your keyboard are added to the selected key."
+msgstr "As teclas que você pressionar no seu teclado são adicionadas à tecla selecionada."
+
+#: crates/ui/src/pages.rs:202
 msgid "Modifiers Only"
 msgstr "Só modificadoras"
 
-#: crates/ui/src/pages.rs:191
+#: crates/ui/src/pages.rs:203
 msgid "Makes the key hold these modifiers, as a modifier key does."
 msgstr "A tecla mantém estas teclas modificadoras pressionadas, como uma tecla modificadora."
 
-#: crates/ui/src/pages.rs:264
+#: crates/ui/src/pages.rs:298
+msgid "Press keys on your keyboard to add them to the selected key, with any modifiers held. Modifiers pressed alone make it a modifier key. While this is on, your keyboard’s shortcuts don’t reach the app."
+msgstr "Pressione teclas no seu teclado para adicioná-las à tecla selecionada, com as modificadoras que estiverem pressionadas. Pressionar só modificadoras a transforma em uma tecla modificadora. Enquanto isto estiver ativado, os atalhos de teclado não chegam ao app."
+
+#: crates/ui/src/pages.rs:300
 msgid "Modifiers apply to the next key."
 msgstr "As teclas modificadoras valem para a próxima tecla."
 
-#: crates/ui/src/pages.rs:266
+#: crates/ui/src/pages.rs:302
 msgid "Modifiers apply to the next key. A key holds up to %lld presses, each modifier counting as one."
 msgstr "As teclas modificadoras valem para a próxima tecla. Uma tecla comporta até %lld toques, contando cada modificadora."
 
-#: crates/ui/src/pages.rs:271
+#: crates/ui/src/pages.rs:307
 msgid "Modifiers apply to the next key. A key holds up to %lld presses."
 msgstr "As teclas modificadoras valem para a próxima tecla. Uma tecla comporta até %lld toques."
 
-#: crates/ui/src/pages.rs:335
-msgid "This keyboard doesn’t take this key."
-msgstr "Esta tecla não pode ser atribuída neste teclado."
-
-#: crates/ui/src/pages.rs:360
+#: crates/ui/src/pages.rs:396
 msgid "More Keys"
 msgstr "Mais teclas"
 
-#: crates/ui/src/pages.rs:377
+#: crates/ui/src/pages.rs:413
 msgid "Modifiers"
 msgstr "Teclas Modificadoras"
 
-#: crates/ui/src/pages.rs:396
+#: crates/ui/src/pages.rs:432
 msgid "Shift Symbols"
 msgstr "Símbolos com Shift"
 
-#: crates/ui/src/pages.rs:513 crates/ui/src/pages.rs:549
+#: crates/ui/src/pages.rs:549 crates/ui/src/pages.rs:585
 msgid "Color"
 msgstr "Cor"
 
-#: crates/ui/src/pages.rs:517 crates/ui/src/pages.rs:581
+#: crates/ui/src/pages.rs:553 crates/ui/src/pages.rs:617
 msgid "Lighting is set per layer; no key selection is needed."
 msgstr "A iluminação é definida por camada, então não é preciso selecionar uma tecla."
 
-#: crates/ui/src/pages.rs:548
+#: crates/ui/src/pages.rs:584
 msgid "Select one of keys 1–%lld on the keyboard, then pick its color."
 msgstr "Selecione uma das teclas 1–%lld no teclado e depois escolha a cor."
 
-#: crates/ui/src/pages.rs:594
+#: crates/ui/src/pages.rs:630
 msgid "Effect"
 msgstr "Efeito"
 
-#: crates/ui/src/pages.rs:677
+#: crates/ui/src/pages.rs:713
 msgid "The selected key has no presses."
 msgstr "A tecla selecionada não tem toques."
 
-#: crates/ui/src/pages.rs:681
+#: crates/ui/src/pages.rs:717
 msgid "Press %lld"
 msgstr "Toque %lld"
 
-#: crates/ui/src/pages.rs:697
+#: crates/ui/src/pages.rs:733
 msgid "Each press can wait before it is sent. Give the key its presses on the Keys page first."
 msgstr "Cada toque pode esperar antes de ser enviado. Primeiro, adicione os toques da tecla na página “Teclas”."
 
-#: crates/ui/src/pages.rs:711
+#: crates/ui/src/pages.rs:747
 msgid "One wait for the whole key. Its presses stay."
 msgstr "Uma espera para a tecla inteira. Os toques dela permanecem."
 
-#: crates/ui/src/preferences.rs:30
+#: crates/ui/src/preferences.rs:33
 msgid "Language & Appearance"
 msgstr "Idioma e Aparência"
 
-#: crates/ui/src/preferences.rs:31
+#: crates/ui/src/preferences.rs:34
 msgid "The base language is English. You can follow the system language or choose one yourself."
 msgstr "O idioma base é o inglês. Você pode seguir o idioma do sistema ou escolher um."
 
-#: crates/ui/src/preferences.rs:37 crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:40 crates/ui/src/preferences.rs:52
 msgid "Follow System"
 msgstr "Seguir o sistema"
 
-#: crates/ui/src/preferences.rs:39
+#: crates/ui/src/preferences.rs:42
 msgid "Language"
 msgstr "Idioma"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:52
 msgid "Light"
 msgstr "Claro"
 
-#: crates/ui/src/preferences.rs:49
+#: crates/ui/src/preferences.rs:52
 msgid "Dark"
 msgstr "Escuro"
 
-#: crates/ui/src/preferences.rs:51
+#: crates/ui/src/preferences.rs:54
 msgid "Appearance"
 msgstr "Aparência"
 
-#: crates/ui/src/preferences.rs:62
+#: crates/ui/src/preferences.rs:65
 msgid "UI"
 msgstr "UI"
 
-#: crates/ui/src/preferences.rs:64 crates/ui/src/window.rs:337
+#: crates/ui/src/preferences.rs:67 crates/ui/src/window.rs:344
 msgid "Preferences"
 msgstr "Preferências"
 
-#: crates/ui/src/preferences.rs:66
+#: crates/ui/src/preferences.rs:71
 msgid "General"
 msgstr "Geral"
 
-#: crates/ui/src/preferences.rs:69
-msgid "Prevent key repeat after changing the lighting"
-msgstr "Evitar a repetição de teclas após mudar a iluminação"
-
-#: crates/ui/src/preferences.rs:77
-msgid "Firmware Workarounds"
-msgstr "Contornos para falhas do firmware"
-
-#: crates/ui/src/preferences.rs:78
-msgid "After its lighting is saved, the 1189:8890 keyboard repeats a key's first stroke without end when the key is pressed (its maker's software does the same). With this on, the app sends one more save after the lighting to stop that; the keys stay as they were. Off, the app sends just what the maker's software sends."
-msgstr "Depois que a iluminação é salva, o teclado 1189:8890 repete sem parar o primeiro caractere de uma tecla quando ela é pressionada (o software do fabricante faz o mesmo). Com esta opção ativada, o app envia mais um comando de salvar depois da iluminação para evitar isso; as configurações das teclas não mudam. Desativada, o app envia apenas o mesmo que o software do fabricante."
-
-#: crates/ui/src/preferences.rs:85
+#: crates/ui/src/preferences.rs:73
 msgid "Check for updates automatically"
 msgstr "Buscar atualizações automaticamente"
 
-#: crates/ui/src/preferences.rs:130
+#: crates/ui/src/preferences.rs:119
 msgid "Language Changed"
 msgstr "Idioma alterado"
 
-#: crates/ui/src/preferences.rs:131
+#: crates/ui/src/preferences.rs:120
 msgid "%@ needs to relaunch to apply the change."
 msgstr "O %@ precisa ser reaberto para aplicar a alteração."
 
-#: crates/ui/src/preferences.rs:133
+#: crates/ui/src/preferences.rs:122
 msgid "Later"
 msgstr "Depois"
 
-#: crates/ui/src/preferences.rs:133
+#: crates/ui/src/preferences.rs:122
 msgid "Relaunch Now"
 msgstr "Reabrir Agora"
 
-#: crates/ui/src/sponsor.rs:76
-msgid "%@ is free. If it's been helpful, your support means a lot."
-msgstr "O %@ é gratuito. Se ele foi útil para você, seu apoio significa muito."
-
-#: crates/ui/src/sponsor.rs:82
+#: crates/ui/src/sponsor.rs:62 crates/ui/src/sponsor.rs:83
 msgid "Sponsor"
 msgstr "Apoiar"
 
-#: crates/ui/src/sponsor.rs:103
+#: crates/ui/src/sponsor.rs:77
+msgid "%@ is free. If it's been helpful, your support means a lot."
+msgstr "O %@ é gratuito. Se ele foi útil para você, seu apoio significa muito."
+
+#: crates/ui/src/sponsor.rs:113
 msgid "%@ — set the keys, knobs and lighting of small USB macro keyboards"
 msgstr "%@ — o app que configura as teclas, os botões giratórios e a iluminação de pequenos teclados de macro USB"
 
-#: crates/ui/src/window.rs:76
+#: crates/ui/src/window.rs:83
 msgid "Keys appear here once the keyboard is connected."
 msgstr "As teclas aparecerão aqui quando você conectar o teclado."
 
-#: crates/ui/src/window.rs:90 crates/ui/src/window.rs:332
+#: crates/ui/src/window.rs:97 crates/ui/src/window.rs:339
 msgid "Shape…"
 msgstr "Forma…"
 
-#: crates/ui/src/window.rs:143
+#: crates/ui/src/window.rs:150
 msgid "Download"
 msgstr "Baixar"
 
-#: crates/ui/src/window.rs:330
+#: crates/ui/src/window.rs:337
 msgid "Clear Key"
 msgstr "Limpar Tecla"
 
-#: crates/ui/src/window.rs:339
+#: crates/ui/src/window.rs:346
 msgid "Check for Updates…"
 msgstr "Buscar Atualizações…"
 
-#: crates/ui/src/window.rs:341
+#: crates/ui/src/window.rs:348
 msgid "About %@"
 msgstr "Sobre o App %@"
 
-#: crates/ui/src/window.rs:392
+#: crates/ui/src/window.rs:399
 msgid "%@ is up to date."
 msgstr "O %@ está atualizado."
 
-#: crates/ui/src/window.rs:393
+#: crates/ui/src/window.rs:400
 msgid "Couldn’t check for updates."
 msgstr "Não foi possível buscar atualizações."
 
-#: crates/ui/src/window.rs:400
+#: crates/ui/src/window.rs:407
 msgid "%1$@ %2$@ is available."
 msgstr "O %1$@ %2$@ está disponível."
 
-#: crates/ui/src/window.rs:426
+#: crates/ui/src/window.rs:433
 msgid "Keyboard on USB"
 msgstr "Teclado via USB"
 
-#: crates/ui/src/window.rs:588
+#: crates/ui/src/window.rs:615
+msgid "Read the Keyboard Again?"
+msgstr "Ler o Teclado de Novo?"
+
+#: crates/ui/src/window.rs:616
+msgid "Changing how the app talks to the keyboard reads it again. Changes you haven’t saved will be lost."
+msgstr "Mudar a comunicação lê o teclado de novo. As alterações não salvas serão perdidas."
+
+#: crates/ui/src/window.rs:619
+msgid "Read Again"
+msgstr "Ler de Novo"
+
+#: crates/ui/src/window.rs:621
 msgid "Switch Keyboards?"
 msgstr "Trocar de Teclado?"
 
-#: crates/ui/src/window.rs:589
+#: crates/ui/src/window.rs:621
 msgid "Changes you haven’t saved will be lost."
 msgstr "As alterações não salvas serão perdidas."
 
-#: crates/ui/src/window.rs:591
+#: crates/ui/src/window.rs:621
 msgid "Switch"
 msgstr "Trocar"
 
-#: crates/ui/src/window.rs:627
+#: crates/ui/src/window.rs:661
 msgid "Simulator in use"
 msgstr "Simulador em uso"
 
-#: crates/ui/src/window.rs:630
+#: crates/ui/src/window.rs:664
 msgid "This isn't a real keyboard. Nothing you save here is written to any keyboard."
 msgstr "Este não é um teclado de verdade. O que você salvar aqui não é gravado em nenhum teclado."
 
-#: crates/ui/src/window.rs:638
+#: crates/ui/src/window.rs:672
 msgid "Back to the Keyboard on USB"
 msgstr "Voltar ao teclado via USB"

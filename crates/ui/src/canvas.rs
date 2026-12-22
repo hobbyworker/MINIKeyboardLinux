@@ -1,6 +1,9 @@
 //! The connected keyboard as the view model draws it, turned the way it sits. The body and the caps are
 //! drawn; over each cap lies a button — for clicking, focus, its tooltip and its name for assistive tools. A
 //! key shows its number and what it does.
+//!
+//! Dragging over it goes to the view model, in the drawing's space: a key onto another swaps them, from an empty spot a
+//! rectangle chooses several, and those chosen move together. A press that moves less than a few pixels stays a click.
 
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
@@ -8,7 +11,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gdk, glib, graphene, gsk};
-use presentation::{ControlDrawing, ControlFace, ControlRef, KeyboardDrawing, KnobAction, LayoutRect};
+use presentation::{ControlDrawing, ControlFace, ControlRef, KeyboardDrawing, KnobAction, LayoutPoint, LayoutRect};
 
 use crate::i18n::t;
 use crate::names::{caption_text, control_title};
@@ -38,6 +41,14 @@ impl Placement {
         self.scale
     }
 
+    /// A point in the widget as a point in the drawing's space.
+    pub fn point(&self, x: f64, y: f64) -> LayoutPoint {
+        LayoutPoint::new(
+            self.bounds.x + (x - self.origin_x) / self.scale,
+            self.bounds.y + (y - self.origin_y) / self.scale,
+        )
+    }
+
     pub fn rect(&self, rect: &LayoutRect) -> graphene::Rect {
         graphene::Rect::new(
             (self.origin_x + (rect.x - self.bounds.x) * self.scale) as f32,
@@ -51,6 +62,20 @@ impl Placement {
 /// What a click on a control does.
 type SelectHandler = Rc<dyn Fn(ControlRef)>;
 
+/// A drag over the keyboard, in the drawing's space.
+#[derive(Clone, Copy, Debug)]
+pub enum CanvasDragEvent {
+    Began(LayoutPoint),
+    Moved(LayoutPoint),
+    Ended(LayoutPoint),
+    Cancelled,
+}
+
+type DragHandler = Rc<dyn Fn(CanvasDragEvent)>;
+
+/// How far, in pixels, a press moves before it is a drag rather than a click.
+const DRAG_THRESHOLD: f64 = 6.0;
+
 mod imp {
     use super::*;
 
@@ -59,6 +84,10 @@ mod imp {
         pub(super) drawing: RefCell<Option<KeyboardDrawing>>,
         pub(super) buttons: RefCell<Vec<gtk::Button>>,
         pub(super) on_select: RefCell<Option<SelectHandler>>,
+        pub(super) on_drag: RefCell<Option<DragHandler>>,
+        /// Where the press began, and whether it moved far enough to be a drag.
+        pub(super) press: Cell<Option<(f64, f64)>>,
+        pub(super) dragging: Cell<bool>,
         pub(super) simulated: Cell<bool>,
         /// "Simulator" on the body's top edge, while a simulated keyboard is drawn.
         pub(super) badge: RefCell<Option<gtk::Label>>,
@@ -106,7 +135,7 @@ mod imp {
                 badge.size_allocate(&gtk::Allocation::new(x, y, badge_width, badge_height), -1);
             }
             for (button, control) in self.buttons.borrow().iter().zip(&drawing.controls) {
-                let rect = placement.rect(&control.rect);
+                let rect = placement.rect(&moved(drawing, control));
                 let (minimum_width, ..) = button.measure(gtk::Orientation::Horizontal, -1);
                 let (minimum_height, ..) = button.measure(gtk::Orientation::Vertical, -1);
                 let width = (rect.width().round() as i32).max(minimum_width);
@@ -124,8 +153,18 @@ mod imp {
                     Placement::fit(drawing.bounds, f64::from(widget.width()), f64::from(widget.height()), 14.0);
                 draw_body(snapshot, &placement, drawing, self.simulated.get());
                 let accent = adw::StyleManager::default().accent_color_rgba();
-                for control in &drawing.controls {
-                    draw_control(snapshot, &placement, control, &accent);
+                // What is dragged goes over the rest.
+                for control in drawing.controls.iter().filter(|control| !control.is_dragged) {
+                    draw_control(snapshot, &placement, drawing, control, &accent);
+                }
+                for control in drawing.controls.iter().filter(|control| control.is_dragged) {
+                    draw_control(snapshot, &placement, drawing, control, &accent);
+                }
+                if let Some(marquee) = &drawing.marquee {
+                    let rect = placement.rect(marquee);
+                    let fill = gdk::RGBA::new(accent.red(), accent.green(), accent.blue(), 0.15);
+                    snapshot.append_color(&fill, &rect);
+                    snapshot.append_border(&gsk::RoundedRect::from_rect(rect, 0.0), &[1.0; 4], &[accent; 4]);
                 }
             }
             let mut child = widget.first_child();
@@ -147,6 +186,7 @@ impl Default for KeyboardCanvas {
     fn default() -> Self {
         let canvas: Self = glib::Object::new();
         canvas.set_direction(gtk::TextDirection::Ltr);
+        canvas.watch_drags();
         canvas
     }
 }
@@ -154,6 +194,77 @@ impl Default for KeyboardCanvas {
 impl KeyboardCanvas {
     pub fn connect_select(&self, handler: impl Fn(ControlRef) + 'static) {
         *self.imp().on_select.borrow_mut() = Some(Rc::new(handler));
+    }
+
+    pub fn connect_drag(&self, handler: impl Fn(CanvasDragEvent) + 'static) {
+        *self.imp().on_drag.borrow_mut() = Some(Rc::new(handler));
+    }
+
+    /// Where `x`, `y` in the widget is in the drawing's space.
+    fn layout_point(&self, x: f64, y: f64) -> Option<LayoutPoint> {
+        let drawing = self.imp().drawing.borrow();
+        let bounds = drawing.as_ref()?.bounds;
+        Some(Placement::fit(bounds, f64::from(self.width()), f64::from(self.height()), 14.0).point(x, y))
+    }
+
+    fn send_drag(&self, event: CanvasDragEvent) {
+        let handler = self.imp().on_drag.borrow().clone();
+        if let Some(handler) = handler {
+            handler(event);
+        }
+    }
+
+    /// Watches presses before the buttons do; one that moves far enough is taken from them — then it is no click — and
+    /// becomes a drag.
+    fn watch_drags(&self) {
+        let gesture = gtk::GestureDrag::new();
+        gesture.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let canvas = self.downgrade();
+        gesture.connect_drag_begin(move |_, x, y| {
+            let Some(canvas) = canvas.upgrade() else { return };
+            canvas.imp().press.set(Some((x, y)));
+            canvas.imp().dragging.set(false);
+        });
+        let canvas = self.downgrade();
+        gesture.connect_drag_update(move |gesture, dx, dy| {
+            let Some(canvas) = canvas.upgrade() else { return };
+            let imp = canvas.imp();
+            let Some((x, y)) = imp.press.get() else { return };
+            if !imp.dragging.get() {
+                if dx.hypot(dy) < DRAG_THRESHOLD {
+                    return;
+                }
+                gesture.set_state(gtk::EventSequenceState::Claimed);
+                imp.dragging.set(true);
+                if let Some(start) = canvas.layout_point(x, y) {
+                    canvas.send_drag(CanvasDragEvent::Began(start));
+                }
+            }
+            if let Some(point) = canvas.layout_point(x + dx, y + dy) {
+                canvas.send_drag(CanvasDragEvent::Moved(point));
+            }
+        });
+        let canvas = self.downgrade();
+        gesture.connect_drag_end(move |_, dx, dy| {
+            let Some(canvas) = canvas.upgrade() else { return };
+            let imp = canvas.imp();
+            let press = imp.press.take();
+            if !imp.dragging.replace(false) {
+                return;
+            }
+            if let Some(point) = press.and_then(|(x, y)| canvas.layout_point(x + dx, y + dy)) {
+                canvas.send_drag(CanvasDragEvent::Ended(point));
+            }
+        });
+        let canvas = self.downgrade();
+        gesture.connect_cancel(move |_, _| {
+            let Some(canvas) = canvas.upgrade() else { return };
+            canvas.imp().press.set(None);
+            if canvas.imp().dragging.replace(false) {
+                canvas.send_drag(CanvasDragEvent::Cancelled);
+            }
+        });
+        self.add_controller(gesture);
     }
 
     /// Draws `drawing`; the buttons are made again only when the controls are others.
@@ -224,7 +335,12 @@ impl KeyboardCanvas {
                     .margin_top(3)
                     .build();
                 number.add_css_class("key-number");
+                // A long name breaks after a "+" (see `update_button`), between letters only when a part is too long
+                // for the key — and then with no hyphen put in: "Shift+Su-per+E" read as a word that isn't there.
+                let unhyphenated = gtk::pango::AttrList::new();
+                unhyphenated.insert(gtk::pango::AttrInt::new_insert_hyphens(false));
                 let caption = gtk::Label::builder()
+                    .attributes(&unhyphenated)
                     .wrap(true)
                     .wrap_mode(gtk::pango::WrapMode::WordChar)
                     .lines(3)
@@ -282,7 +398,9 @@ fn update_button(button: &gtk::Button, control: &ControlDrawing) {
         && let Some(caption_label) =
             button.child().and_then(|content| content.last_child()).and_downcast::<gtk::Label>()
     {
-        caption_label.set_label(&caption);
+        // A break after each "+", so "Shift+Super+E" wraps at its keys and not inside "Super". The tooltip and the
+        // accessible name keep the plain text.
+        caption_label.set_label(&caption.replace('+', "+\u{200B}"));
     }
 }
 
@@ -311,9 +429,25 @@ fn draw_body(snapshot: &gtk::Snapshot, placement: &Placement, drawing: &Keyboard
     }
 }
 
-/// A key's cap or a knob's action, its outline showing whether it is selected and whether it changed.
-fn draw_control(snapshot: &gtk::Snapshot, placement: &Placement, control: &ControlDrawing, accent: &gdk::RGBA) {
-    let rect = placement.rect(&control.rect);
+/// Where a control is drawn: in its place, or moved with the drag.
+fn moved(drawing: &KeyboardDrawing, control: &ControlDrawing) -> LayoutRect {
+    match drawing.drag_offset.filter(|_| control.is_dragged) {
+        Some(offset) => LayoutRect { x: control.rect.x + offset.x, y: control.rect.y + offset.y, ..control.rect },
+        None => control.rect,
+    }
+}
+
+/// A key's cap or a knob's action, its outline showing whether it is selected, chosen with others or where a dragged
+/// control would land, and whether it changed.
+fn draw_control(
+    snapshot: &gtk::Snapshot,
+    placement: &Placement,
+    drawing: &KeyboardDrawing,
+    control: &ControlDrawing,
+    accent: &gdk::RGBA,
+) {
+    let rect = placement.rect(&moved(drawing, control));
+    let marked = control.is_selected || control.is_grouped || control.is_drop_target;
     let (radius, top, bottom, outline, outline_width) = match control.face {
         ControlFace::Key(_) => {
             let (top, bottom) = match control.led_color {
@@ -328,12 +462,12 @@ fn draw_control(snapshot: &gtk::Snapshot, placement: &Placement, control: &Contr
                 }
                 None => (rgba(0.46, 1.0), rgba(0.38, 1.0)),
             };
-            let (outline, width) = if control.is_selected { (*accent, 3.0) } else { (rgba(1.0, 0.15), 1.0) };
+            let (outline, width) = if marked { (*accent, 3.0) } else { (rgba(1.0, 0.15), 1.0) };
             ((10.0 * placement.scale()) as f32, top, bottom, outline, width)
         }
         ControlFace::Knob(action) => {
             let shade = if action == KnobAction::Press { 0.46 } else { 0.36 };
-            let (outline, width) = if control.is_selected {
+            let (outline, width) = if marked {
                 (*accent, 3.0)
             } else if control.caption.is_assigned() {
                 (gdk::RGBA::new(0.2, 0.82, 0.48, 0.75), 1.5)
@@ -351,6 +485,9 @@ fn draw_control(snapshot: &gtk::Snapshot, placement: &Placement, control: &Contr
         &graphene::Point::new(rect.x(), rect.y() + rect.height()),
         &[gsk::ColorStop::new(0.0, top), gsk::ColorStop::new(1.0, bottom)],
     );
+    if control.is_drop_target {
+        snapshot.append_color(&gdk::RGBA::new(accent.red(), accent.green(), accent.blue(), 0.35), &rect);
+    }
     snapshot.pop();
     snapshot.append_border(&rounded, &[outline_width; 4], &[outline; 4]);
     if control.is_changed {

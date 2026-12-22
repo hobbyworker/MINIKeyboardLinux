@@ -11,6 +11,7 @@ mod keyboards;
 mod layout;
 mod layouts;
 mod lighting;
+mod options;
 pub mod ports;
 mod support;
 pub mod usecases;
@@ -23,9 +24,12 @@ pub use connection::{
     KeyboardDeviceError, UsagePair,
 };
 pub use grid::{GridLimits, GridShape};
-pub use keyboards::{CommandSet, KeyboardFamily, KeyboardIdentification, KeyboardIdentity, RecordFormat, UsbIdentity};
+pub use keyboards::{
+    CommandSet, FormatSettlement, KeyboardFamily, KeyboardIdentification, KeyboardIdentity, RecordFormat, UsbIdentity,
+};
 pub use layout::{ControlId, KeyboardLayout, KnobPart, Rotation};
 pub use lighting::{KeyColor, LayerLighting, LightColor, LightingSupport};
+pub use options::{Availability, K8890Extension, K8890Extensions, KeyboardModel, KeyboardOptions, RecordFormatChoice};
 pub use support::{
     DeviceLogEntry, DeviceLogEvent, KeyboardSource, LayoutProfile, LogContent, ResolvedLayout, SimulatedKind,
     SimulatedModel, Source,

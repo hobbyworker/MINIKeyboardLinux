@@ -141,12 +141,19 @@ ese teclado. **Registro del dispositivo** muestra todos los informes escritos y 
    para el `1189:8890`, el número de teclas, de teclas por fila y de botones giratorios— y cómo está colocado delante
    de ti. La app recuerda ambas cosas para ese ID USB. Más adelante puedes cambiarlas con **Forma…** y **Girar**
    (Ctrl+T). Un teclado que indica su forma solo se puede girar.
-3. Elige una capa y, en el dibujo del teclado, una tecla o una acción de un botón giratorio.
+3. Elige una capa y, en el dibujo del teclado, una tecla o una acción de un botón giratorio. Arrastra una tecla o una
+   acción de un botón giratorio sobre otra para intercambiarlas. Arrastra desde un espacio vacío para seleccionar
+   varias y, después, arrastra una de ellas para moverlas todas.
 4. Asígnale una acción:
    - **Teclas** — mantén presionadas las teclas de modificación (Ctrl, Alt, Shift, Super y las de la derecha) y haz
      clic en las teclas; cada clic agrega una pulsación. **Solo modificadores** convierte la tecla en una tecla de
      modificación. **QWERTY** coloca las teclas como en un teclado completo y **ABC**, por grupos. Solo puedes hacer
      clic en las teclas que admite el teclado.
+   - **Escribir con el teclado**, junto a **QWERTY** y **ABC** — presiona las teclas en tu propio teclado en lugar de
+     hacer clic en ellas. Se incluyen los modificadores que mantengas presionados y, si presionas solo modificadores,
+     la tecla se convierte en una tecla de modificación. Mientras esté activado, los atajos van a la tecla, no a la
+     app. En Wayland también van a la tecla Super, Alt+Tab y los demás atajos del escritorio: GNOME pregunta la
+     primera vez y Super+Esc se los devuelve. En X11 se los queda el escritorio.
    - **Multimedia**, **Mouse** — sustituyen lo que hacía la tecla.
    - **LED** — la iluminación de la capa. En el firmware nuevo, elige una de las teclas 1–16 para darle un color.
    - **Demora** — en el firmware que guarda las demoras.
@@ -157,11 +164,23 @@ En **Preferencias** (Ctrl+,) eliges el idioma de la interfaz (uno de los 22 o el
 oscuro. En una compilación con feed de actualizaciones, su página General incluye la búsqueda automática de
 actualizaciones. En **Acerca de MINIKeyboard** ves la versión y las licencias de código abierto.
 
-En **Preferencias ▸ General ▸ Soluciones para fallos del firmware**, **Evitar la repetición de teclas tras cambiar la
-iluminación** está activado de forma predeterminada. El firmware del `1189:8890` repite sin parar el primer carácter
-de una tecla después de guardar la iluminación (el software del fabricante hace lo mismo), así que la app envía una
-orden de guardado más, sin ninguna tecla, después de la iluminación. Si lo desactivas, la app envía solo lo mismo que
-el software del fabricante. Además, este teclado olvida su iluminación al desconectarlo.
+**Preferencias ▸ Teclados** tiene opciones para cada teclado que hayas conectado. Los teclados que indican lo mismo
+las comparten.
+
+En **Preferencias ▸ Teclados ▸ Soluciones para fallos del firmware**, **Evitar la repetición de teclas tras cambiar
+la iluminación** está activado de forma predeterminada. El firmware del `1189:8890` repite sin parar el primer
+carácter de una tecla después de guardar la iluminación (el software del fabricante hace lo mismo), así que la app
+envía una orden de guardado más, sin ninguna tecla, después de la iluminación. Si lo desactivas, la app envía solo lo
+mismo que el software del fabricante. Además, este teclado olvida su iluminación al desconectarlo.
+
+En el `1189:8890`, **F13–F24** y **Más teclas multimedia** agregan teclas que el software del fabricante no ofrece.
+Se han probado en un teclado con el ID de informe 3, donde están activadas desde el principio. Con el ID de informe 0
+o 2, F13–F24 no se han probado y empiezan desactivadas, y las demás teclas multimedia no se pueden agregar.
+
+En un teclado que indica su tipo, **Comunicación** define cómo habla la app con él. **Automático** sigue el tipo
+indicado y pregunta de las dos maneras a un tipo que aún no se ha probado; **Antiguo** y **Estándar** fijan una de
+ellas. Si las teclas no se leen o no se guardan bien, prueba otra opción. También está en **Información del teclado**
+(ⓘ).
 
 ## Estructura
 
@@ -192,7 +211,7 @@ El objetivo es cero advertencias. Las advertencias se corrigen, no se desactivan
   muestra lo que se ha definido en ella.
 - Un teclado abierto cada vez. Si hay varios conectados, el botón junto al estado de conexión elige cuál; la app abre
   el que se eligió la última vez o, si no, el primero que encuentra, empezando por un `1189:8890`.
-- No hay acciones para mover el mouse ni para arrastrar.
+- Una tecla no puede mover el mouse ni arrastrar.
 
 ## Licencia
 

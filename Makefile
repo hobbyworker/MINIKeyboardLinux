@@ -42,6 +42,9 @@ install: install-locale  ## after `make build`: the program, translations, deskt
 	install -Dm644 data/$(APP_ID).desktop -t $(SHARE)/applications
 	install -Dm644 data/$(APP_ID).metainfo.xml -t $(SHARE)/metainfo
 	install -Dm644 data/icons/hicolor/scalable/apps/$(APP_ID).svg -t $(SHARE)/icons/hicolor/scalable/apps
+	@for size in 16x16 22x22 24x24 32x32 48x48; do \
+		install -Dm644 data/icons/hicolor/$$size/apps/$(APP_ID).png -t $(SHARE)/icons/hicolor/$$size/apps; \
+	done
 	install -Dm644 data/icons/hicolor/symbolic/apps/$(APP_ID)-symbolic.svg -t $(SHARE)/icons/hicolor/symbolic/apps
 	install -Dm644 LICENSE LICENSES/CC-BY-SA-4.0.txt -t $(SHARE)/licenses/$(APP_ID)
 	$(if $(findstring sponsor,$(FEATURES)),install -Dm644 vendor/supportkit/LICENSE vendor/supportkit/LICENSES/*.txt -t $(SHARE)/licenses/$(APP_ID)/supportkit)

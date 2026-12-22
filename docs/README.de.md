@@ -141,12 +141,19 @@ jede Antwort.
    aus der App des Herstellers, bei der `1189:8890` die Zahl der Tasten, der Tasten pro Reihe und der Drehknöpfe – und
    wie sie vor dir liegt. Die App merkt sich beides für diese USB-ID. Später änderst du das mit **Form…** und
    **Drehen** (Ctrl+T); eine Tastatur, die ihre Form angegeben hat, lässt sich nur drehen.
-3. Wähle eine Ebene und dann auf der Tastatur die Taste oder die Drehknopf-Aktion.
+3. Wähle eine Ebene und dann auf der Tastatur die Taste oder die Drehknopf-Aktion. Zieh eine Taste oder
+   Drehknopf-Aktion auf eine andere, um die beiden zu tauschen. Zieh von einer leeren Stelle aus, um mehrere
+   auszuwählen, und dann eine davon, um alle zu verschieben.
 4. Gib ihr eine Aktion:
    - **Tasten** – Halte Sondertasten gedrückt (Ctrl, Alt, Shift, Super und die rechten), dann klicke auf Tasten; jeder
      Klick fügt einen Tastendruck hinzu. **Nur Sondertasten** macht die Taste zur Sondertaste. **QWERTY** ordnet die
      Tasten wie auf einer Tastatur in voller Größe an, **ABC** in Gruppen; anklicken lassen sich nur Tasten, die die
      Tastatur annimmt.
+   - **Auf Tastatur tippen**, neben **QWERTY** und **ABC** – drücke die Tasten auf deiner eigenen Tastatur, statt sie
+     anzuklicken. Gehaltene Sondertasten kommen mit, und Sondertasten allein machen die Taste zur Sondertaste. Solange
+     es aktiv ist, gehen Kurzbefehle an die Taste, nicht an die App. Unter Wayland gilt das auch für Super, Alt+Tab
+     und die übrigen Tastenkürzel der Arbeitsumgebung – GNOME fragt beim ersten Mal, und Super+Esc gibt sie zurück.
+     Unter X11 bleiben sie bei der Arbeitsumgebung.
    - **Multimedia**, **Maus** – ersetzen, was die Taste vorher tat.
    - **LED** – die Beleuchtung der Ebene; bei neuerer Firmware wählst du eine der Tasten 1–16 aus, um ihr eine Farbe
      zu geben.
@@ -158,11 +165,24 @@ In den **Einstellungen** (Ctrl+,) wählst du die Sprache der Oberfläche (eine d
 oder Dunkel; in einem Build mit Update-Feed findest du dort unter „Allgemein“ die automatische Suche nach Updates.
 Unter **Über „MINIKeyboard“** stehen die Version und die Open-Source-Lizenzen.
 
-**Tastenwiederholung nach dem Ändern der Beleuchtung verhindern** (**Einstellungen ▸ Allgemein ▸ Firmware-Fehler
+**Einstellungen ▸ Tastaturen** enthält Optionen für jede Tastatur, die du schon einmal angeschlossen hast. Tastaturen,
+die dasselbe melden, teilen sie sich.
+
+**Tastenwiederholung nach dem Ändern der Beleuchtung verhindern** (**Einstellungen ▸ Tastaturen ▸ Firmware-Fehler
 umgehen**) ist standardmäßig aktiviert. Die Firmware der `1189:8890` wiederholt nach dem Sichern der Beleuchtung das
 erste Zeichen einer Taste endlos – die Software des Herstellers verhält sich genauso –, darum sendet die App nach der
 Beleuchtung noch einen Sicherungsbefehl ohne Taste. Ist die Option deaktiviert, sendet die App nur das, was auch die
 Software des Herstellers sendet. Diese Tastatur vergisst ihre Beleuchtung außerdem, wenn man sie absteckt.
+
+Bei der `1189:8890` fügen **F13–F24** und **Weitere Multimediatasten** Tasten hinzu, die die Software des Herstellers
+nicht bietet. Getestet sind sie mit einer Tastatur mit Report-ID 3; dort sind sie von Anfang an aktiv. Mit Report-ID 0
+oder 2 ist F13–F24 nicht getestet und zunächst deaktiviert, und die weiteren Multimediatasten lassen sich nicht
+hinzufügen.
+
+Bei einer Tastatur, die ihren Typ meldet, legt **Kommunikation** fest, wie die App mit ihr spricht. **Automatisch**
+richtet sich nach dem gemeldeten Typ und fragt einen noch nicht getesteten Typ auf beide Arten ab; **Älter** und
+**Standard** legen eine davon fest. Werden Tasten nicht richtig gelesen oder gesichert, probiere eine andere. Du
+findest die Option auch unter **Tastaturinformationen** (ⓘ).
 
 ## Aufbau
 
@@ -194,7 +214,7 @@ Null Warnungen ist der Maßstab. Warnungen werden behoben, nicht abgeschaltet.
 - Immer nur eine Tastatur ist geöffnet. Sind mehrere angeschlossen, wählt die Schaltfläche neben dem
   Verbindungsstatus, welche; die App öffnet die zuletzt gewählte, sonst die erste, die sie findet – eine `1189:8890`
   zuerst.
-- Mausbewegungen und Ziehen werden nicht angeboten.
+- Eine Taste kann weder die Maus bewegen noch etwas ziehen.
 
 ## Lizenz
 

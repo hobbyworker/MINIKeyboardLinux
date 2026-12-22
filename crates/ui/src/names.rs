@@ -1,8 +1,9 @@
 //! What the app calls things, in the user's language. The view models name nothing a user reads.
 
 use presentation::{
-    ActionCaption, ChannelPath, ControlTitle, EditorTab, InfoChannel, InfoCommands, InterfaceRole, KeyGroupKind,
-    KeyUsage, KnobAction, LedColor, LogEvent, MediaChoice, ModifierKey, MouseChoice, Notice, SimulatorKind,
+    ActionCaption, ChannelPath, CommunicationChoice, CommunicationFormat, CommunicationSettlement, CommunicationState,
+    ControlTitle, EditorTab, InfoChannel, InfoCommands, InterfaceRole, KeyGroupKind, KeyUsage, KnobAction, LedColor,
+    LogEvent, MediaChoice, ModifierKey, MouseChoice, Notice, SimulatorKind,
 };
 
 use crate::i18n::{t, tf};
@@ -213,6 +214,9 @@ pub fn notice_message(notice: Notice) -> String {
         Notice::NothingToSave => t("Nothing to save — no key has changed."),
         Notice::IdentifyFailed => t("The keyboard couldn’t be asked what it is."),
         Notice::ReadFailed => t("Reading from the keyboard failed."),
+        Notice::ReadFailedTryOtherFormat => {
+            t("Reading from the keyboard failed. Try changing Communication in Keyboard Information (ⓘ).")
+        }
         Notice::ReadIncomplete => t("Some keys or knobs couldn’t be read. They’re shown as before."),
         Notice::UntestedFirmware(kind) => tf(
             "This keyboard’s firmware (type %lld) hasn’t been tested yet. If keys read or save wrong, please report it with the device log.",
@@ -222,6 +226,8 @@ pub fn notice_message(notice: Notice) -> String {
         Notice::KeyboardGone => t("The keyboard is no longer connected."),
         Notice::Full(limit) => tf("A key holds up to %lld presses.", &[&limit]),
         Notice::SelectControlFirst => t("Select a key or knob."),
+        Notice::CannotMoveThere => t("They can’t all be moved there."),
+        Notice::KeyNotTaken => t("This keyboard doesn’t take this key."),
         Notice::ModifiersOnlyAlone => {
             t("Modifiers alone make the key a modifier key, so they can’t go with other presses.")
         }
@@ -338,4 +344,40 @@ pub fn commands_text(commands: InfoCommands) -> String {
         InfoCommands::Unidentified => t("884x · Doesn’t Answer Identification"),
         InfoCommands::Unknown => "—".to_owned(),
     }
+}
+
+pub fn communication_title(choice: CommunicationChoice) -> String {
+    match choice {
+        CommunicationChoice::Automatic => t("Automatic"),
+        CommunicationChoice::Legacy => t("Legacy"),
+        CommunicationChoice::Standard => t("Standard"),
+    }
+}
+
+pub fn communication_detail(choice: CommunicationChoice) -> String {
+    match choice {
+        CommunicationChoice::Automatic => t(
+            "By the type the keyboard reports. A type not tested yet is asked both ways, and talked to the way it answers.",
+        ),
+        CommunicationChoice::Legacy => t("The older format, used by keyboards that report a type below 10."),
+        CommunicationChoice::Standard => t("The newer format, used by keyboards that report type 10 or above."),
+    }
+}
+
+/// What is in use while the keyboard is connected, and why — and whether it is a guess, which is shown as a warning.
+pub fn communication_status(communication: &CommunicationState) -> Option<(String, bool)> {
+    let (in_use, settlement) = (communication.in_use?, communication.settlement?);
+    let format = match in_use {
+        CommunicationFormat::Standard => t("Standard"),
+        CommunicationFormat::Legacy => t("Legacy"),
+    };
+    let text = match settlement {
+        CommunicationSettlement::ByType => tf("In use: %@ — by the type the keyboard reports.", &[&format]),
+        CommunicationSettlement::Chosen => tf("In use: %@ — as chosen.", &[&format]),
+        CommunicationSettlement::Answered => tf("In use: %@ — the keyboard answered it.", &[&format]),
+        CommunicationSettlement::Unanswered => {
+            tf("In use: %@ — the keyboard answered neither way, so this is a guess.", &[&format])
+        }
+    };
+    Some((text, settlement == CommunicationSettlement::Unanswered))
 }

@@ -140,12 +140,19 @@ l’app si avvia direttamente con una di queste. **Registro dispositivo** mostra
    del produttore oppure, per la `1189:8890`, il numero di tasti, di tasti per riga e di manopole – e come è
    posizionata davanti a te. L’app ricorda entrambe le cose per quell’ID USB. In seguito le cambi con **Forma…** e
    **Ruota** (Ctrl+T); una tastiera che ha indicato la propria forma si può solo ruotare.
-3. Scegli un livello, poi il tasto o l’azione della manopola sulla tastiera.
+3. Scegli un livello, poi il tasto o l’azione della manopola sulla tastiera. Trascina un tasto o un’azione di una
+   manopola su un altro per scambiarli. Trascina da uno spazio vuoto per selezionarne diversi, poi trascinane uno per
+   spostarli tutti.
 4. Assegna un’azione:
    - **Tasti** – tieni premuti i modificatori (Ctrl, Alt, Shift, Super e quelli a destra), poi fai clic sui tasti;
      ogni clic aggiunge una pressione. **Solo modificatori** trasforma il tasto in un tasto modificatore. **QWERTY**
      dispone i tasti come su una tastiera completa, **ABC** per gruppi; si può fare clic solo sui tasti che la
      tastiera accetta.
+   - **Digita sulla tastiera**, accanto a **QWERTY** e **ABC** – premi i tasti sulla tua tastiera invece di farci
+     clic. I modificatori tenuti premuti vengono inclusi e, se premi solo modificatori, il tasto diventa un tasto
+     modificatore. Finché è attivo, le abbreviazioni vanno al tasto, non all’app. Su Wayland vale anche per Super,
+     Alt+Tab e le altre scorciatoie del desktop: GNOME lo chiede la prima volta e Super+Esc gliele restituisce. Su X11
+     restano al desktop.
    - **Multimedia**, **Mouse** – sostituiscono ciò che faceva il tasto.
    - **LED** – l’illuminazione del livello; con il firmware più recente, seleziona uno dei tasti 1–16 per assegnargli
      un colore.
@@ -157,11 +164,24 @@ Nelle **Preferenze** (Ctrl+,) scegli la lingua dell’interfaccia (una delle 22,
 chiaro o scuro; in una build con un feed degli aggiornamenti, la loro pagina Generali contiene la ricerca automatica
 degli aggiornamenti. In **Informazioni su MINIKeyboard** trovi la versione e le licenze open source.
 
-In **Preferenze ▸ Generali ▸ Soluzioni per i bug del firmware**, **Evita la ripetizione dei tasti dopo aver cambiato
+**Preferenze ▸ Tastiere** contiene le opzioni di ogni tastiera che hai collegato. Le tastiere che indicano le stesse
+cose le condividono.
+
+In **Preferenze ▸ Tastiere ▸ Soluzioni per i bug del firmware**, **Evita la ripetizione dei tasti dopo aver cambiato
 l’illuminazione** è attivo per impostazione predefinita. Dopo il salvataggio dell’illuminazione, il firmware della
 `1189:8890` ripete all’infinito il primo carattere di un tasto (il software del produttore fa lo stesso), quindi l’app
 invia un ulteriore comando di salvataggio, senza tasti, dopo l’illuminazione. Se lo disattivi, l’app invia solo ciò
 che invia il software del produttore. Questa tastiera, inoltre, dimentica l’illuminazione quando la scolleghi.
+
+Per la `1189:8890`, **F13–F24** e **Altri tasti multimediali** aggiungono tasti che il software del produttore non
+offre. Sono stati provati su una tastiera con ID report 3, dove sono attivi fin dall’inizio. Con ID report 0 o 2,
+F13–F24 non sono stati provati e all’inizio sono disattivati, mentre gli altri tasti multimediali non si possono
+aggiungere.
+
+Per una tastiera che indica il proprio tipo, **Comunicazione** stabilisce come l’app le parla. **Automatico** segue il
+tipo indicato e interroga in entrambi i modi un tipo non ancora provato; **Precedente** e **Standard** ne fissano uno.
+Se i tasti non vengono letti o salvati correttamente, prova un’altra opzione. Si trova anche in **Informazioni sulla
+tastiera** (ⓘ).
 
 ## Struttura
 
@@ -192,7 +212,7 @@ Zero avvisi è il requisito. Gli avvisi si correggono, non si disattivano.
   vede solo ciò che è stato impostato nell’app.
 - Una tastiera aperta alla volta. Se ne sono collegate diverse, il pulsante accanto allo stato della connessione
   sceglie quale; l’app apre quella scelta l’ultima volta, altrimenti la prima che trova – prima una `1189:8890`.
-- Lo spostamento del mouse e il trascinamento non sono disponibili.
+- Un tasto non può spostare il mouse né trascinare.
 
 ## Licenza
 

@@ -1,9 +1,14 @@
 //! What each part of the window draws, in the presentation's types.
 
+use std::collections::BTreeSet;
+
 use domain::{
-    CommandSet, ControlId, DelaySupport, GridShape, KeyAction, KeyboardLayout, LayerLighting, LightingSupport,
-    Rotation, Source,
+    CommandSet, ControlId, DelaySupport, GridShape, KeyAction, KeyboardLayout, KeyboardModel, LayerLighting,
+    LightingSupport, Rotation, Source,
 };
+
+use crate::arrange::{CanvasDrag, LayoutPoint, rect};
+use crate::options::CommunicationState;
 
 use crate::choices::{ActionCaption, ControlRef, KnobAction, LedColor, MediaChoice, ModifierKey, MouseChoice, Rgb};
 use crate::drawing::LayoutGeometry;
@@ -40,7 +45,14 @@ impl EditorModel {
 
     pub fn keyboard_info(&self) -> Option<KeyboardInfo> {
         let state = self.state();
-        state.keyboard().map(|keyboard| KeyboardInfo::of(keyboard, state.identification.as_ref()))
+        let keyboard = state.keyboard()?;
+        let communication = match (state.current_model(), state.current_options()) {
+            (Some(KeyboardModel::Identified { .. }), Some(options)) => {
+                Some(CommunicationState::of(options.record_format, state.identification.as_ref()))
+            }
+            _ => None,
+        };
+        Some(KeyboardInfo::of(keyboard, state.identification.as_ref(), communication))
     }
 
     /// The keyboards plugged in, to choose which is open — only when there is more than one.
@@ -72,7 +84,20 @@ impl EditorModel {
     pub fn drawing(&self) -> Option<KeyboardDrawing> {
         let state = self.state();
         let resolved = state.resolved_layout.as_ref()?;
-        let geometry = LayoutGeometry::of(&resolved.layout)?.rotated(resolved.rotation);
+        let geometry = state.drawn_geometry()?;
+        let (mut dragged, mut targets) = (BTreeSet::new(), BTreeSet::new());
+        let (mut marquee, mut drag_offset) = (None, None);
+        match &state.drag {
+            Some(CanvasDrag::Marquee { start, current }) => marquee = Some(rect(*start, *current)),
+            Some(CanvasDrag::Moving { controls, start, current, moves, .. }) => {
+                dragged.clone_from(controls);
+                drag_offset = Some(LayoutPoint::new(current.x - start.x, current.y - start.y));
+                if let Some(moves) = moves {
+                    targets = moves.iter().filter(|(_, source)| controls.contains(source)).map(|(c, _)| *c).collect();
+                }
+            }
+            None => {}
+        }
         let controls = resolved
             .layout
             .controls
@@ -93,10 +118,20 @@ impl EditorModel {
                     led_color: (state.tab == EditorTab::Lighting)
                         .then(|| state.key_color(*control).map(Rgb::of))
                         .flatten(),
+                    is_grouped: state.group.contains(control),
+                    is_dragged: dragged.contains(control),
+                    is_drop_target: targets.contains(control),
                 })
             })
             .collect();
-        Some(KeyboardDrawing { frame: geometry.frame, bounds: geometry.bounds(), controls })
+        Some(KeyboardDrawing {
+            frame: geometry.frame,
+            bounds: geometry.bounds(),
+            controls,
+            marquee,
+            drag_offset,
+            group_count: state.group.len(),
+        })
     }
 
     // Selection

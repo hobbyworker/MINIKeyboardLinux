@@ -5,11 +5,16 @@ use crate::grid::GridLimits;
 use crate::keyboards::{CommandSet, RecordFormat};
 use crate::layout::{ControlId, KeyboardLayout, KnobPart};
 use crate::lighting::LightingSupport;
+use crate::options::{K8890Extensions, KeyboardOptions};
 
-/// What a connected keyboard can hold and do, from the commands it takes.
+/// What a connected keyboard can hold and do, from the commands it takes — and on the 1189:8890, what the user opened
+/// beyond its vendor tool ([`K8890Extension`](crate::K8890Extension)).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct KeyboardCapabilities {
     pub commands: CommandSet,
+    /// The 1189:8890's extensions turned on; nothing on other keyboards, and an extension its report ID can't take
+    /// stays off.
+    pub extensions: K8890Extensions,
 }
 
 /// How a keyboard keeps waits.
@@ -33,8 +38,24 @@ pub enum ReadSupport {
 
 impl KeyboardCapabilities {
     pub const fn new(commands: CommandSet) -> Self {
-        Self { commands }
+        Self { commands, extensions: K8890Extensions::NONE }
     }
+
+    pub fn with_extensions(commands: CommandSet, extensions: K8890Extensions) -> Self {
+        let extensions = match commands {
+            CommandSet::Packets { report_id } => extensions.available_on(report_id),
+            CommandSet::Records(_) => K8890Extensions::NONE,
+        };
+        Self { commands, extensions }
+    }
+
+    /// With `options` the keyboard's: the extensions it turns on.
+    pub fn with_options(commands: CommandSet, options: Option<&KeyboardOptions>) -> Self {
+        Self::with_extensions(commands, options.map_or(K8890Extensions::NONE, |options| options.extensions))
+    }
+
+    /// F13–F24.
+    pub const FUNCTION_KEYS: RangeInclusive<u8> = 0x68..=0x73;
 
     /// The 8890 with report ID 0 takes no layer command; every other keyboard has three layers.
     pub fn layer_count(&self) -> usize {
@@ -70,12 +91,16 @@ impl KeyboardCapabilities {
 
     /// Whether the keyboard is given `key`, a usage on the HID keyboard page — the keys its vendor tool
     /// offers. The Windows tool for the 8890 has 95: A (0x04) to Keypad . (0x63) and Menu (0x65), without
-    /// the two non-US keys (0x32, 0x64) or Keypad Enter (0x58). The cross-platform app has every usage from
-    /// 0x04 to 0x65, and F13–F24 (0x68–0x73).
+    /// the two non-US keys (0x32, 0x64) or Keypad Enter (0x58) — and F13–F24 when the user opens them. The
+    /// cross-platform app has every usage from 0x04 to 0x65, and F13–F24 (0x68–0x73).
     pub fn takes(&self, key: u8) -> bool {
         match self.commands {
-            CommandSet::Packets { .. } => (0x04..=0x63).contains(&key) && key != 0x32 && key != 0x58 || key == 0x65,
-            CommandSet::Records(_) => (0x04..=0x65).contains(&key) || (0x68..=0x73).contains(&key),
+            CommandSet::Packets { .. } => {
+                (0x04..=0x63).contains(&key) && key != 0x32 && key != 0x58
+                    || key == 0x65
+                    || self.extensions.function_keys && Self::FUNCTION_KEYS.contains(&key)
+            }
+            CommandSet::Records(_) => (0x04..=0x65).contains(&key) || Self::FUNCTION_KEYS.contains(&key),
         }
     }
 
@@ -94,7 +119,9 @@ impl KeyboardCapabilities {
 
     pub fn media_keys(&self) -> &'static [MediaKey] {
         match self.commands {
-            // Report ID 3 takes any consumer usage, but the Windows tool offers its six on every report ID.
+            // Report ID 3 takes any consumer usage, but the Windows tool offers its six on every report ID — the rest
+            // only when the user opens them.
+            CommandSet::Packets { .. } if self.extensions.media_keys => &MediaKey::ALL,
             CommandSet::Packets { .. } => &MediaKey::BASIC,
             CommandSet::Records(_) => &MediaKey::ALL,
         }

@@ -140,12 +140,19 @@ respostas.
    fabricante ou, no `1189:8890`, o número de teclas, de teclas por fila e de botões rotativos — e a posição em que
    fica à sua frente. A app guarda as duas coisas para esse ID USB. Depois, pode alterá-las com **Forma…** e
    **Rodar** (Ctrl+T). Um teclado que indicou a forma só pode ser rodado.
-3. Escolha uma camada e, no desenho do teclado, uma tecla ou uma ação de botão rotativo.
+3. Escolha uma camada e, no desenho do teclado, uma tecla ou uma ação de botão rotativo. Arraste uma tecla ou uma
+   ação de botão rotativo para outra para as trocar. Arraste a partir de um espaço vazio para selecionar várias e,
+   depois, arraste uma delas para mover todas.
 4. Atribua uma ação:
    - **Teclas** — mantenha premidas as teclas modificadoras (Ctrl, Alt, Shift, Super e as do lado direito) e clique
      nas teclas; cada clique adiciona um toque. **Só modificadoras** transforma a tecla numa tecla modificadora.
      **QWERTY** dispõe as teclas como num teclado completo e **ABC**, em grupos. Só é possível clicar nas teclas que
      o teclado aceita.
+   - **Escrever no teclado**, ao lado de **QWERTY** e **ABC** — prima as teclas no seu próprio teclado em vez de
+     clicar nelas. As modificadoras premidas vão também, e só modificadoras transformam a tecla numa tecla
+     modificadora. Enquanto estiver ativado, os atalhos vão para a tecla, não para a app. No Wayland, o mesmo se
+     aplica a Super, Alt+Tab e aos outros atalhos do ambiente de trabalho — o GNOME pergunta da primeira vez e
+     Super+Esc devolve-os. No X11, ficam com o ambiente de trabalho.
    - **Multimédia**, **Rato** — substituem o que a tecla fazia.
    - **LED** — a iluminação da camada. No firmware novo, escolha uma das teclas 1–16 para lhe dar uma cor.
    - **Atraso** — no firmware que guarda os atrasos.
@@ -156,11 +163,22 @@ Em **Preferências** (Ctrl+,), escolhe o idioma da interface (um dos 22 ou o do 
 ou escuros. Numa compilação com feed de atualizações, a página Geral tem a procura automática de atualizações. Em
 **Acerca do MINIKeyboard**, vê a versão e as licenças de código aberto.
 
-Em **Preferências ▸ Geral ▸ Contornar erros do firmware**, **Evitar a repetição de teclas após alterar a
+**Preferências ▸ Teclados** tem opções para cada teclado que já ligou. Os teclados que indicam o mesmo
+partilham-nas.
+
+Em **Preferências ▸ Teclados ▸ Contornar erros do firmware**, **Evitar a repetição de teclas após alterar a
 iluminação** vem ativado por predefinição. O firmware do `1189:8890` repete sem parar o primeiro carácter de uma
 tecla depois de a iluminação ser guardada (o software do fabricante faz o mesmo), por isso a app envia mais um
 comando de guardar, sem nenhuma tecla, depois da iluminação. Desativado, a app envia apenas o mesmo que o software
 do fabricante. Este teclado também se esquece da iluminação quando é desligado.
+
+No `1189:8890`, **F13–F24** e **Mais teclas multimédia** adicionam teclas que o software do fabricante não oferece.
+Foram testadas num teclado com ID do relatório 3, onde já vêm ativadas. Com ID do relatório 0 ou 2, F13–F24 não
+foram testadas e começam desativadas, e as outras teclas multimédia não podem ser adicionadas.
+
+Num teclado que indica o tipo, **Comunicação** define como a app fala com ele. **Automático** segue o tipo indicado
+e pergunta das duas formas a um tipo ainda não testado; **Antigo** e **Padrão** fixam uma delas. Se as teclas não
+forem lidas ou guardadas corretamente, experimente outra opção. Também está em **Informações do teclado** (ⓘ).
 
 ## Estrutura
 
@@ -191,7 +209,7 @@ Zero avisos é a regra. Os avisos corrigem-se, não se desativam.
   só o que foi definido nela.
 - Um teclado aberto de cada vez. Com vários ligados, o botão ao lado do estado da ligação escolhe qual; a app abre o
   escolhido da última vez ou, se não houver, o primeiro que encontrar — um `1189:8890` primeiro.
-- Não há ações para mover o rato nem para arrastar.
+- Uma tecla não pode mover o rato nem arrastar.
 
 ## Licença
 

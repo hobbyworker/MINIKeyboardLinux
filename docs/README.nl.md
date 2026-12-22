@@ -12,6 +12,7 @@
 <p align="center"><a href="https://mini-kb.hobbyworker.me/nl/">Website</a> · <a href="https://hobbyworker.me/nl/projects/minikeyboard/">Blog</a> · <a href="mailto:support@hobbyworker.me">Contact</a></p>
 
 <p align="center"><a href="../README.md">English</a> · <a href="README.ko.md">한국어</a> · <a href="README.ar.md">العربية</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.es-419.md">Español (Latinoamérica)</a> · <a href="README.fr.md">Français</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a> · <b>Nederlands</b> · <a href="README.pl.md">Polski</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.pt-PT.md">Português (Portugal)</a> · <a href="README.ru.md">Русский</a> · <a href="README.sv.md">Svenska</a> · <a href="README.th.md">ไทย</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a></p>
+
 Een Linux-app die toetsinstellingen naar kleine USB-macrotoetsenborden schrijft – de toetsenborden die te koop zijn
 met alles van één draaiknop tot 21 toetsen, en met maximaal vier draaiknoppen. Voor elke actie van een toets of
 draaiknop (linksom draaien, indrukken, rechtsom draaien) stelt de app op de lagen 1–3 toetsaanslagen, een mediatoets
@@ -138,12 +139,19 @@ aan (de andere report-ID's van de `1189:8890`, oudere firmware), en `MINIKEYBOAR
    de app van de fabrikant, of voor de `1189:8890` het aantal toetsen, toetsen per rij en draaiknoppen – en hoe het
    voor je ligt. De app onthoudt beide voor die USB-ID. Met **Vorm…** en **Roteer** (Ctrl+T) wijzig je ze later; een
    toetsenbord dat zijn vorm heeft doorgegeven, kun je alleen roteren.
-3. Kies een laag en daarna op het toetsenbord de toets of de actie van de draaiknop.
+3. Kies een laag en daarna op het toetsenbord de toets of de actie van de draaiknop. Sleep een toets of een actie van
+   een draaiknop naar een andere om ze om te wisselen. Sleep vanaf een lege plek om er meerdere te selecteren en
+   sleep er daarna een van om ze allemaal te verplaatsen.
 4. Geef er een actie aan:
    - **Toetsen** – houd speciale toetsen ingedrukt (Ctrl, Alt, Shift, Super en die aan de rechterkant) en klik dan
      op toetsen; elke klik voegt een toetsaanslag toe. **Alleen speciale toetsen** maakt van de toets een speciale
      toets. **QWERTY** legt de toetsen neer zoals op een volledig toetsenbord, **ABC** in groepen; alleen toetsen die
      het toetsenbord ondersteunt, zijn aan te klikken.
+   - **Typen op toetsenbord**, naast **QWERTY** en **ABC** – druk op de toetsen van je eigen toetsenbord in plaats
+     van erop te klikken. Ingedrukte speciale toetsen gaan mee, en alleen speciale toetsen indrukken maakt er een
+     speciale toets van. Zolang dit aanstaat, gaan toetscombinaties naar de toets en niet naar de app. Onder Wayland
+     geldt dat ook voor Super, Alt+Tab en de andere sneltoetsen van het bureaublad – GNOME vraagt er de eerste keer
+     om, en Super+Esc geeft ze terug. Onder X11 blijven ze bij het bureaublad.
    - **Multimedia**, **Muis** – vervangen wat de toets eerst deed.
    - **LED** – de verlichting van de laag; op nieuwere firmware selecteer je een van de toetsen 1–16 om die een kleur
      te geven.
@@ -155,11 +163,23 @@ In **Voorkeuren** (Ctrl+,) kies je de taal van de interface (een van de 22, of d
 donker; in een build met een updatefeed staat de automatische updatecontrole op de pagina Algemeen. **Over
 MINIKeyboard** bevat de versie en de opensourcelicenties.
 
-Onder **Voorkeuren ▸ Algemeen ▸ Firmwarefouten omzeilen** staat **Voorkom toetsherhaling na het wijzigen van de
+**Voorkeuren ▸ Toetsenborden** heeft opties voor elk toetsenbord dat je hebt aangesloten. Toetsenborden die hetzelfde
+doorgeven, delen ze.
+
+Onder **Voorkeuren ▸ Toetsenborden ▸ Firmwarefouten omzeilen** staat **Voorkom toetsherhaling na het wijzigen van de
 verlichting**, standaard ingeschakeld. Nadat de verlichting is bewaard, herhaalt de firmware van de `1189:8890`
 eindeloos het eerste teken van een toets – de software van de fabrikant doet hetzelfde – en daarom stuurt de app na
 de verlichting nog een bewaaropdracht, zonder toets erin. Als dit is uitgeschakeld, stuurt de app alleen wat de
 software van de fabrikant ook stuurt. Dat toetsenbord vergeet bovendien zijn verlichting wanneer je het loskoppelt.
+
+Voor de `1189:8890` voegen **F13–F24** en **Meer multimediatoetsen** toetsen toe die de software van de fabrikant
+niet biedt. Ze zijn getest op een toetsenbord met report-ID 3; daar staan ze meteen aan. Met report-ID 0 of 2 is
+F13–F24 niet getest en staat het eerst uit, en kunnen de andere multimediatoetsen niet worden toegevoegd.
+
+Voor een toetsenbord dat zijn type doorgeeft, bepaalt **Communicatie** hoe de app ermee praat. **Automatisch** volgt
+het doorgegeven type en probeert bij een nog niet getest type beide manieren; **Ouder** en **Standaard** leggen er
+een vast. Worden toetsen niet goed uitgelezen of bewaard, probeer dan een andere. Je vindt dit ook in
+**Toetsenbordinformatie** (ⓘ).
 
 ## Structuur
 
@@ -191,7 +211,7 @@ Nul waarschuwingen is de norm. Waarschuwingen worden opgelost, niet uitgeschakel
 - Er is steeds één toetsenbord geopend. Zijn er meerdere aangesloten, dan kies je met de knop naast de
   verbindingsstatus welk toetsenbord; de app opent het toetsenbord dat de vorige keer is gekozen, en anders het eerste
   dat hij vindt, waarbij een `1189:8890` voorgaat.
-- Muisbewegingen en slepen worden niet aangeboden.
+- Een toets kan de muis niet bewegen en ook niet slepen.
 
 ## Licentie
 

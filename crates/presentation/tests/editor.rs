@@ -2,18 +2,19 @@ use std::cell::{Cell, RefCell};
 use std::collections::{BTreeSet, HashMap};
 use std::rc::Rc;
 
-use futures::executor::{LocalPool, LocalSpawner};
+use futures::executor::{LocalPool, LocalSpawner, block_on};
 use futures::task::LocalSpawnExt;
 
 use domain::ports::{
-    KeyboardConnectionRepository, KeyboardDeviceRepository, KeyboardSourceRepository, LayerActions, LayerRead,
-    LayoutProfileRepository, LocalFuture, Updates,
+    KeyboardConnectionRepository, KeyboardDeviceRepository, KeyboardOptionsRepository, KeyboardSourceRepository,
+    LayerActions, LayerRead, LayoutProfileRepository, LocalFuture, ReadAnswer, Updates,
 };
 use domain::usecases::*;
 use domain::{
     AttachedKeyboard, AttachedKeyboards, Channel, CommandSet, ConnectedKeyboard, ConnectionState, ControlId, KeyAction,
     KeyColor, KeyboardConfiguration, KeyboardDeviceError, KeyboardFamily, KeyboardIdentity, KeyboardLayout,
-    KeyboardSource, KnobPart, LayerLighting, LayoutProfile, MediaKey, RecordFormat, UsbIdentity,
+    KeyboardModel, KeyboardOptions, KeyboardSource, KnobPart, LayerLighting, LayoutProfile, MediaKey, RecordFormat,
+    RecordFormatChoice, SimulatedModel, UsbIdentity,
 };
 use presentation::*;
 
@@ -81,6 +82,10 @@ struct FakeDevice {
     identity_gate: Gate,
     /// Holds reads and writes.
     transfer_gate: Gate,
+    /// The formats it answers no read in.
+    silent_formats: RefCell<Vec<RecordFormat>>,
+    /// The formats it was read in, in order.
+    read_formats: RefCell<Vec<RecordFormat>>,
 }
 
 #[derive(Default)]
@@ -120,10 +125,11 @@ impl KeyboardDeviceRepository for FakeDevice {
     fn read_actions<'a>(
         &'a self,
         _: usize,
-        _: RecordFormat,
+        format: RecordFormat,
         _: &'a KeyboardLayout,
     ) -> LocalFuture<'a, Result<LayerRead, KeyboardDeviceError>> {
         self.reads.set(self.reads.get() + 1);
+        self.read_formats.borrow_mut().push(format);
         Box::pin(async move {
             self.transfer_gate.pass().await;
             if let Some(error) = self.fail_reads.get() {
@@ -134,6 +140,12 @@ impl KeyboardDeviceRepository for FakeDevice {
             actions.retain(|control, _| !unread.contains(control));
             Ok(LayerRead { actions, unread })
         })
+    }
+
+    fn read_answer(&self, format: RecordFormat) -> LocalFuture<'_, Result<ReadAnswer, KeyboardDeviceError>> {
+        let silent = self.silent_formats.borrow().contains(&format);
+        let answer = if silent { ReadAnswer::NOTHING } else { ReadAnswer { records: 24, is_whole: true } };
+        Box::pin(async move { Ok(answer) })
     }
 
     fn stored_form(&self, action: &KeyAction, _: RecordFormat) -> Option<KeyAction> {
@@ -174,6 +186,33 @@ impl LayoutProfileRepository for Profiles {
     }
 }
 
+/// Each keyboard's options, as kept.
+#[derive(Default)]
+struct Options {
+    kept: RefCell<HashMap<KeyboardModel, KeyboardOptions>>,
+    known: RefCell<Vec<KeyboardModel>>,
+}
+
+impl KeyboardOptionsRepository for Options {
+    fn options(&self, model: &KeyboardModel) -> KeyboardOptions {
+        self.kept.borrow().get(model).copied().unwrap_or_else(|| KeyboardOptions::defaults(model))
+    }
+
+    fn save(&self, options: &KeyboardOptions, model: &KeyboardModel) {
+        self.kept.borrow_mut().insert(*model, *options);
+    }
+
+    fn known_models(&self) -> Vec<KeyboardModel> {
+        self.known.borrow().clone()
+    }
+
+    fn remember(&self, model: &KeyboardModel) {
+        if !self.known.borrow().contains(model) {
+            self.known.borrow_mut().push(*model);
+        }
+    }
+}
+
 /// The simulator's switch, and the keyboards chosen through it.
 #[derive(Default)]
 struct FakeSource(RefCell<Vec<KeyboardSource>>);
@@ -193,6 +232,7 @@ struct Fixture {
     device: Rc<FakeDevice>,
     profiles: Rc<Profiles>,
     source: Rc<FakeSource>,
+    options: Rc<Options>,
     editor: Rc<EditorModel>,
     pool: LocalPool,
     spawner: LocalSpawner,
@@ -200,14 +240,19 @@ struct Fixture {
 
 impl Fixture {
     fn new() -> Self {
+        Self::with(FakeDevice::default(), Options::default(), FakeSource::default())
+    }
+
+    fn with(device: FakeDevice, options: Options, source: FakeSource) -> Self {
         let connection = Rc::new(FakeConnection::new());
-        let device = Rc::new(FakeDevice::default());
+        let device = Rc::new(device);
         let profiles = Rc::new(Profiles::default());
-        let source = Rc::new(FakeSource::default());
+        let source = Rc::new(source);
+        let options = Rc::new(options);
         let editor = EditorModel::new(EditorDependencies {
             observe_connection: ObserveConnectionUseCase::new(connection.clone()),
             retry_connection: RetryConnectionUseCase::new(connection.clone()),
-            identify_keyboard: IdentifyKeyboardUseCase::with_attempts(device.clone(), 1),
+            identify_keyboard: IdentifyKeyboardUseCase::with_attempts(device.clone(), 1).with_options(options.clone()),
             resolve_layout: ResolveLayoutUseCase::new(profiles.clone()),
             choose_layout: ChooseLayoutUseCase::new(profiles.clone()),
             read_keyboard: ReadKeyboardUseCase::new(device.clone()),
@@ -217,11 +262,12 @@ impl Fixture {
                 ObserveAttachedKeyboardsUseCase::new(connection.clone()),
                 SelectKeyboardUseCase::new(connection.clone()),
             )),
+            keyboard_options: Some(KeyboardOptionsUseCase::new(options.clone())),
         });
         let pool = LocalPool::new();
         let spawner = pool.spawner();
         spawner.spawn_local(editor.run()).unwrap();
-        let mut fixture = Self { connection, device, profiles, source, editor, pool, spawner };
+        let mut fixture = Self { connection, device, profiles, source, options, editor, pool, spawner };
         fixture.settle();
         fixture
     }
@@ -348,15 +394,16 @@ fn the_8890_is_arranged() {
     assert!(!editor.has_unsaved_changes());
     assert_eq!(fixture.device.writes.borrow().len(), 1);
 
-    // The Windows tool's keys, in its arrangement: no F13–F24, non-US keys or Keypad Enter.
+    // The Windows tool's keys, in its arrangement — no non-US keys or Keypad Enter — and F13–F24, which report ID 3 was
+    // seen to take.
     assert_eq!(editor.vendor_key_arrangement(), KeyArrangement::Alphabetical);
-    assert!(editor.more_keys().is_empty());
+    assert_eq!(editor.more_keys().len(), 12);
     let off: Vec<BoardFace> =
         editor.key_board().into_iter().filter(|cap| !cap.is_enabled).map(|cap| cap.face).collect();
     assert_eq!(off, vec![BoardFace::Key(*key(0x58))]);
     let groups = editor.key_groups();
-    assert_eq!(groups.iter().find(|group| group.kind == KeyGroupKind::FunctionKeys).unwrap().keys.len(), 12);
-    assert_eq!(groups.iter().map(|group| group.keys.len()).sum::<usize>(), 95);
+    assert_eq!(groups.iter().find(|group| group.kind == KeyGroupKind::FunctionKeys).unwrap().keys.len(), 24);
+    assert_eq!(groups.iter().map(|group| group.keys.len()).sum::<usize>(), 107);
     editor.press(key(0x58));
     assert_eq!(editor.notice(), Some(Notice::Unsupported));
     assert!(!editor.has_unsaved_changes());
@@ -437,6 +484,9 @@ fn edits_need_a_selection_and_room() {
         editor.press(key(A));
     }
     assert_eq!(editor.notice(), Some(Notice::Full(5)));
+    assert_eq!(editor.media_choices().len(), 21);
+    let id = editor.keyboard_settings()[0].id.clone();
+    editor.set_extension(KeyExtension::MediaKeys, false, &id);
     assert_eq!(
         editor.media_choices(),
         vec![
@@ -589,6 +639,7 @@ fn a_notice_goes_only_when_it_is_still_shown() {
     let mut fixture = Fixture::new();
     fixture.plug(k8890());
     let editor = &fixture.editor;
+    editor.set_extension(KeyExtension::MediaKeys, false, &editor.keyboard_settings()[0].id);
     editor.press(key(A));
     let first = editor.notice_serial();
     editor.select(ControlRef::knob(1, KnobAction::Press));
@@ -747,7 +798,7 @@ fn switching_with_unsaved_changes_asks_first() {
     assert!(editor.is_ready() && editor.has_unsaved_changes());
     assert_eq!(*fixture.connection.selected.borrow(), vec!["b".to_owned()]);
     editor.select_keyboard("c");
-    editor.confirm_switch();
+    block_on(editor.confirm_switch());
     assert_eq!(editor.pending_switch(), None);
     assert_eq!(*fixture.connection.selected.borrow(), vec!["b".to_owned(), "c".to_owned()]);
 
@@ -761,7 +812,7 @@ fn switching_with_unsaved_changes_asks_first() {
     assert_eq!(editor.active_simulator_id(), None);
     assert!(fixture.source.0.borrow().is_empty());
     editor.select_simulator(Some(&simulated));
-    editor.confirm_switch();
+    block_on(editor.confirm_switch());
     assert_eq!(editor.active_simulator_id(), Some(simulated));
     assert_eq!(fixture.source.0.borrow().len(), 1);
 
@@ -861,7 +912,7 @@ fn saves_a_keyboard_took_are_counted() {
     fixture.device.fail_write.set(None);
     let simulated = fixture.editor.simulator_choices()[0].id.clone();
     fixture.editor.select_simulator(Some(&simulated));
-    fixture.editor.confirm_switch();
+    block_on(fixture.editor.confirm_switch());
     fixture.replug(Some(k8890()));
     fixture.editor.set_lighting_mode(1);
     fixture.save();
@@ -940,4 +991,299 @@ fn identified_keyboards_are_read_on_connecting() {
     assert!(editor.is_ready() && !editor.reads_back());
     assert_eq!(editor.keyboard_info().unwrap().commands, InfoCommands::Unidentified);
     assert_eq!(fixture.device.reads.get(), 3);
+}
+
+// 1.3.0
+
+impl Fixture {
+    /// A 6add1 standard keyboard, read: keys 1–4 mute, play/pause, stop and volume up.
+    fn standard_keyboard() -> Self {
+        let mut fixture = Self::new();
+        fixture.device.identity.set(Some(KeyboardIdentity::new(6, 1, 10)));
+        *fixture.device.actions.borrow_mut() = [
+            (ControlId::Key(1), KeyAction::Media(MediaKey::MUTE)),
+            (ControlId::Key(2), KeyAction::Media(MediaKey::PLAY_PAUSE)),
+            (ControlId::Key(3), KeyAction::Media(MediaKey::STOP)),
+            (ControlId::Key(4), KeyAction::Media(MediaKey::VOLUME_UP)),
+        ]
+        .into();
+        fixture.plug(k8840());
+        assert!(fixture.editor.is_ready() && fixture.device.reads.get() > 0);
+        fixture
+    }
+
+    fn set_communication(&mut self, choice: CommunicationChoice) {
+        let editor = self.editor.clone();
+        self.run(async move { editor.set_current_communication(choice).await });
+    }
+
+    fn set_communication_of(&mut self, choice: CommunicationChoice, id: &str) {
+        let (editor, id) = (self.editor.clone(), id.to_owned());
+        self.run(async move { editor.set_communication(choice, &id).await });
+    }
+}
+
+fn center(editor: &EditorModel, key: u8) -> LayoutPoint {
+    let rect = control(&editor.drawing().unwrap(), ControlRef::key(key)).rect;
+    LayoutPoint::new(rect.mid_x(), rect.mid_y())
+}
+
+fn media(choice: MediaChoice) -> ActionCaption {
+    ActionCaption::Media(choice)
+}
+
+fn presses(text: &str) -> ActionCaption {
+    ActionCaption::Presses(text.to_owned())
+}
+
+#[test]
+fn a_key_dragged_onto_another_trades_actions() {
+    let fixture = Fixture::standard_keyboard();
+    let editor = &fixture.editor;
+    editor.drag_began(center(editor, 1));
+    editor.drag_moved(center(editor, 2));
+    assert!(control(&editor.drawing().unwrap(), ControlRef::key(2)).is_drop_target);
+    editor.drag_ended(center(editor, 2));
+    assert_eq!(caption(editor, 1), media(MediaChoice::PlayPause));
+    assert_eq!(caption(editor, 2), media(MediaChoice::Mute));
+    assert_eq!(editor.selected_control(), Some(ControlRef::key(2)));
+    assert!(editor.has_unsaved_changes());
+}
+
+#[test]
+fn keys_chosen_together_move_together() {
+    let fixture = Fixture::standard_keyboard();
+    let editor = &fixture.editor;
+    // 6add1 has three keys to a row: 1 2 3 over 4 5 6. A rectangle over 1 and 2.
+    let (one, two) = (center(editor, 1), center(editor, 2));
+    editor.drag_began(LayoutPoint::new(one.x, one.y - 80.0));
+    editor.drag_ended(two);
+    assert_eq!(editor.group_count(), 2);
+    assert_eq!(editor.selected_control(), None);
+    // Dragged one place right: 1 → 2, 2 → 3, and 3 fills the place 1 left.
+    editor.drag_began(one);
+    editor.drag_ended(two);
+    assert_eq!(caption(editor, 1), media(MediaChoice::Stop));
+    assert_eq!(caption(editor, 2), media(MediaChoice::Mute));
+    assert_eq!(caption(editor, 3), media(MediaChoice::PlayPause));
+    assert_eq!(editor.group_count(), 2);
+    let grouped: Vec<ControlRef> =
+        editor.drawing().unwrap().controls.iter().filter(|drawn| drawn.is_grouped).map(|drawn| drawn.control).collect();
+    assert_eq!(grouped, [ControlRef::key(2), ControlRef::key(3)]);
+    // Key 3 onto key 4 would put key 2 left of the keys, onto nothing.
+    editor.drag_began(center(editor, 3));
+    editor.drag_moved(center(editor, 4));
+    let drawing = editor.drawing().unwrap();
+    assert!(!drawing.controls.iter().any(|drawn| drawn.is_drop_target));
+    assert_eq!(drawing.controls.iter().filter(|drawn| drawn.is_dragged).count(), 2);
+    editor.drag_ended(center(editor, 4));
+    assert_eq!(caption(editor, 2), media(MediaChoice::Mute));
+    assert_eq!(editor.notice(), Some(Notice::CannotMoveThere));
+    // Clear takes the keys chosen together; choosing one key alone ends the group.
+    editor.clear_selected();
+    assert_eq!(caption(editor, 2), ActionCaption::Nothing);
+    assert_eq!(caption(editor, 3), ActionCaption::Nothing);
+    editor.select(ControlRef::key(5));
+    assert_eq!(editor.group_count(), 0);
+}
+
+#[test]
+fn keys_typed_on_the_computer_go_to_the_selected_key() {
+    // GTK's hardware key codes: the kernel's plus 8.
+    const LEFT_CTRL: u32 = 29 + 8;
+    const RIGHT_SHIFT: u32 = 54 + 8;
+    const LEFT_SHIFT: u32 = 42 + 8;
+    const KEY_A: u32 = 30 + 8;
+    const KEY_C: u32 = 46 + 8;
+    const KEY_S: u32 = 31 + 8;
+    const KEYPAD_EQUAL: u32 = 117 + 8;
+    let fixture = Fixture::standard_keyboard();
+    let editor = &fixture.editor;
+    editor.select(ControlRef::key(5));
+    // Not while typing is off.
+    editor.typed_key_down(KEY_A);
+    assert!(!editor.has_unsaved_changes());
+    editor.set_typing_keys(true);
+    // Left Ctrl and C, then right Shift alone.
+    editor.typed_key_down(LEFT_CTRL);
+    editor.typed_key_down(KEY_C);
+    editor.typed_key_up(KEY_C);
+    editor.typed_key_up(LEFT_CTRL);
+    assert_eq!(caption(editor, 5), presses("Ctrl+C"));
+    editor.select(ControlRef::key(6));
+    editor.typed_key_down(RIGHT_SHIFT);
+    editor.typed_key_up(RIGHT_SHIFT);
+    assert_eq!(caption(editor, 6), presses("RShift"));
+    // A key typed with no modifier does not stop a modifier pressed after it from counting alone.
+    editor.select(ControlRef::key(4));
+    editor.typed_key_down(KEY_A);
+    editor.typed_key_up(KEY_A);
+    assert_eq!(caption(editor, 4), presses("A"));
+    editor.select(ControlRef::key(3));
+    editor.typed_key_down(LEFT_CTRL);
+    editor.typed_key_up(LEFT_CTRL);
+    assert_eq!(caption(editor, 3), presses("Ctrl"));
+    // Two modifiers held together, with a key.
+    editor.select(ControlRef::key(2));
+    editor.typed_key_down(LEFT_CTRL);
+    editor.typed_key_down(LEFT_SHIFT);
+    editor.typed_key_down(KEY_S);
+    editor.typed_key_up(LEFT_SHIFT);
+    editor.typed_key_up(LEFT_CTRL);
+    assert_eq!(caption(editor, 2), presses("Ctrl+Shift+S"));
+    // Keypad = has no usage the keyboard takes.
+    editor.typed_key_down(KEYPAD_EQUAL);
+    assert_eq!(editor.notice(), Some(Notice::KeyNotTaken));
+    // Another page ends it.
+    editor.set_tab(EditorTab::Media);
+    assert!(!editor.is_typing_keys());
+}
+
+#[test]
+fn the_8890s_extensions_are_set_per_report_id() {
+    let mut fixture = Fixture::new();
+    fixture.plug(k8890());
+    let editor = fixture.editor.clone();
+    editor.choose_arrangement(6, 3, 1, 0);
+    let model = KeyboardModel::K8890 { usb: KeyboardFamily::K8890_USB, report_id: 3 };
+    assert_eq!(*fixture.options.known.borrow(), [model]);
+    let settings = editor.keyboard_settings();
+    let KeyboardSettingsKind::K8890 { report_id: 3, prevents_lighting_key_repeat: true, extensions } =
+        &settings[0].kind
+    else {
+        panic!("no 8890 settings: {settings:?}");
+    };
+    assert_eq!(
+        extensions.iter().map(|setting| setting.availability).collect::<Vec<_>>(),
+        [ExtensionAvailability::Tested, ExtensionAvailability::Tested]
+    );
+    assert!(extensions.iter().all(|setting| setting.is_on));
+    assert_eq!(editor.media_choices().len(), 21);
+    assert_eq!(editor.more_keys().len(), 12);
+
+    let id = settings[0].id.clone();
+    editor.set_extension(KeyExtension::MediaKeys, false, &id);
+    editor.set_extension(KeyExtension::FunctionKeys, false, &id);
+    assert_eq!(editor.media_choices().len(), 6);
+    assert!(editor.more_keys().is_empty());
+    editor.set_prevents_lighting_key_repeat(false, &id);
+    assert!(!editor.prevents_lighting_key_repeat());
+    let kept = fixture.options.kept.borrow()[&model];
+    assert!(!kept.is_on(domain::K8890Extension::MediaKeys) && !kept.prevents_lighting_key_repeat);
+}
+
+/// The 1189:8840 of issue #3: type 77, legacy records.
+#[test]
+fn an_untried_type_is_read_in_the_format_it_answers() {
+    let mut fixture = Fixture::new();
+    fixture.device.identity.set(Some(KeyboardIdentity::new(3, 1, 77)));
+    fixture.device.silent_formats.borrow_mut().push(RecordFormat::Standard);
+    fixture.plug(k8840());
+    let info = fixture.editor.keyboard_info().unwrap();
+    assert_eq!(info.commands, InfoCommands::Legacy);
+    let communication = info.communication.unwrap();
+    assert_eq!(communication.choice, CommunicationChoice::Automatic);
+    assert_eq!(communication.in_use, Some(CommunicationFormat::Legacy));
+    assert_eq!(communication.settlement, Some(CommunicationSettlement::Answered));
+    assert_eq!(fixture.editor.notice(), Some(Notice::UntestedFirmware(77)));
+
+    // Chosen in Keyboard Information: read again at once, in the standard records.
+    let reads = fixture.device.reads.get();
+    fixture.set_communication(CommunicationChoice::Standard);
+    assert!(fixture.editor.is_ready() && fixture.device.reads.get() > reads);
+    assert_eq!(fixture.device.read_formats.borrow().last(), Some(&RecordFormat::Standard));
+    let info = fixture.editor.keyboard_info().unwrap();
+    assert_eq!(info.commands, InfoCommands::Standard);
+    assert_eq!(info.communication.unwrap().settlement, Some(CommunicationSettlement::Chosen));
+    let model = KeyboardModel::Identified { usb: k8840().usb, identity: KeyboardIdentity::new(3, 1, 77) };
+    assert_eq!(fixture.options.kept.borrow()[&model].record_format, RecordFormatChoice::Standard);
+}
+
+#[test]
+fn changing_the_communication_asks_first_with_changes_not_saved() {
+    let mut fixture = Fixture::standard_keyboard();
+    fixture.editor.select(ControlRef::key(1));
+    fixture.editor.press(key(A));
+    fixture.set_communication(CommunicationChoice::Legacy);
+    assert_eq!(fixture.editor.pending_switch(), Some(PendingSwitch::Communication(CommunicationChoice::Legacy)));
+    assert_eq!(fixture.editor.keyboard_info().unwrap().communication.unwrap().choice, CommunicationChoice::Automatic);
+    let editor = fixture.editor.clone();
+    fixture.run(async move { editor.confirm_switch().await });
+    assert!(fixture.editor.is_ready());
+    assert_eq!(fixture.editor.keyboard_info().unwrap().commands, InfoCommands::Legacy);
+    assert!(!fixture.editor.has_unsaved_changes());
+}
+
+#[test]
+fn a_read_that_fails_in_a_guessed_format_points_at_the_choice() {
+    let mut fixture = Fixture::new();
+    fixture.device.identity.set(Some(KeyboardIdentity::new(3, 1, 77)));
+    fixture.device.silent_formats.borrow_mut().extend([RecordFormat::Standard, RecordFormat::Legacy]);
+    fixture.device.fail_reads.set(Some(KeyboardDeviceError::NoReply));
+    fixture.plug(k8840());
+    assert_eq!(fixture.editor.notice(), Some(Notice::ReadFailedTryOtherFormat));
+    assert_eq!(
+        fixture.editor.keyboard_info().unwrap().communication.unwrap().settlement,
+        Some(CommunicationSettlement::Unanswered)
+    );
+}
+
+/// The 514C:8850 read in legacy records answers fewer than asked: in a chosen format that points at the choice, not at
+/// the controls left unread.
+#[test]
+fn a_short_read_in_a_chosen_format_points_at_the_choice() {
+    let mut fixture = Fixture::standard_keyboard();
+    fixture.device.unread.borrow_mut().insert(ControlId::Key(6));
+    fixture.set_communication(CommunicationChoice::Legacy);
+    assert_eq!(fixture.editor.notice(), Some(Notice::ReadFailedTryOtherFormat));
+    assert_eq!(
+        fixture.editor.keyboard_info().unwrap().communication.unwrap().settlement,
+        Some(CommunicationSettlement::Chosen)
+    );
+    // By the type again, the same short read is only that.
+    fixture.set_communication(CommunicationChoice::Automatic);
+    assert_eq!(
+        fixture.editor.keyboard_info().unwrap().communication.unwrap().settlement,
+        Some(CommunicationSettlement::ByType)
+    );
+    fixture.read();
+    assert_eq!(fixture.editor.notice(), Some(Notice::ReadIncomplete));
+}
+
+/// Trying a setting on the simulator changes no real keyboard's: the simulated keyboard is listed apart, with options
+/// of its own that are never saved.
+#[test]
+fn the_simulators_options_are_its_own() {
+    let identity = KeyboardIdentity::new(3, 1, 77);
+    let model = KeyboardModel::Identified { usb: k8840().usb, identity };
+    let options = Options { known: RefCell::new(vec![model]), ..Options::default() };
+    let simulated = SimulatedModel::all().into_iter().find(|model| model.id() == "8890-3").unwrap();
+    let source = FakeSource(RefCell::new(vec![KeyboardSource::Simulated(simulated)]));
+    let device = FakeDevice::default();
+    device.identity.set(Some(identity));
+    device.silent_formats.borrow_mut().push(RecordFormat::Standard);
+    let mut fixture = Fixture::with(device, options, source);
+    fixture.plug(k8840());
+    let settings = fixture.editor.keyboard_settings();
+    assert_eq!(
+        settings.iter().map(|keyboard| keyboard.id.clone()).collect::<Vec<_>>(),
+        [model.storage_key(), format!("simulator:{}", model.storage_key())]
+    );
+    assert_eq!(settings.iter().map(|keyboard| keyboard.is_connected).collect::<Vec<_>>(), [false, true]);
+    assert_eq!(*fixture.options.known.borrow(), [model]);
+
+    fixture.set_communication(CommunicationChoice::Standard);
+    let info = fixture.editor.keyboard_info().unwrap();
+    assert_eq!(info.communication.unwrap().settlement, Some(CommunicationSettlement::Chosen));
+    assert_eq!(info.commands, InfoCommands::Standard);
+    assert!(fixture.options.kept.borrow().is_empty());
+    let KeyboardSettingsKind::Identified { communication: real, .. } = &fixture.editor.keyboard_settings()[0].kind
+    else {
+        panic!("no settings for the real keyboard");
+    };
+    assert_eq!(real.choice, CommunicationChoice::Automatic);
+    // The real keyboard's own entry is set apart, and saved.
+    fixture.set_communication_of(CommunicationChoice::Legacy, &model.storage_key());
+    assert_eq!(fixture.options.kept.borrow()[&model].record_format, RecordFormatChoice::Legacy);
+    assert_eq!(fixture.editor.keyboard_info().unwrap().commands, InfoCommands::Standard);
 }

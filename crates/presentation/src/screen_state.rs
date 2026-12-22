@@ -7,10 +7,12 @@ use domain::{
     SimulatedKind, SimulatedModel,
 };
 
+use crate::arrange::LayoutPoint;
 use crate::choices::{
     ActionCaption, ControlRef, ControlTitle, KnobAction, LedColor, MediaChoice, ModifierKey, MouseChoice, Rgb,
 };
 use crate::drawing::{LayoutGeometry, LayoutRect};
+use crate::options::CommunicationState;
 use crate::tables::KeyUsage;
 
 /// The keyboard as the main window draws it: its body and every control, turned the way it sits.
@@ -19,6 +21,12 @@ pub struct KeyboardDrawing {
     pub frame: LayoutRect,
     pub bounds: LayoutRect,
     pub controls: Vec<ControlDrawing>,
+    /// The rectangle being dragged to choose controls.
+    pub marquee: Option<LayoutRect>,
+    /// How far the dragged controls are drawn from their places.
+    pub drag_offset: Option<LayoutPoint>,
+    /// Several controls chosen together.
+    pub group_count: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -37,6 +45,12 @@ pub struct ControlDrawing {
     pub is_changed: bool,
     /// The key's colour, on the LED page of a keyboard that lights each key.
     pub led_color: Option<Rgb>,
+    /// One of the controls chosen together.
+    pub is_grouped: bool,
+    /// Being dragged: drawn moved by the drawing's `drag_offset`.
+    pub is_dragged: bool,
+    /// Where a dragged control would land — or, while the drop can't be made, nothing is.
+    pub is_drop_target: bool,
 }
 
 /// A keyboard's shape drawn small, for choosing one: keys, and each knob as one body.
@@ -290,6 +304,8 @@ pub struct KeyboardInfo {
     pub interfaces: Vec<InfoInterface>,
     pub channel: InfoChannel,
     pub commands: InfoCommands,
+    /// How the app talks to a 884x keyboard that answers — chosen here or in Preferences ▸ Keyboards.
+    pub communication: Option<CommunicationState>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
@@ -361,7 +377,11 @@ pub enum InterfaceRole {
 }
 
 impl KeyboardInfo {
-    pub(crate) fn of(keyboard: &ConnectedKeyboard, identification: Option<&KeyboardIdentification>) -> Self {
+    pub(crate) fn of(
+        keyboard: &ConnectedKeyboard,
+        identification: Option<&KeyboardIdentification>,
+        communication: Option<CommunicationState>,
+    ) -> Self {
         let details = keyboard.details.as_ref();
         let firmware = if let Some(identity) = identification.and_then(|identification| identification.identity) {
             Firmware::Reported {
@@ -413,6 +433,7 @@ impl KeyboardInfo {
                 report_length: keyboard.report_length,
             },
             commands,
+            communication,
         }
     }
 
@@ -527,7 +548,7 @@ impl SimulatorChoice {
         let (group, kind) = match model.kind {
             SimulatedKind::K8890 { report_id } => (SimulatorGroup::K8890, SimulatorKind::K8890 { report_id }),
             SimulatedKind::Identified(identity) => (
-                if identity.record_format() == RecordFormat::Standard {
+                if model.record_format() == Some(RecordFormat::Standard) {
                     SimulatorGroup::Standard
                 } else {
                     SimulatorGroup::Legacy
